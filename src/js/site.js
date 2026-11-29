@@ -258,6 +258,7 @@
       checkStatus(function (status) {
         if (status && status.entitled) ivApplyPlusBranding(); else ivRevertPlusBranding();
         ivSyncLoginState(nav, status);
+        ivSyncSignedIn();
         if (status && status.signedIn) { ivPaintAvatar(nav, status); ivRefreshFace(nav, status); }
       });
     }
@@ -527,10 +528,29 @@
     onScroll();
   }
 
+  /* The footer's own actions (2026-11-29). Which links show is CSS alone, from the
+     page classes: iv-signed-in (set before first paint, kept true here) and
+     iv-plus-member. */
+  function ivSyncSignedIn() { document.documentElement.classList.toggle('iv-signed-in', !!getToken()); }
   function wireFooter() {
-    document.querySelectorAll('.iv-footer-login').forEach(function (btn) {
-      btn.addEventListener('click', function () { window.location.href = loginUrl(); });
+    var foot = document.getElementById('iv-footer');
+    if (!foot) return;
+    foot.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!el || !foot.contains(el)) return;
+      var act = el.getAttribute('data-act');
+      if (act === 'login') { window.location.href = loginUrl(); }
+      else if (act === 'logout') { ivDoLogout(); }
+      else if (act === 'settings') { e.preventDefault(); ivOpenAccount(); }
+      else if (act === 'top') {
+        e.preventDefault();
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+        var brand = document.querySelector('#iv-nav .iv-nav-brand');
+        if (brand && brand.focus) brand.focus({ preventScroll: true });
+      }
     });
+    ivSyncSignedIn();
   }
 
   /* ---------------- Inner Whirled brand ----------------

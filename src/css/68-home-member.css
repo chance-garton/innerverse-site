@@ -49,8 +49,3 @@ html.iv-plus-member #iv-home-root a.ivh-card:hover .ivh-thumb{border-color:var(-
   .ivh-shorts{grid-template-columns:1fr;gap:10px;}
   #iv-home-root .ivh-short{padding:14px 16px;}
 }
-
-/* footer, every page: a member's archive link is the Plus+ archive */
-.iv-footer-link.iv-footer-member{display:none;}
-html.iv-plus-member .iv-footer-link.iv-footer-visitor{display:none;}
-html.iv-plus-member .iv-footer-link.iv-footer-member{display:inline-block;}
