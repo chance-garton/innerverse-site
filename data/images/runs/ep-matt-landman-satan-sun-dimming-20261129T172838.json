@@ -1,0 +1,26 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-matt-landman-satan-sun-dimming",
+ "bytes_added": 1434689,
+ "copied": [
+  {
+   "bytes_added": 1434689,
+   "h": 941,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-matt-landman-satan-sun-dimming/not-today-satan-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/matt-landman-satan-sun-dimming/not-today-satan-thumbnail.jpg",
+   "w": 1672,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-11-29T17:28:42+00:00",
+ "skipped": [],
+ "started": "2026-11-29T17:28:38+00:00"
+}

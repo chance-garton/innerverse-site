@@ -27890,6 +27890,35 @@
    1500
   ]
  },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/matt-landman-satan-sun-dimming/not-today-satan-thumbnail.jpg": {
+  "bytes": {
+   "orig.jpg": 1115287,
+   "w1000.webp": 79174,
+   "w1500.webp": 144040,
+   "w300.webp": 14224,
+   "w500.webp": 29534,
+   "w750.webp": 52430
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp",
+   "w1500.webp"
+  ],
+  "h": 941,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-matt-landman-satan-sun-dimming/not-today-satan-thumbnail",
+  "w": 1672,
+  "widths": [
+   300,
+   500,
+   750,
+   1000,
+   1500
+  ]
+ },
  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/moon-knight-2/moon-knight-2-thumbnail-2026-11-20.jpg": {
   "bytes": {
    "orig.jpg": 391285,
