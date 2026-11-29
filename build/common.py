@@ -282,13 +282,16 @@ FOOTER_COLS = [
         ("Rumble", "https://rumble.com/c/InnerVerse", True),
         ("Spotify", "https://open.spotify.com/show/3PtsUrYFJiradha3biNf9Y", True),
     ]),
-    ("Join Plus+", [
-        ("InnerVerse Plus+", "/plus", False),
+    # 2026-11-29 (Chance): a signed-in Plus+ member is not asked to join or to log in. For them the heading
+    # reads "Your Plus+" and the join link, Members Log In and the YouTube membership link are not shown.
+    (("Join Plus+", "Your Plus+"), [
+        ("InnerVerse Plus+", "/plus", False, "visitor"),
+        ("My Library", "/library", False, "member"),
         ("Inner Circle", "https://circle.innerversepodcast.com/", False),
-        ("Members Log In", None, False),
+        ("Members Log In", None, False, "visitor"),
         ("Patreon", "https://www.patreon.com/innerverse", True),
         ("Substack", "https://innerversepodcast.substack.com", True),
-        ("YouTube", "https://www.youtube.com/@InnerVersePodcast/join", True),
+        ("YouTube", "https://www.youtube.com/@InnerVersePodcast/join", True, "visitor"),
     ]),
     ("Connect", [
         ("About InnerVerse", "/about", False),
@@ -309,9 +312,11 @@ def footer():
             label, href, ext = link[:3]
             who = (" iv-footer-" + link[3]) if len(link) > 3 else ""
             if href is None:
-                items += '<button type="button" class="iv-footer-link iv-footer-login">' + label + "</button>"
+                items += '<button type="button" class="iv-footer-link iv-footer-login' + who + '">' + label + "</button>"
             else:
                 items += '<a href="' + esc(url(href)) + '" class="iv-footer-link' + who + '"' + (' target="_blank" rel="noopener"' if ext else "") + ">" + label + "</a>"
+        if isinstance(head, tuple):  # (a visitor's heading, a member's)
+            head = '<span class="iv-footer-visitor">' + head[0] + '</span><span class="iv-footer-member">' + head[1] + "</span>"
         cols += '<div class="iv-footer-col"><div class="iv-footer-col-head">' + head + "</div>" + items + "</div>"
     return (
         '<footer id="iv-footer"><div class="iv-footer-inner"><div class="iv-footer-brand">'
