@@ -30,6 +30,39 @@ LOCK_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
             '<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2"></rect><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"></path></svg>')
 
 
+DATA_BASE = "https://raw.githubusercontent.com/chance-garton/innerverse-data/main/episodes/"
+
+# Shown to a member from the first paint until assets/episode.js has drawn their
+# page (html.iv-plus-ep) or fallen back to the join screen (html.iv-plus-nodata).
+# Without it a member saw only the header and footer while the page was fetched.
+LOADING = ('<div class="iv-plus-loading" role="status" aria-live="polite">'
+           '<span class="iv-plus-loading-ring" aria-hidden="true"></span>'
+           '<span class="iv-plus-loading-text">Loading your episode</span></div>')
+
+
+def early_fetch(slug):
+    """Start a member's two lookups while the page is still arriving.
+
+    The members' page waits on the episode's data file and on the Worker's
+    video link, and both used to start only after every deferred script had
+    downloaded and run, which on a phone was several seconds. The head script
+    below starts them at once, for a cached member only; renderPlus picks up the same
+    responses (the browser reuses the preloaded file, and ivPlusVideoLink
+    takes window.IV_VLINK_EARLY when its slug matches)."""
+    data = DATA_BASE + quote(slug, safe="") + ".json"
+    js_slug = json_ld(slug)
+    return (
+        '<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>'
+        '<link rel="preconnect" href="' + WORKER + '" crossorigin>'
+        "<script>(function(){try{var t=localStorage.getItem('iv_session_token');"
+        "if(!t||localStorage.getItem('iv_plus_entitled')!=='yes'||!window.fetch)return;var s=" + js_slug + ";"
+        "var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=" + json_ld(data) + ";document.head.appendChild(l);"
+        "window.IV_VLINK_EARLY={slug:s,p:fetch('" + WORKER + "/video-link/'+encodeURIComponent(s),"
+        "{headers:{'Authorization':'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;})"
+        ".then(function(j){return(j&&typeof j==='object')?j:null;})['catch'](function(){return null;})};}catch(e){}})();</script>"
+    )
+
+
 def clean_title(t):
     return re.sub(r"\s*\(\s*PLUS\s*\)\s*$", "", str(t or ""), flags=re.I).strip()
 
@@ -163,6 +196,7 @@ def render(slug, file, post, entry, noindex=False):
     body = (
         nav("plus", vibe_rant=vr)
         + '<main class="iv-page"><div class="blog-item-wrapper"><article class="entry"><div class="blog-item-inner-wrapper">'
+        + LOADING
         + '<div class="iv-plus-public" id="iv-plus-public">' + build_lock(f, canonical) + info + "</div>"
         + "</div></article></div></main>"
         + footer()
@@ -172,7 +206,7 @@ def render(slug, file, post, entry, noindex=False):
     # The Inner Whirled skin waits for a member's page, as on the live site.
     html_class = "iv-2026 iv-plus-slug" + (" iv-vr" if vr else "")
     h = head(title, description, canonical, image, "article", html_class, "Inner Whirled" in shows and not vr,
-             extra='<script type="application/ld+json">' + json_ld(ld) + "</script>")
+             extra=early_fetch(slug) + '<script type="application/ld+json">' + json_ld(ld) + "</script>")
     if noindex:
         # 2026-11-22 (Chance): a members' page whose episode has a free page stays out of search.
         # What a search engine can read here (the join screen, the same description, chapter

@@ -2684,6 +2684,10 @@
     var tok = '';
     try { tok = localStorage.getItem('iv_session_token') || ''; } catch (e) {}
     if (!tok || !slug) return Promise.resolve(null);
+    /* Started by the page head (plus_episode.early_fetch) so it is already
+       on its way while this script downloads. Used once. */
+    var early = window.IV_VLINK_EARLY;
+    if (early && early.slug === slug && early.p) { window.IV_VLINK_EARLY = null; return early.p; }
     return fetch(IV_NOTES_WORKER + '/video-link/' + encodeURIComponent(slug), {
       headers: { 'Authorization': 'Bearer ' + tok }, cache: 'no-store'
     }).then(function (res) { return res.ok ? res.json() : null; })
