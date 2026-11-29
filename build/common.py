@@ -271,56 +271,133 @@ def nav(active="", inner_whirled=False, vibe_rant=False):
     )
 
 
+# The footer (rebuilt 2026-11-29, Chance: "it desperately needs a rebuild"). One footer on every page, drawn
+# three ways by classes the head script sets before first paint, so nothing jumps:
+#   a visitor, someone signed in without Plus+ (html.iv-signed-in), a Plus+ member (html.iv-plus-member).
+# Each column and each link carries a `who`:
+#   "all"; "visitor" (hidden from a Plus+ member); "member" (Plus+ members only);
+#   "out" (signed out only); "in" (signed in, with or without Plus+); "in-visitor" (signed in, no Plus+).
+# A member is never sent to the free archive, a join page or a log in link (Chance, 2026-11-29), and never
+# to another platform to listen, where their membership does not follow them.
+# Styles: src/css/69-footer-2026.css. Wiring (log in, settings, log out, back to top): wireFooter in src/js/site.js.
+# A link is (label, href, who) with an optional fourth value: "ext" (opens a new tab) or the name of an action.
 FOOTER_COLS = [
-    ("Listen &amp; Watch", [
-        ("All Episodes", "/episodes", False, "visitor"),
-        ("Plus+ Episodes", "/plus", False, "member"),  # 2026-11-29 (Chance): a member is never sent to the free archive
-        ("InnerVerse Music", "/music", False),
-        ("InnerVerse App", "https://circle.innerversepodcast.com/app/", False),
-        ("YouTube", "https://www.youtube.com/@InnerVersePodcast", True),
-        ("Apple Podcasts", "https://podcasts.apple.com/us/podcast/innerverse/id1066918535", True),
-        ("Rumble", "https://rumble.com/c/InnerVerse", True),
-        ("Spotify", "https://open.spotify.com/show/3PtsUrYFJiradha3biNf9Y", True),
+    ("Your Plus+", "member", [
+        ("Plus+ Episodes", "/plus", "all"),
+        ("My library", "/library", "all"),
+        ("Chat", "https://circle.innerversepodcast.com/", "all"),
+        ("Biofield Anatomy", "/biofield-anatomy", "all"),
+        ("The app", "https://circle.innerversepodcast.com/app/", "all"),
     ]),
-    ("Join Plus+", [
-        ("InnerVerse Plus+", "/plus", False),
-        ("Inner Circle", "https://circle.innerversepodcast.com/", False),
-        ("Members Log In", None, False),
-        ("Patreon", "https://www.patreon.com/innerverse", True),
-        ("Substack", "https://innerversepodcast.substack.com", True),
-        ("YouTube", "https://www.youtube.com/@InnerVersePodcast/join", True),
+    ("Explore", "all", [
+        ("Episodes", "/episodes", "visitor"),
+        ("Music", "/music", "all"),
+        ("About", "/about", "all"),
+        ("Support the show", "/support", "all"),
+        ("Contact", "/contact", "all"),
     ]),
-    ("Connect", [
-        ("About InnerVerse", "/about", False),
-        ("Sessions with Chance", "/biofield-tuning", False),
-        ("Contact Chance", "/contact", False),
-        ("Instagram", "https://www.instagram.com/innerversepodcast/", True),
-        ("Telegram", "https://t.me/innerversepodcast", True),
-        ("Group Chat", "https://t.me/+iZBaVmVvxZ05NjQx", True),
+    ("Plus+", "visitor", [
+        ("Join Plus+", "/plus", "all"),
+        ("Inner Circle", "https://circle.innerversepodcast.com/", "all"),
+        ("The app", "https://circle.innerversepodcast.com/app/", "all"),
+        ("Members log in", None, "out", "login"),
+        ("Membership settings", "https://innerverseplus.memberful.com/account", "in", "settings"),
+        ("Log out", None, "in", "logout"),
+    ]),
+    ("Sessions", "all", [
+        ("Biofield Tuning", "/biofield-tuning", "all"),
+        ("What a session is like", "/biofield-tuning#whatitslike", "all"),
+        ("Book a session", "/biofield-tuning#book", "all"),
+    ]),
+    ("Listen", "visitor", [
+        ("YouTube", "https://www.youtube.com/@InnerVersePodcast", "all", "ext"),
+        ("Spotify", "https://open.spotify.com/show/3PtsUrYFJiradha3biNf9Y", "all", "ext"),
+        ("Apple Podcasts", "https://podcasts.apple.com/us/podcast/innerverse/id1066918535", "all", "ext"),
+        ("Rumble", "https://rumble.com/c/InnerVerse", "all", "ext"),
+    ]),
+    ("Follow", "all", [
+        ("Instagram", "https://www.instagram.com/innerversepodcast/", "all", "ext"),
+        ("TikTok", "https://www.tiktok.com/@innerversepodcast", "all", "ext"),
+        ("Telegram", "https://t.me/innerversepodcast", "all", "ext"),
+        ("Telegram group", "https://t.me/+iZBaVmVvxZ05NjQx", "all", "ext"),
+        ("Substack", "https://innerversepodcast.substack.com", "all", "ext"),
+        ("Patreon", "https://www.patreon.com/innerverse", "all", "ext"),
+    ]),
+    ("Account", "member", [
+        ("Membership settings", "https://innerverseplus.memberful.com/account", "all", "settings"),
+        ("Log out", None, "all", "logout"),
     ]),
 ]
+FOOT_WHO = {"visitor": " iv-foot-v", "member": " iv-foot-m", "out": " iv-foot-out", "in": " iv-foot-in"}
+ICON_EXT = '<svg class="iv-footer-ext" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"></path></svg>'
+ICON_UP = '<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"></path></svg>'
+# The astrolabe ring from the home page direction (a hairline circle, a ring of fine ticks, twelve longer ones,
+# a pointer), still and very faint, cut off by the footer's edge. Decoration only.
+FOOT_RING = (
+    '<svg class="iv-footer-ring" viewBox="0 0 640 640" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">'
+    '<circle cx="320" cy="320" r="312" stroke-width="1"></circle>'
+    '<circle cx="320" cy="320" r="290" stroke-width="10" stroke-dasharray="1 9.1229"></circle>'
+    '<circle cx="320" cy="320" r="296" stroke-width="22" stroke-dasharray="1.6 153.3848"></circle>'
+    '<circle cx="320" cy="320" r="268" stroke-width="1"></circle>'
+    '<circle cx="320" cy="320" r="196" stroke-width="1"></circle>'
+    '<path d="M320 30l-7-14h14z" fill="currentColor" stroke="none"></path>'
+    "</svg>"
+)
+
+
+def _foot_link(link):
+    label, href, who = link[:3]
+    kind = link[3] if len(link) > 3 else ""
+    cls = "iv-footer-link" + FOOT_WHO.get(who, "")
+    if kind in ("login", "logout"):
+        return '<li class="' + FOOT_WHO.get(who, "").strip() + '"><button type="button" class="iv-footer-link" data-act="' + kind + '">' + label + "</button></li>"
+    attrs = ' data-act="settings"' if kind == "settings" else ""
+    if kind == "ext":
+        attrs += ' target="_blank" rel="noopener"'
+        label += ICON_EXT
+    return '<li class="' + FOOT_WHO.get(who, "").strip() + '"><a href="' + esc(url(href)) + '" class="iv-footer-link"' + attrs + ">" + label + "</a></li>"
 
 
 def footer():
     cols = ""
-    for head, links in FOOTER_COLS:
-        items = ""
-        for link in links:
-            label, href, ext = link[:3]
-            who = (" iv-footer-" + link[3]) if len(link) > 3 else ""
-            if href is None:
-                items += '<button type="button" class="iv-footer-link iv-footer-login">' + label + "</button>"
-            else:
-                items += '<a href="' + esc(url(href)) + '" class="iv-footer-link' + who + '"' + (' target="_blank" rel="noopener"' if ext else "") + ">" + label + "</a>"
-        cols += '<div class="iv-footer-col"><div class="iv-footer-col-head">' + head + "</div>" + items + "</div>"
+    for head, who, links in FOOTER_COLS:
+        cols += (
+            '<div class="iv-footer-col' + FOOT_WHO.get(who, "") + (" iv-footer-col-wide" if head == "Follow" else "") + '">'
+            '<p class="iv-footer-col-head">' + head + "</p>"
+            '<ul class="iv-footer-list">' + "".join(_foot_link(l) for l in links) + "</ul></div>"
+        )
+    # The one invitation: a visitor is asked to join (through the /plus page, never straight to a checkout);
+    # a member is shown the two doors they use most.
+    cta = (
+        '<div class="iv-footer-cta iv-foot-v">'
+        '<p class="iv-footer-cta-h">Hear every episode in full</p>'
+        '<p class="iv-footer-cta-p">Plus+ members get the full, extended episodes, the Inner Circle chat and the app. 7 days free, then $9 a month.</p>'
+        '<div class="iv-footer-btns">'
+        '<a class="iv-footer-btn iv-footer-btn-gold" href="' + esc(url("/plus")) + '">Start your 7-day free trial</a>'
+        '<button type="button" class="iv-footer-btn iv-foot-out" data-act="login">Members log in</button>'
+        "</div></div>"
+        '<div class="iv-footer-cta iv-foot-m">'
+        '<p class="iv-footer-cta-h">Your Plus+ membership</p>'
+        '<p class="iv-footer-cta-p">The full, extended episodes, everything you have saved, and the chat.</p>'
+        '<div class="iv-footer-btns">'
+        '<a class="iv-footer-btn iv-footer-btn-gold" href="' + esc(url("/plus")) + '">Plus+ Episodes</a>'
+        '<a class="iv-footer-btn" href="' + esc(url("/library")) + '">My library</a>'
+        "</div></div>"
+    )
     return (
-        '<footer id="iv-footer"><div class="iv-footer-inner"><div class="iv-footer-brand">'
-        '<h2 class="iv-footer-title">InnerVerse <span class="iv-footer-accent">with Chance Garton</span></h2>'
-        '<p class="iv-footer-tagline">A podcast dedicated to prying open your third ear<br>so you can stay in perpetual synchronicity.</p>'
-        '</div><div class="iv-footer-cols">' + cols + "</div></div>"
-        '<div class="iv-footer-rule"></div>'
-        '<div class="iv-footer-bottom"><span class="iv-footer-copy">&copy; Chance Garton 2015 to 2026</span></div>'
-        "</footer>"
+        '<footer id="iv-footer" class="iv-footer-2026">' + FOOT_RING +
+        '<div class="iv-footer-inner">'
+        '<div class="iv-footer-top"><div class="iv-footer-brand">'
+        '<a class="iv-footer-lockup" href="' + esc(url("/")) + '" aria-label="InnerVerse Podcast home">'
+        '<img class="iv-footer-logo" src="' + esc(NAV_LOGO) + '" alt="" width="48" height="48" loading="lazy" decoding="async">'
+        '<span class="iv-footer-word">InnerVerse</span></a>'
+        '<p class="iv-footer-tagline">A podcast dedicated to prying open your third ear so you can stay in perpetual synchronicity.</p>'
+        '<p class="iv-footer-cred">With Chance Garton. Independently produced since 2015.</p>'
+        "</div>" + cta + "</div>"
+        '<nav class="iv-footer-cols" aria-label="Footer">' + cols + "</nav>"
+        '<div class="iv-footer-bottom"><span class="iv-footer-copy">&copy; Chance Garton 2015 to 2026</span>'
+        '<a class="iv-footer-top-link" href="#" data-act="top">Back to top' + ICON_UP + "</a></div>"
+        "</div></footer>"
     )
 
 
@@ -337,7 +414,7 @@ FONT_IW = ""  # IM Fell Great Primer is declared in src/css/00-fonts.css and loa
 # iv-nav-plus-precheck did), and ivImg for every script after it.
 HEAD_SCRIPT = r"""<script>
 (function(){var r=document.documentElement;
-try{if(localStorage.getItem('iv_session_token')&&localStorage.getItem('iv_plus_entitled')==='yes')r.classList.add('iv-plus-member');}catch(e){}
+try{if(localStorage.getItem('iv_session_token')){r.classList.add('iv-signed-in');if(localStorage.getItem('iv_plus_entitled')==='yes')r.classList.add('iv-plus-member');}}catch(e){}
 var IB=%s,IE={p:'png',j:'jpg',g:'gif',w:'webp',s:'svg'},IW=[300,500,750,1000,1500],IT=null;
 function itab(){if(IT)return IT;var s=window.IV_IMG_T;if(!s)return null;IT={};for(var i=0;i+9<=s.length;i+=9)IT[s.substr(i,7)]=s.substr(i+7,2);return IT;}
 function ikey(u){if(u.indexOf(IB+'/')!==0)return'';var r=u.slice(IB.length+1).split(/[?#]/)[0];return r.slice(0,r.lastIndexOf('/'));}
