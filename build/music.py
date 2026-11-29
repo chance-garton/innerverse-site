@@ -11,6 +11,12 @@ the live file again, so a song added after the last build still shows.
 
 Audio plays from https://audio.innerversepodcast.com/songs/<file>. A song's
 link is /music?song=<id>.
+
+Featured song (2026-11-29, Chance: "featured at the top of the music area", Electric Oceans first): the
+song with "featured": true in songs.json gets its own block between the hero and the list, with its
+lyrics written into the page (readable with scripts off and by search engines). Any song with
+"lyrics" shows them while it plays, the current line lit (music.js), in that block and in a lyrics
+panel opened from the player bar.
 """
 import json
 import os
@@ -28,6 +34,8 @@ I_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" ar
 I_SHUFFLE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="m15 15 6 6"></path><path d="m4 4 5 5"></path></svg>'
 I_NOTE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>'
 I_HEART = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"></path></svg>'
+I_LYRICS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11"></path><path d="M4 11h11"></path><path d="M4 16h7"></path><path d="M19 5v10"></path><circle cx="17" cy="16" r="2.4"></circle></svg>'
+I_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"></rect><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"></rect></svg>'
 I_LINK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"></path><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"></path></svg>'
 
 
@@ -102,6 +110,50 @@ def row(s, n, dates):
     )
 
 
+def lyrics_html(lines):
+    """The lyric lines, each carrying the second it starts (data-t) and, before a long instrumental,
+    the second the singing stops (data-e). A new verse gets a little room above it."""
+    out = []
+    for ln in lines or []:
+        cls = "ivm-ly" + (" ivm-ly-p" if ln.get("p") else "")
+        e = ' data-e="%s"' % ln["e"] if ln.get("e") is not None else ""
+        out.append('<p class="' + cls + '" data-t="%s"%s>' % (ln.get("t", 0), e) + esc(ln.get("l") or "") + "</p>")
+    return "".join(out)
+
+
+def featured_html(s, dates):
+    """The featured song: cover, title, its episode, Play, heart, link, and its lyrics when it has them."""
+    sid, title = s["id"], s.get("title") or ""
+    ep, ep_title = s.get("episode") or "", s.get("episodeTitle") or ""
+    art = iv_img(s.get("art") or "", 750)
+    has_ly = bool(s.get("lyrics"))
+    kick = "Featured song" + ('<span class="ivm-feat-wl"> &middot; with lyrics</span>' if has_ly else "")
+    meta = clock(s.get("seconds")) + ((" &middot; " + esc(month_year(dates.get(ep)))) if dates.get(ep) else "")
+    return (
+        '<section class="ivm-feat' + (" ivm-feat-ly" if has_ly else "") + '" id="ivm-feat" data-id="' + esc(sid) + '" aria-labelledby="ivm-feat-h">'
+        '<div class="ivm-feat-side">'
+        '<button type="button" class="ivm-feat-art" aria-label="Play ' + esc(title) + '">'
+        + ('<img src="' + esc(art) + '" alt="" width="300" height="300" decoding="async">' if art else "") +
+        '<span class="ivm-feat-pp" aria-hidden="true">' + I_PLAY.replace('width="18" height="18"', 'class="ivm-i-play" width="26" height="26"')
+        + I_PAUSE.replace('width="18" height="18"', 'class="ivm-i-pause" width="26" height="26"') + "</span></button>"
+        '<div class="ivm-feat-head">'
+        '<div class="ivm-kicker">' + I_NOTE + "<span>" + kick + "</span></div>"
+        '<h2 id="ivm-feat-h">' + esc(title) + "</h2>"
+        '<a class="ivm-feat-ep" href="' + esc(url("/episodes/" + ep)) + '"><span>From the episode</span>' + esc(ep_title) + "</a>"
+        '<p class="ivm-feat-meta">' + meta + "</p>"
+        '<div class="ivm-feat-btns"><button type="button" class="ivm-btn ivm-btn-primary ivm-feat-go">'
+        + I_PLAY.replace('width="18" height="18"', 'class="ivm-i-play" width="18" height="18"') + I_PAUSE.replace('width="18" height="18"', 'class="ivm-i-pause" width="18" height="18"')
+        + '<span>Play</span></button>'
+        '<button type="button" class="ivm-act ivm-heart" aria-pressed="false" aria-label="Save ' + esc(title) + ' to My library">' + I_HEART + "</button>"
+        '<button type="button" class="ivm-act ivm-share" aria-label="Copy a link to ' + esc(title) + '">' + I_LINK + "</button></div>"
+        "</div></div>"
+        + ('<div class="ivm-feat-lyr"><div class="ivm-lyr-k">' + I_LYRICS + '<span>Lyrics</span></div>'
+           '<div class="ivm-lyr" data-id="' + esc(sid) + '" tabindex="0" aria-label="Lyrics: ' + esc(title) + '">' + lyrics_html(s.get("lyrics")) + "</div></div>"
+           if has_ly else "") +
+        "</section>"
+    )
+
+
 def build(episodes):
     """episodes: the free index's list (slug, date, thumb), for each song's air date."""
     songs, source = load_songs()
@@ -119,6 +171,9 @@ def build(episodes):
              "duration": "PT%dM%dS" % (sec // 60, sec % 60), "byArtist": {"@id": LIVE_ORIGIN + "/#podcast"}}
         if s.get("art"):
             t["image"] = s["art"]
+        if s.get("lyrics"):
+            t["recordingOf"] = {"@type": "MusicComposition", "name": s.get("title") or "",
+                                "lyrics": {"@type": "CreativeWork", "text": "\n".join(l.get("l") or "" for l in s["lyrics"])}}
         tracks.append(t)
     ld = {
         "@context": "https://schema.org",
@@ -134,9 +189,10 @@ def build(episodes):
     data = {"songs": songs, "dates": {s["episode"]: dates.get(s["episode"], "") for s in songs if s.get("episode")},
             "audio": AUDIO_BASE, "live": SONGS_URL}
     hero_art = iv_img(first_art, 750)
+    featured = next((x for x in songs if x.get("featured")), None)
     body_html = (
         '<main id="iv-main"><div class="ivm" id="iv-music">'
-        '<header class="ivm-hero"><div class="ivm-hero-text">'
+        '<header class="ivm-hero' + (" ivm-hero-feat" if featured else "") + '"><div class="ivm-hero-text">'
         '<div class="ivm-kicker">' + I_NOTE + "<span>Original music</span></div>"
         "<h1>InnerVerse Music</h1>"
         '<p class="ivm-lede">Original songs made for InnerVerse episodes. Press play, then follow any song into the conversation behind it.</p>'
@@ -144,11 +200,14 @@ def build(episodes):
         '<div class="ivm-btns"><button type="button" class="ivm-btn ivm-btn-primary" id="ivm-playall">' + I_PLAY + "<span>Play all</span></button>"
         '<button type="button" class="ivm-btn ivm-btn-secondary" id="ivm-shuffle">' + I_SHUFFLE + "<span>Shuffle</span></button></div>"
         "</div>"
+        # with a featured song the block below carries the art, so the hero's own cover steps aside
+        + ("" if featured else
         '<div class="ivm-hero-art"><div class="ivm-hero-frame">'
         + ('<img id="ivm-hero-img" src="' + esc(hero_art) + '" alt="" width="320" height="320" decoding="async">' if hero_art else "") +
         '</div><div class="ivm-hero-cap"><span class="ivm-hero-k" id="ivm-hero-k">Newest song</span>'
-        '<span class="ivm-hero-t" id="ivm-hero-t">' + esc(songs[0].get("title") if songs else "") + "</span></div></div>"
-        "</header>"
+        '<span class="ivm-hero-t" id="ivm-hero-t">' + esc(songs[0].get("title") if songs else "") + "</span></div></div>")
+        + "</header>"
+        + (featured_html(featured, dates) if featured else "") +
         # Plus+ members only (the stylesheet hides it from everyone else): every song, or the ones they saved.
         '<div class="ivm-tools" id="ivm-tools"><div class="ivm-tabs" id="ivm-tabs" role="group" aria-label="Which songs to show">'
         '<button type="button" class="ivm-tab is-on" data-view="all" aria-pressed="true">All songs</button>'
