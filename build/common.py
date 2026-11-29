@@ -303,6 +303,10 @@ FOOTER_COLS = [
         ("Members log in", None, "out", "login"),
         ("Membership settings", "https://innerverseplus.memberful.com/account", "in", "settings"),
         ("Log out", None, "in", "logout"),
+        # The other memberships stay in the footer for people already on those platforms (Chance, 2026-11-25).
+        ("Join on Patreon", "https://www.patreon.com/innerverse", "all", "ext"),
+        ("Join on Substack", "https://innerversepodcast.substack.com", "all", "ext"),
+        ("Join on YouTube", "https://www.youtube.com/@InnerVersePodcast/join", "all", "ext"),
     ]),
     ("Sessions", "all", [
         ("Biofield Tuning", "/biofield-tuning", "all"),
@@ -320,8 +324,6 @@ FOOTER_COLS = [
         ("TikTok", "https://www.tiktok.com/@innerversepodcast", "all", "ext"),
         ("Telegram", "https://t.me/innerversepodcast", "all", "ext"),
         ("Telegram group", "https://t.me/+iZBaVmVvxZ05NjQx", "all", "ext"),
-        ("Substack", "https://innerversepodcast.substack.com", "all", "ext"),
-        ("Patreon", "https://www.patreon.com/innerverse", "all", "ext"),
     ]),
     ("Account", "member", [
         ("Membership settings", "https://innerverseplus.memberful.com/account", "all", "settings"),
