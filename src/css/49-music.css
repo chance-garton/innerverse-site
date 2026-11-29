@@ -190,10 +190,9 @@ a.ivm-bar-e:hover{color:var(--lapis-lit);}
 @media (prefers-reduced-motion:reduce){.ivm-eq i{animation:none;transform:scaleY(.7);}.ivm-bar{transition:none;}}
 
 /* ---- the featured song and its lyrics (2026-11-29) ---- */
-.ivm-feat{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;margin:0 0 44px;padding:32px;border-radius:var(--radius-xl);border:1px solid var(--line);background:radial-gradient(120% 140% at 0% 0%,rgba(59,116,204,0.20) 0%,rgba(59,116,204,0.04) 55%,transparent 100%),var(--card);box-shadow:0 24px 70px rgba(0,0,0,0.28);}
-.ivm-feat:not(.ivm-feat-ly){grid-template-columns:200px minmax(0,1fr);align-items:center;}
+.ivm-feat{position:relative;display:block;margin:0 0 44px;padding:28px;border-radius:var(--radius-xl);border:1px solid var(--line);background:radial-gradient(120% 140% at 0% 0%,rgba(59,116,204,0.20) 0%,rgba(59,116,204,0.04) 55%,transparent 100%),var(--card);box-shadow:0 24px 70px rgba(0,0,0,0.28);}
 .ivm-hero.ivm-hero-feat{padding-bottom:36px;}
-.ivm-feat-side{display:flex;flex-direction:column;gap:22px;min-width:0;}
+.ivm-feat-side{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;min-width:0;}
 .ivm-feat-art{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;border-radius:var(--radius-lg,14px);overflow:hidden;background:var(--surface);cursor:pointer;box-shadow:0 0 0 1px rgba(59,116,204,0.25),0 18px 50px rgba(59,116,204,0.30);}
 .ivm-feat-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
 .ivm-feat-art:hover img{transform:scale(1.03);}
@@ -211,7 +210,10 @@ a.ivm-bar-e:hover{color:var(--lapis-lit);}
 .ivm-feat-btns{display:flex;align-items:center;gap:6px;padding-top:6px;}
 .ivm-feat-btns .ivm-btn{margin-right:6px;min-width:128px;}
 .ivm-feat .ivm-act{opacity:1;}
-.ivm-feat-lyr{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;}
+.ivm-feat-lyr{display:none;flex-direction:column;gap:12px;min-width:0;min-height:0;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);}
+/* the lyrics open only once the featured song has been played (Chance, 2026-11-29) */
+.ivm-feat.is-open .ivm-feat-lyr{display:flex;animation:ivmPitch .3s ease;}
+.ivm-feat-lyr .ivm-lyr{height:380px;}
 .ivm-lyr-k{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;line-height:1.2;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);}
 .ivm-lyr-k svg{width:15px;height:15px;}
 
@@ -250,13 +252,15 @@ a.ivm-ls-e:hover{color:var(--lapis-lit);}
 .ivm-ls-card .ivm-lyr{flex:1;min-height:0;height:auto;padding-left:4px;}
 
 @media (max-width:900px){
-  .ivm-feat{grid-template-columns:220px minmax(0,1fr);gap:28px;padding:24px;}
+  .ivm-feat{padding:24px;}
+  .ivm-feat-side{grid-template-columns:170px minmax(0,1fr);gap:24px;}
   .ivm-feat h2{font-size:34px;}
   .ivm-lyr{height:460px;}
   .ivm-lyr .ivm-ly{font-size:23px;}
 }
 @media (max-width:700px){
-  .ivm-feat,.ivm-feat:not(.ivm-feat-ly){display:block;margin:0 -4px 32px;padding:16px 16px 4px;}
+  .ivm-feat{margin:0 -4px 32px;padding:16px;}
+  .ivm-feat.is-open{padding-bottom:4px;}
   .ivm-feat-side{display:grid;grid-template-columns:112px minmax(0,1fr);gap:6px 14px;align-items:start;}
   .ivm-feat-btns{margin-top:10px;}
   .ivm-feat-pp{right:8px;bottom:8px;width:40px;height:40px;}
@@ -272,7 +276,8 @@ a.ivm-ls-e:hover{color:var(--lapis-lit);}
   .ivm-feat-head{display:contents;}
   .ivm-feat-art{grid-row:1 / 4;}
   .ivm-feat-head > *:not(.ivm-feat-btns){grid-column:2;}
-  .ivm-feat-lyr{margin-top:18px;}
+  .ivm-feat-lyr{margin-top:16px;padding-top:12px;}
+  .ivm-feat-lyr .ivm-lyr{height:330px;}
   .ivm-lyr{height:330px;}
   .ivm-lyr .ivm-ly{font-size:20px;}
   .ivm-lyr .ivm-ly-p{margin-top:18px;}

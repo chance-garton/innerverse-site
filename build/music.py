@@ -134,8 +134,7 @@ def featured_html(s, dates):
         '<div class="ivm-feat-side">'
         '<button type="button" class="ivm-feat-art" aria-label="Play ' + esc(title) + '">'
         + ('<img src="' + esc(art) + '" alt="" width="300" height="300" decoding="async">' if art else "") +
-        '<span class="ivm-feat-pp" aria-hidden="true">' + I_PLAY.replace('width="18" height="18"', 'class="ivm-i-play" width="26" height="26"')
-        + I_PAUSE.replace('width="18" height="18"', 'class="ivm-i-pause" width="26" height="26"') + "</span></button>"
+        "</button>"
         '<div class="ivm-feat-head">'
         '<div class="ivm-kicker">' + I_NOTE + "<span>" + kick + "</span></div>"
         '<h2 id="ivm-feat-h">' + esc(title) + "</h2>"
@@ -167,7 +166,7 @@ def build(episodes):
     tracks = []
     for s in songs:
         sec = int(s.get("seconds") or 0)
-        t = {"@type": "MusicRecording", "name": s.get("title") or "", "url": canonical + "?song=" + s["id"],
+        t = {"@type": "MusicRecording", "name": s.get("title") or "", "url": canonical + "?song=" + (s.get("slug") or s["id"]),
              "duration": "PT%dM%dS" % (sec // 60, sec % 60), "byArtist": {"@id": LIVE_ORIGIN + "/#podcast"}}
         if s.get("art"):
             t["image"] = s["art"]

@@ -40,6 +40,9 @@
   function clock(sec) { sec = Math.max(0, Math.floor(sec || 0)); var s = sec % 60; return Math.floor(sec / 60) + ':' + (s < 10 ? '0' : '') + s; }
   function monthYear(d) { var p = String(d || '').split('-'); return p.length >= 2 && MONTHS[+p[1] - 1] ? MONTHS[+p[1] - 1] + ' ' + p[0] : ''; }
   function byId(id) { for (var i = 0; i < songs.length; i++) if (songs[i].id === id) return songs[i]; return null; }
+  /* a song's address carries its title alone (slug, 2026-11-29); links shared before that carry the id */
+  function bySlug(x) { if (!x) return null; for (var i = 0; i < songs.length; i++) if (songs[i].slug === x) return songs[i]; return byId(x); }
+  function slugOf(s) { return s.slug || s.id; }
   function rowOf(id) { return listEl.querySelector('.ivm-row[data-id="' + String(id).replace(/"/g, '') + '"]'); }
   function member() { return !!(lib && lib.member()); }
 
@@ -123,6 +126,7 @@
       var fs = byId(featEl.getAttribute('data-id')), fon = !!(cur && fs && cur.id === fs.id);
       featEl.classList.toggle('is-current', fon);
       featEl.classList.toggle('is-playing', fon && playing);
+      if (fon && (playing || audio.currentTime > 0)) featEl.classList.add('is-open'); else if (!fon) featEl.classList.remove('is-open');
       var fl = featEl.querySelector('.ivm-feat-go span'); if (fl) fl.textContent = fon && playing ? 'Pause' : (fon && audio.currentTime > 1 ? 'Resume' : 'Play');
       featEl.querySelectorAll('.ivm-feat-art,.ivm-feat-go').forEach(function (b) { if (fs) b.setAttribute('aria-label', (fon && playing ? 'Pause ' : 'Play ') + fs.title); });
     }
@@ -285,7 +289,8 @@
       var mine = !!cur && box.getAttribute('data-id') === cur.id;
       box.classList.toggle('is-live', mine && (audio.currentTime > 0 || !audio.paused));
       var lines = box.querySelectorAll('.ivm-ly'), a = mine ? lineAt(lines, now) : -1;
-      if (box._a === a && !jump) return;
+      if (!box.clientHeight) { box._a = undefined; return; }   /* closed: light it when it opens */
+    if (box._a === a && !jump) return;
       box._a = a;
       for (var i = 0; i < lines.length; i++) { lines[i].classList.toggle('is-on', i === a); lines[i].classList.toggle('is-past', a > -1 && i < a); }
       if (a < 0 || (box._held && Date.now() - box._held < 4000)) return;
@@ -360,7 +365,7 @@
   boxes().forEach(wireBox);
 
   /* ---------------- a link to one song ---------------- */
-  function linkFor(song) { return window.location.origin + '/music?song=' + encodeURIComponent(song.id); }
+  function linkFor(song) { return window.location.origin + '/music?song=' + encodeURIComponent(slugOf(song)); }
   function share(song) {
     var u = linkFor(song);
     if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
@@ -462,7 +467,7 @@
     if (LIBMODE) return;
     var q = [];
     if (view === 'saved') q.push('view=saved');
-    if (cur) q.push('song=' + encodeURIComponent(cur.id));
+    if (cur) q.push('song=' + encodeURIComponent(slugOf(cur)));
     try { window.history.replaceState(null, '', '/music' + (q.length ? '?' + q.join('&') : '')); } catch (e) {}
   }
   function announce() {
@@ -567,7 +572,7 @@
   function fromAddress() {
     if (LIBMODE) return;
     var id = ''; try { id = new URLSearchParams(window.location.search).get('song') || ''; } catch (e) {}
-    var s = id && byId(id);
+    var s = id && bySlug(id);
     if (!s) {
       /* Continue listening: the song last played on this device waits in the bar, one tap away */
       var c = window.ivListen && window.ivListen.cur(), rid = c && /^s:/.test(c.key) ? c.key.slice(2) : '';
