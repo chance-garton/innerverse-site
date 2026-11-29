@@ -20,3 +20,23 @@ html.iv-2026 .iv-plus-pubinfo .iv-sticky-main > * + * { margin-top: 40px; }
    and paragraphs at 1.6em of their own size); keep it identical. */
 .iv-plus-public .iv-lock { font-family: Abel, Manrope, "Segoe UI", Helvetica, Arial, sans-serif; color: #fff; }
 .iv-plus-public .iv-lock p { line-height: 1.6em; }
+
+/* Members' page loader (2026-11-29). From the first paint until episode.js
+   has drawn the member's page (iv-plus-ep) or put the join screen back
+   (iv-plus-nodata); a visitor never sees it. */
+.iv-plus-loading { display: none; }
+html.iv-plus-member:not(.iv-plus-ep):not(.iv-plus-nodata) .iv-plus-loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; min-height: 56vh; padding: 48px 16px; box-sizing: border-box;
+}
+.iv-plus-loading-ring {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 3px solid rgba(232,185,35,0.22); border-top-color: rgb(232,185,35);
+  animation: iv-plus-spin 0.9s linear infinite;
+}
+.iv-plus-loading-text {
+  font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: rgba(233,238,246,0.7);
+}
+@keyframes iv-plus-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .iv-plus-loading-ring { animation-duration: 2.4s; } }
