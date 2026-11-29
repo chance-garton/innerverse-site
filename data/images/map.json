@@ -27000,6 +27000,32 @@
    1500
   ]
  },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/doctor-craig-koniver/electric-oceans-song-cover.jpg": {
+  "bytes": {
+   "orig.jpg": 1204240,
+   "w1000.webp": 141946,
+   "w300.webp": 20858,
+   "w500.webp": 46964,
+   "w750.webp": 88928
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1254,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-doctor-craig-koniver/electric-oceans-song-cover",
+  "w": 1254,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/does-christianity-need-the-devil/no-devil-no-priests-music-cover.jpg": {
   "bytes": {
    "orig.jpg": 108830,
