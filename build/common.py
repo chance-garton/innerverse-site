@@ -319,11 +319,16 @@ def footer():
             head = '<span class="iv-footer-visitor">' + head[0] + '</span><span class="iv-footer-member">' + head[1] + "</span>"
         cols += '<div class="iv-footer-col"><div class="iv-footer-col-head">' + head + "</div>" + items + "</div>"
     return (
+        # Restyled 2026-11-29 (Chance: the old footer was never in line with the rest of the site). It now speaks
+        # the site's own language: the header's lockup, the eyebrow labels and tokens of the home page.
+        # Styles: src/css/69-footer.css.
         '<footer id="iv-footer"><div class="iv-footer-inner"><div class="iv-footer-brand">'
-        '<h2 class="iv-footer-title">InnerVerse <span class="iv-footer-accent">with Chance Garton</span></h2>'
-        '<p class="iv-footer-tagline">A podcast dedicated to prying open your third ear<br>so you can stay in perpetual synchronicity.</p>'
+        '<a class="iv-footer-lockup" href="' + esc(url("/")) + '" aria-label="InnerVerse Podcast home">'
+        '<img class="iv-footer-logo" src="' + esc(NAV_LOGO) + '" alt="" width="48" height="48" loading="lazy" decoding="async">'
+        '<span class="iv-footer-word">InnerVerse</span></a>'
+        '<p class="iv-footer-tagline">A podcast dedicated to prying open your third ear so you can stay in perpetual synchronicity.</p>'
+        '<p class="iv-footer-cred">With Chance Garton. Independently produced since 2015.</p>'
         '</div><div class="iv-footer-cols">' + cols + "</div></div>"
-        '<div class="iv-footer-rule"></div>'
         '<div class="iv-footer-bottom"><span class="iv-footer-copy">&copy; Chance Garton 2015 to 2026</span></div>'
         "</footer>"
     )
