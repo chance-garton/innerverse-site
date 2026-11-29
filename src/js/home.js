@@ -37,7 +37,11 @@
   var ARROW = '<svg class="ivh-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
   var SEARCH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>';
   var LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
-  var SPARK = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path><circle cx="12" cy="12" r="2.2"></circle></svg>';
+
+  var I_CHAT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>';
+  var I_LIB = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z"></path></svg>';
+  var I_MUSIC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"></path><circle cx="6.5" cy="18" r="2.5"></circle><circle cx="16.5" cy="16" r="2.5"></circle></svg>';
+  var I_FIELD = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="5" ry="9"></ellipse><ellipse cx="12" cy="12" rx="9" ry="9"></ellipse><circle cx="12" cy="12" r="1.4"></circle></svg>';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -61,7 +65,7 @@
   function showOf(e) {
     var shows = e.shows || [];
     if (shows.indexOf('Vibe Rant') >= 0 && shows.indexOf('Astro-Herbalism') < 0) return (SHOW_LABEL['Vibe Rant'] || 'Vibe Rant') + (e.num != null && e.num !== '' ? ' \u00b7 Episode ' + e.num : '');
-    var s = shows[0] || 'InnerVerse'; return SHOW_LABEL[s] || s;
+    var s = shows[0] || 'InnerVerse'; if (/^innerverse$/i.test(s)) s = 'InnerVerse'; return SHOW_LABEL[s] || s;
   }
   function monthYear(d) {
     var p = String(d || '').split('-');
@@ -91,13 +95,19 @@
   var nameLink = $('.ivh-namelink');
   if (nameLink) nameLink.setAttribute('href', ABOUT_URL);
 
+  /* A Plus+ member's hero (2026-11-29): a welcome in place of the paragraph that introduces the show to a stranger. */
+  var heroMember = document.createElement('div');
+  heroMember.className = 'ivh-hero-member';
+  heroMember.innerHTML = '<div class="ivh-label">InnerVerse Plus+ &middot; Member</div><p class="ivh-hero-welcome" id="ivh-welcome">Welcome back.</p>';
+  heroText.appendChild(heroMember);
+
   var heroExtra = document.createElement('div');
   heroExtra.className = 'ivh-hero-extra';
   heroExtra.style.display = 'contents';
   heroExtra.innerHTML =
     '<div class="ivh-btns">' +
       '<a class="ivh-btn ivh-btn-primary" id="ivh-watch-latest" href="/episodes">Watch the latest</a>' +
-      '<a class="ivh-btn ivh-btn-secondary" href="/episodes">Explore the archive</a>' +
+      '<a class="ivh-btn ivh-btn-secondary" id="ivh-explore-archive" href="/episodes">Explore the archive</a>' +
     '</div>' +
     '<div class="ivh-cred">Independently produced since 2015</div>';
   heroText.appendChild(heroExtra);
@@ -113,7 +123,7 @@
       '</picture>' +
     '</div>' +
     '<div class="ivh-latest-wrap">' +
-      '<div class="ivh-label ivh-latest-eyebrow">New episode</div>' +
+      '<div class="ivh-label ivh-latest-eyebrow">' + (document.documentElement.classList.contains('iv-plus-member') ? '&nbsp;' : 'New episode') + '</div>' +
       '<a class="ivh-latest" id="ivh-latest" href="/episodes">' +
         thumbHtml('', '', 'none', true) +
         '<div class="ivh-latest-body"><div class="ivh-label-sm">Latest</div>' +
@@ -144,13 +154,16 @@
       '</div>' +
     '</div></section>' +
 
+    /* Continue listening (listen.js, 2026-11-26; its own section above the newest episodes since 2026-11-29). Members only. */
+    '<section class="ivh-sec ivh-cont" id="ivh-cont-sec" hidden><div class="ivh-wrap"><div class="ivcl-rowwrap" id="ivh-continue" hidden></div></div></section>' +
+
     /* New this month */
     '<section class="ivh-sec ivh-new" aria-labelledby="ivh-new-h"><div class="ivh-wrap">' +
       '<div class="ivh-head"><div class="ivh-head-text"><div class="ivh-label">Latest</div>' +
       '<h2 class="ivh-h2" id="ivh-new-h">New this month</h2></div>' +
-      '<a class="ivh-btn ivh-btn-secondary ivh-btn-sm" href="/episodes">View all episodes' + ARROW + '</a></div>' +
+      '<a class="ivh-btn ivh-btn-secondary ivh-btn-sm ivh-new-all" href="/episodes"><span>View all episodes</span>' + ARROW + '</a></div>' +
       '<div class="ivh-grid" id="ivh-grid">' + skelCards + '</div>' +
-      '<div class="ivh-new-foot"><a class="ivh-btn ivh-btn-secondary ivh-btn-sm" href="/episodes">View all episodes' + ARROW + '</a></div>' +
+      '<div class="ivh-new-foot"><a class="ivh-btn ivh-btn-secondary ivh-btn-sm ivh-new-all" href="/episodes"><span>View all episodes</span>' + ARROW + '</a></div>' +
     '</div></section>' +
 
     /* Plus+ */
@@ -180,17 +193,16 @@
       '<div class="ivh-plus-member">' +
         '<div class="ivh-member-head"><img class="ivh-plus-logo" src="' + sized(PLUS_LOGO, 300) + '" alt="" loading="lazy" width="52" height="52">' +
           '<div class="ivh-member-head-text"><div class="ivh-label">InnerVerse Plus+ &middot; Member</div>' +
-          '<h2 class="ivh-h2" id="ivh-welcome">Welcome back.</h2></div></div>' +
-        '<div class="ivcl-rowwrap" id="ivh-continue" hidden></div>' +   /* Continue listening (listen.js, 2026-11-26) */
-        '<div class="ivh-tiles">' +
-          '<a class="ivh-tile" id="ivh-tile-new" href="/plus">' + thumbHtml('', '', 'ivh-play-gold') +
-            '<div class="ivh-label-sm">New for Plus+</div><div class="ivh-tile-title">&nbsp;</div></a>' +
-          '<a class="ivh-tile" id="ivh-tile-recent" href="/plus">' + thumbHtml('', '', 'ivh-play-gold') +
-            '<div class="ivh-label-sm">Recently added</div><div class="ivh-tile-title">&nbsp;</div></a>' +
-          '<a class="ivh-tile" href="https://circle.innerversepodcast.com/"><div class="ivh-soon">' + SPARK + '<span class="ivh-label-sm">Live now</span></div>' +
-            '<div class="ivh-label-sm">Inner Circle</div><div class="ivh-tile-title">Join the members\' chat</div></a>' +
-          '<a class="ivh-tile" href="/plus"><div class="ivh-mosaic" id="ivh-mosaic"><span></span><span></span><span></span><span></span></div>' +
-            '<div class="ivh-label-sm">The archive</div><div class="ivh-tile-title">Browse every Plus+ episode</div></a>' +
+          '<h2 class="ivh-h2">Your membership</h2></div></div>' +
+        '<div class="ivh-shorts">' +
+          '<a class="ivh-short" href="https://circle.innerversepodcast.com/"><span class="ivh-short-i">' + I_CHAT + '</span>' +
+            '<span class="ivh-short-text"><span class="ivh-short-t">Inner Circle chat</span><span class="ivh-short-d">Talk with Chance and the other members</span></span></a>' +
+          '<a class="ivh-short" href="/library"><span class="ivh-short-i">' + I_LIB + '</span>' +
+            '<span class="ivh-short-text"><span class="ivh-short-t">My library</span><span class="ivh-short-d">Your saved episodes, songs and notes</span></span></a>' +
+          '<a class="ivh-short" href="/music"><span class="ivh-short-i">' + I_MUSIC + '</span>' +
+            '<span class="ivh-short-text"><span class="ivh-short-t">InnerVerse Music</span><span class="ivh-short-d">Every song from the show</span></span></a>' +
+          '<a class="ivh-short" href="/biofield-anatomy"><span class="ivh-short-i">' + I_FIELD + '</span>' +
+            '<span class="ivh-short-text"><span class="ivh-short-t">Biofield Anatomy</span><span class="ivh-short-d">The interactive 3D map</span></span></a>' +
         '</div>' +
       '</div>' +
     '</div></section>' +
@@ -304,23 +316,28 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
   setTimeout(scheduleFit, 1500);
 
-  function fillPhoneLatest(top) {
-    var prem = top.__premiere;
-    mlatest.setAttribute('href', epHref(top));
-    mlatest.setAttribute('aria-label', (prem ? prem.text + ': ' : 'Watch the latest episode: ') + clean(top.title));
+  function fillPhoneLatest(top, asMember) {
+    var prem = top.__premiere, full = !!(asMember && top.__full);
+    mlatest.setAttribute('href', top.__href || epHref(top));
+    mlatest.setAttribute('aria-label', (prem ? prem.text + ': ' : full ? 'Watch the latest full episode: ' : 'Watch the latest episode: ') + clean(top.title));
     $('.ivh-mlatest-thumb', mlatest).innerHTML = top.thumb ? '<img src="' + esc(sized(top.thumb, 500)) + '" alt="" loading="eager" fetchpriority="high" decoding="async">' : '';
     $('.ivh-mlatest-meta', mlatest).innerHTML = prem ? '<span class="ivh-prem">' + esc(prem.text) + '</span>'
+      : full ? '<span class="ivh-prem">' + (top.__early ? 'Early access' : 'New') + ' &middot; Full episode</span>' + (top.duration ? ' &middot; ' + esc(top.duration) : '')
       : 'Latest &middot; ' + esc(showOf(top)) + (top.duration ? ' &middot; ' + esc(top.duration) : '');
     $('.ivh-mlatest-guest', mlatest).textContent = guestLine(top);
     $('.ivh-mlatest-title', mlatest).textContent = trimTitle(top.title, top);
     scheduleFit();
     if (!PHONE_MQ.matches) return;
-    getJSON('episodes/' + encodeURIComponent(top.slug) + '.json').then(function (d) {
+    var want = top.freeSlug || top.slug;
+    teaserFor = want;
+    getJSON('episodes/' + encodeURIComponent(want) + '.json').then(function (d) {
+      if (teaserFor !== want) return;
       var f = (d && d.fields) || {};
       teaser = sentences(f['Intro Paragraph 1'] || f['Intro Paragraph'] || '');
       fitScreenOne();
     })['catch'](function () {});
   }
+  var teaserFor = '';
   if (PHONE_MQ.matches) {
     var newLabel = $('.ivh-new .ivh-label');
     if (newLabel) newLabel.textContent = 'Episodes';
@@ -356,22 +373,44 @@
     });
   } catch (e) {}
 
-  /* ---------------- member swap ---------------- */
+  /* ---------------- member swap ----------------
+     2026-11-29 (Chance): a signed-in Plus+ member's home page is about the membership. Every episode link
+     goes to the page a member should land on (the full, extended episode where one exists), the newest
+     full episode leads the page (marked "Early access" until the free version is out), and the search and
+     the archive buttons use the Plus+ archive. A visitor's page is as it was. */
   var plusSec = document.getElementById('ivh-plus');
+  var contSec = document.getElementById('ivh-cont-sec'), contRow = document.getElementById('ivh-continue');
+  function isMember() { return document.documentElement.classList.contains('iv-plus-member'); }
   function firstName() {
     try { return String(localStorage.getItem('iv_plus_name') || '').trim().split(/\s+/)[0] || ''; } catch (e) { return ''; }
   }
+  function setBtn(a, href, text) {
+    if (!a) return;
+    a.setAttribute('href', href);
+    var sp = a.querySelector('span');
+    if (sp) sp.textContent = text; else a.textContent = text;
+  }
+  function syncCont() { if (contSec) contSec.hidden = !isMember() || contRow.hidden; }
   function syncMember() {
-    var member = document.documentElement.classList.contains('iv-plus-member');
+    var member = isMember();
     plusSec.classList.toggle('ivh-member', member);
     var fn = member ? firstName() : '';
     var w = document.getElementById('ivh-welcome');
     if (w) w.textContent = fn ? 'Welcome back, ' + clean(fn) + '.' : 'Welcome back.';
+    setBtn(document.getElementById('ivh-explore-archive'), member ? '/plus' : '/episodes', member ? 'Browse Plus+ episodes' : 'Explore the archive');
+    Array.prototype.forEach.call(root.querySelectorAll('.ivh-new-all'), function (a) {
+      setBtn(a, member ? '/plus' : '/episodes', member ? 'View all Plus+ episodes' : 'View all episodes');
+    });
+    var q = document.getElementById('iv-home-q');
+    if (q) q.setAttribute('aria-label', member ? 'Search Plus+ episodes' : 'Search episodes');
+    syncCont();
   }
   syncMember();
-  if (window.ivListen) window.ivListen.row(document.getElementById('ivh-continue'), { limit: 8 });
+  if (window.ivListen) window.ivListen.row(contRow, { limit: 8 });
+  syncCont();
   if (window.MutationObserver) {
-    new MutationObserver(syncMember).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(function () { syncMember(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(syncCont).observe(contRow, { attributes: true, attributeFilter: ['hidden'] });
   }
   var loginBtn = document.getElementById('ivh-plus-login');
   loginBtn.addEventListener('click', function (ev) {
@@ -384,23 +423,50 @@
   /* ---------------- data ---------------- */
   var episodes = [];
   var extra = null;
+  var freeState = 0, plusState = 0;   /* 0 not asked, 1 asked, 2 in, 3 failed */
+  var plusRaw = [], mList = null, mExtra = null, paintedAs = '';
 
   function cardHtml(e) {
     return '<a class="ivh-card" href="' + esc(epHref(e)) + '">' + thumbHtml(sized(e.thumb, 500), '', 'none') +
       '<div class="ivh-card-body"><div class="ivh-label-sm">' + esc(showOf(e)) + (e.duration ? ' &middot; ' + esc(e.duration) : '') + '</div>' +
       '<div class="ivh-card-title">' + esc(clean(e.title)) + '</div></div></a>';
   }
+  function memberCardHtml(e) {
+    return '<a class="ivh-card" href="' + esc(e.__href) + '">' + thumbHtml(sized(e.thumb, 500), '', 'none') +
+      '<div class="ivh-card-body"><div class="ivh-card-k"><span class="ivh-label-sm">' + esc(showOf(e)) + (e.duration ? ' &middot; ' + esc(e.duration) : '') + '</span>' +
+      (e.__full ? '<span class="ivh-fullmark">Full episode</span>' : '') + '</div>' +
+      '<div class="ivh-card-title">' + esc(e.title) + '</div></div></a>';
+  }
 
-  getJSON('episodes-index.json').then(function (d) {
+  /* The members' list: plus-index.json holds, for every episode a member can browse, the page a member
+     should land on (/plus/<slug> for a full episode, the free page where there is no extended version).
+     Runtime and guests of a free-only row come from its row in the free index. */
+  function memberList() {
+    if (mList) return mList;
+    var free = {};
+    episodes.forEach(function (e) { free[e.slug] = e; });
+    mList = byDateDesc(plusRaw.map(function (e) {
+      var o = {}, k; for (k in e) o[k] = e[k];
+      var fs = o.freeSlug || o.slug, twin = free[fs];
+      var p = window.ivPremiere && window.ivPremiere(fs);
+      o.title = plusTitle(o.title);
+      o.__full = /\/plus\//.test(o.url || '');
+      o.__href = relUrl(o.url || ('/plus/' + encodeURIComponent(o.slug)));
+      o.duration = o.__full ? (o.plusDuration || '') : ((twin && twin.duration) || '');
+      if (!(o.guests && o.guests.length) && twin && twin.guests) o.guests = twin.guests;
+      if (!o.__full && twin && twin.shows && twin.shows.length) o.shows = twin.shows;   /* a free-only row reads as it does for a visitor */
+      if (!o.year && o.date) o.year = parseInt(String(o.date).slice(0, 4), 10) || undefined;
+      if (o.__full) o.__early = !!p || (freeState === 2 && !twin);   /* the free version is not out yet */
+      else if (p) { o.__premiere = p; if (p.date) o.date = p.date; }
+      return o;
+    }));
+    return mList;
+  }
+
+  function paintVisitor() {
     /* 2026-11-22 (Chance): an episode whose page is up before its premiere is
        labelled as coming, dated to its premiere day, and "Watch the latest"
        goes to the newest episode that is already out. */
-    var all = (d && d.episodes) || [];
-    all.forEach(function (e) {
-      var p = window.ivPremiere && window.ivPremiere(e.slug);
-      if (p) { e.__premiere = p; if (p.date) e.date = p.date; }
-    });
-    episodes = byDateDesc(all);
     if (!episodes.length) return;
     var top = episodes[0];
     var prem = top.__premiere;
@@ -416,9 +482,65 @@
     document.getElementById('ivh-watch-latest').setAttribute('href', epHref(out));
     fillPhoneLatest(top);
     document.getElementById('ivh-grid').innerHTML = episodes.slice(1, 7).map(cardHtml).join('');
+    paintedAs = 'visitor';
+  }
+  function paintMember() {
+    var list = memberList();
+    if (!list.length) { paintVisitor(); return; }
+    var top = list[0];
+    var prem = top.__premiere;
+    var out = list.filter(function (e) { return !e.__premiere; })[0] || top;
+    var latest = document.getElementById('ivh-latest');
+    latest.setAttribute('href', top.__href);
+    latest.innerHTML = thumbHtml(sized(top.thumb, 500), '', 'none', true) +
+      '<div class="ivh-latest-body"><div class="ivh-label-sm' + (prem ? ' ivh-prem' : top.__full ? ' ivh-full' : '') + '">' +
+        (prem ? esc(prem.text) : (top.__full ? 'Full episode' : 'Latest &middot; ' + esc(showOf(top))) + (top.duration ? ' &middot; ' + esc(top.duration) : '')) + '</div>' +
+      '<div class="ivh-latest-title">' + esc(top.title) + '</div></div>';
+    var eyebrow = document.querySelector('.ivh-latest-eyebrow');
+    if (eyebrow) eyebrow.textContent = top.__full ? (top.__early ? 'Early access' : 'New full episode') : (prem ? 'Coming up' : 'New episode');
+    document.getElementById('ivh-watch-latest').setAttribute('href', out.__href);
+    fillPhoneLatest(top, true);
+    document.getElementById('ivh-grid').innerHTML = list.filter(function (e) { return e !== top; }).slice(0, 6).map(memberCardHtml).join('');
+    paintedAs = 'member';
+  }
+  /* Draws whichever page the person should see, once what it needs is in. A member's page waits for the
+     members' list (and the free list, or its failure) so no free link is ever shown to a member first. */
+  function paint() {
+    if (isMember()) {
+      loadPlus();
+      if (plusState === 2 && freeState >= 2) paintMember();
+      else if (plusState === 3 && freeState === 2) paintVisitor();
+    } else if (freeState === 2) {
+      paintVisitor();
+    }
     if (pendingQuery) runSearch();
-  })['catch'](function () {});
+  }
+  function loadPlus() {
+    if (plusState) return;
+    plusState = 1;
+    getJSON('plus-index.json').then(function (p) {
+      plusRaw = (p && p.episodes) || [];
+      mList = null;
+      plusState = plusRaw.length ? 2 : 3;
+      paint();
+    })['catch'](function () { plusState = 3; paint(); });
+  }
 
+  freeState = 1;
+  getJSON('episodes-index.json').then(function (d) {
+    var all = (d && d.episodes) || [];
+    all.forEach(function (e) {
+      var p = window.ivPremiere && window.ivPremiere(e.slug);
+      if (p) { e.__premiere = p; if (p.date) e.date = p.date; }
+    });
+    episodes = byDateDesc(all);
+    mList = null;
+    freeState = episodes.length ? 2 : 3;
+    paint();
+  })['catch'](function () { freeState = 3; paint(); });
+  if (isMember()) loadPlus();
+
+  /* The visitor's Plus+ section shows the newest full episode behind its lock. */
   getJSON('episodes/_manifest.json').then(function (m) {
     var np = m && m.newestPlus;
     if (!np || !np.slug) return;
@@ -433,27 +555,6 @@
       frame.insertBefore(img, frame.firstChild);
     }
     document.getElementById('ivh-plus-art-label').innerHTML = 'Full episode' + (np.duration ? ' &middot; ' + esc(np.duration) : '');
-    var t1 = document.getElementById('ivh-tile-new');
-    t1.setAttribute('href', href);
-    t1.innerHTML = thumbHtml(sized(np.thumb, 500), '', 'ivh-play-gold') +
-      '<div class="ivh-label-sm">New for Plus+</div><div class="ivh-tile-title">' + esc(plusTitle(np.title)) + '</div>';
-    return getJSON('plus-index.json').then(function (p) {
-      /* Members' pages first: plus-index also lists free shows cross-listed
-         into /plus browsing (REDIRECTS), which live under /episodes. */
-      var all = byDateDesc((p && p.episodes) || []).filter(function (e) { return e.slug !== np.slug; });
-      var list = all.filter(function (e) { return /\/plus\//.test(e.url || ''); });
-      if (list.length < 5) list = all;
-      var r = list[0];
-      if (r) {
-        var t2 = document.getElementById('ivh-tile-recent');
-        t2.setAttribute('href', relUrl(r.url || ('/plus/' + r.slug)));
-        t2.innerHTML = thumbHtml(sized(r.thumb, 500), '', 'ivh-play-gold') +
-          '<div class="ivh-label-sm">Recently added</div><div class="ivh-tile-title">' + esc(plusTitle(r.title)) + '</div>';
-      }
-      document.getElementById('ivh-mosaic').innerHTML = list.slice(1, 5).map(function (e) {
-        return e.thumb ? '<img src="' + esc(sized(e.thumb, 300)) + '" alt="" loading="lazy" decoding="async">' : '<span></span>';
-      }).join('');
-    });
   })['catch'](function () {});
 
   /* ---------------- search ---------------- */
@@ -472,12 +573,25 @@
   }
   /* Same matching and ordering as the /episodes search (shared function
      lives in iv-episodes-search). The local copy is only a fallback. */
+  function memberSearch() { return isMember() && plusState === 2 && freeState >= 2; }
+  function searchList() { return memberSearch() ? memberList() : episodes; }
+  /* The mentions file is keyed by the free page's slug; the members' list also answers to its own slugs. */
+  function searchExtra() {
+    if (!memberSearch()) return extra || {};
+    if (mExtra && mExtra.from === extra) return mExtra.map;
+    var out = {}, k, src = extra || {};
+    for (k in src) out[k] = src[k];
+    memberList().forEach(function (e) { if (e.freeSlug && e.freeSlug !== e.slug && src[e.freeSlug] && !out[e.slug]) out[e.slug] = src[e.freeSlug]; });
+    mExtra = { from: extra, map: out };
+    return out;
+  }
   function find(q) {
+    var list = searchList();
     if (window.ivEpisodeSearch && window.ivEpisodeSearch.filter) {
-      return window.ivEpisodeSearch.filter(episodes, extra || {}, q, {}, '', true);
+      return window.ivEpisodeSearch.filter(list, searchExtra(), q, {}, '', true);
     }
     var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return episodes.filter(function (e) {
+    return list.filter(function (e) {
       var h = (e.title + ' ' + (e.guests || []).join(' ') + ' ' + (e.topics || []).join(' ') + ' ' +
         (e.shows || []).join(' ') + ' ' + (e.tags || []).join(' ') + ' ' + ((extra || {})[e.slug] || '')).toLowerCase();
       return terms.every(function (t) { return h.indexOf(t) !== -1; });
@@ -494,7 +608,8 @@
     if (any(e.title)) return 'title match';
     return 'episode notes';
   }
-  function allHref(q) { return '/episodes?q=' + encodeURIComponent(q); }
+  function archivePath() { return memberSearch() ? '/plus' : '/episodes'; }
+  function allHref(q) { return archivePath() + '?q=' + encodeURIComponent(q); }
   function close() {
     box.classList.remove('ivh-open');
     input.setAttribute('aria-expanded', 'false');
@@ -507,18 +622,19 @@
   function runSearch() {
     var q = input.value.trim();
     if (q.length < 2) { drop.innerHTML = ''; rows = []; close(); return; }
-    if (!episodes.length) { pendingQuery = true; return; }
+    if (isMember() ? (plusState < 2 || freeState < 2) : !episodes.length) { pendingQuery = true; return; }
+    if (!searchList().length) { pendingQuery = true; return; }
     pendingQuery = false;
     var found = find(q);
     var html = found.slice(0, 4).map(function (e) {
       var img = e.thumb ? '<img src="' + esc(sized(e.thumb, 300)) + '" alt="" loading="lazy">' : '<span class="ivh-row-noimg"></span>';
-      return '<a class="ivh-row" role="option" href="' + esc(epHref(e)) + '">' + img +
+      return '<a class="ivh-row" role="option" href="' + esc(e.__href || epHref(e)) + '">' + img +
         '<div class="ivh-row-text"><div class="ivh-row-title">' + esc(clean(e.title)) + '</div>' +
         '<div class="ivh-row-meta">' + esc([showOf(e), monthYear(e.date), why(e, q)].filter(Boolean).join(' · ')) + '</div></div></a>';
     }).join('');
     if (!found.length) html = '<div class="ivh-none">Nothing matched yet. Try a guest, a subject or a single word.</div>';
     html += '<a class="ivh-all" role="option" href="' + esc(allHref(q)) + '">' +
-      (found.length ? 'See all ' + found.length + ' result' + (found.length === 1 ? '' : 's') + ' in the archive' : 'Search the full archive') + ARROW + '</a>';
+      (found.length ? 'See all ' + found.length + ' result' + (found.length === 1 ? '' : 's') + (memberSearch() ? ' in the Plus+ archive' : ' in the archive') : (memberSearch() ? 'Search the Plus+ archive' : 'Search the full archive')) + ARROW + '</a>';
     drop.innerHTML = html;
     rows = Array.prototype.slice.call(drop.querySelectorAll('a'));
     hl = -1;
@@ -543,7 +659,7 @@
       ev.preventDefault();
       var q = input.value.trim();
       if (hl >= 0 && rows[hl]) { location.href = rows[hl].getAttribute('href'); return; }
-      location.href = q ? allHref(q) : '/episodes';
+      location.href = q ? allHref(q) : archivePath();
     } else if (k === 'Escape') {
       close();
     }
@@ -553,7 +669,7 @@
   findBtn.addEventListener('click', function (ev) {
     ev.preventDefault(); ev.stopPropagation();
     var q = input.value.trim() || phTerm;
-    location.href = q ? allHref(q) : '/episodes';
+    location.href = q ? allHref(q) : archivePath();
   });
   input.setAttribute('placeholder', PH_REST);
   setTimeout(function () {

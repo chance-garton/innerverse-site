@@ -1,0 +1,56 @@
+/* The home page as a signed-in Plus+ member sees it (2026-11-29, Chance: a member's home page is about
+   the membership and never sends them to a page without their benefits). Everything here is behind
+   html.iv-plus-member, or is a piece only a member's page draws; a visitor's page is untouched.
+   Script: src/js/home.js ("member swap"). */
+
+/* hero: a welcome in place of the paragraph that introduces the show */
+.ivh-hero-member{display:none;flex-direction:column;gap:8px;}
+html.iv-plus-member .ivh-hero-member{display:flex;}
+html.iv-plus-member #iv-home-root .ivh-identity{display:none;}
+.ivh-hero-member .ivh-label{color:var(--gold-text);}
+#iv-home-root .ivh-hero-welcome{margin:0;font-family:var(--font-display);font-weight:500;font-size:26px;line-height:1.2;letter-spacing:-0.3px;color:var(--ink);}
+html.iv-plus-member #iv-home-root #ivh-watch-latest{background:var(--gold);color:var(--on-gold);}
+html.iv-plus-member #iv-home-root #ivh-explore-archive,
+html.iv-plus-member #iv-home-root .ivh-new-all{border-color:rgba(216,170,60,0.65);}
+html.iv-plus-member #iv-home-root #ivh-explore-archive:hover,
+html.iv-plus-member #iv-home-root .ivh-new-all:hover{border-color:var(--gold);background:rgba(216,170,60,0.10);}
+
+/* the newest full episode */
+html.iv-plus-member .ivh-latest-eyebrow{color:var(--gold-text);}
+html.iv-plus-member #iv-home-root .ivh-latest{border-color:rgba(216,170,60,0.45);}
+html.iv-plus-member #iv-home-root .ivh-latest:hover{border-color:var(--gold);}
+.ivh-label-sm.ivh-full{color:var(--gold-text);}
+
+/* Continue listening, its own section above the newest episodes */
+.ivh-cont{padding-top:40px;padding-bottom:40px;}
+.ivh-cont[hidden]{display:none!important;}
+
+/* cards: a quiet mark on the ones that are the full, extended episode */
+.ivh-card-k{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.ivh-fullmark{flex:0 0 auto;font-family:var(--font-sans);font-weight:700;font-size:11px;line-height:1.2;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-text);}
+html.iv-plus-member #iv-home-root a.ivh-card:hover .ivh-thumb{border-color:var(--gold);}
+
+/* Your membership: the ways in */
+.ivh-shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+#iv-home-root .ivh-short{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--card);border:1px solid var(--line);color:var(--ink);transition:border-color .2s ease;}
+#iv-home-root a.ivh-short:hover{border-color:var(--gold);}
+.ivh-short-i{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-text);background:rgba(216,170,60,0.10);border:1px solid rgba(216,170,60,0.35);}
+.ivh-short-i svg{display:block;}
+.ivh-short-text{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ivh-short-t{font-family:var(--font-sans);font-weight:700;font-size:15px;line-height:1.3;color:var(--ink);}
+.ivh-short-d{font-family:var(--font-sans);font-size:13px;line-height:1.4;color:var(--ink-muted);}
+@media (max-width:1200px){
+  .ivh-shorts{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:700px){
+  .ivh-hero-member{order:7;margin:16px 20px 0;align-items:center;text-align:center;}
+  #iv-home-root .ivh-hero-welcome{font-size:22px;}
+  .ivh-cont{order:10;padding:28px 20px 8px;border-top:0;}
+  .ivh-shorts{grid-template-columns:1fr;gap:10px;}
+  #iv-home-root .ivh-short{padding:14px 16px;}
+}
+
+/* footer, every page: a member's archive link is the Plus+ archive */
+.iv-footer-link.iv-footer-member{display:none;}
+html.iv-plus-member .iv-footer-link.iv-footer-visitor{display:none;}
+html.iv-plus-member .iv-footer-link.iv-footer-member{display:inline-block;}

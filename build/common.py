@@ -273,7 +273,8 @@ def nav(active="", inner_whirled=False, vibe_rant=False):
 
 FOOTER_COLS = [
     ("Listen &amp; Watch", [
-        ("All Episodes", "/episodes", False),
+        ("All Episodes", "/episodes", False, "visitor"),
+        ("Plus+ Episodes", "/plus", False, "member"),  # 2026-11-29 (Chance): a member is never sent to the free archive
         ("InnerVerse Music", "/music", False),
         ("InnerVerse App", "https://circle.innerversepodcast.com/app/", False),
         ("YouTube", "https://www.youtube.com/@InnerVersePodcast", True),
@@ -304,11 +305,13 @@ def footer():
     cols = ""
     for head, links in FOOTER_COLS:
         items = ""
-        for label, href, ext in links:
+        for link in links:
+            label, href, ext = link[:3]
+            who = (" iv-footer-" + link[3]) if len(link) > 3 else ""
             if href is None:
                 items += '<button type="button" class="iv-footer-link iv-footer-login">' + label + "</button>"
             else:
-                items += '<a href="' + esc(url(href)) + '" class="iv-footer-link"' + (' target="_blank" rel="noopener"' if ext else "") + ">" + label + "</a>"
+                items += '<a href="' + esc(url(href)) + '" class="iv-footer-link' + who + '"' + (' target="_blank" rel="noopener"' if ext else "") + ">" + label + "</a>"
         cols += '<div class="iv-footer-col"><div class="iv-footer-col-head">' + head + "</div>" + items + "</div>"
     return (
         '<footer id="iv-footer"><div class="iv-footer-inner"><div class="iv-footer-brand">'
