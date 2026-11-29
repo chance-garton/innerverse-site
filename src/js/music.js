@@ -8,7 +8,12 @@
    there, and a Saved view of the list with its own Play saved.
 
    The same script plays the saved songs on /library (the data block says mode "library"): there the
-   list holds only the member's saved songs, newest save first, and the address is left alone. */
+   list holds only the member's saved songs, newest save first, and the address is left alone.
+
+   Featured song and lyrics (2026-11-29): the song marked featured in songs.json has its own block at the
+   top of /music (build/music.py), Electric Oceans first. A song with lyrics shows them while it plays,
+   the line being sung lit and kept in view: in that block and in a lyrics panel opened from the bar's
+   Lyrics button (on /library too). Tapping a line plays from there. */
 (function () {
   'use strict';
   var root = document.getElementById('iv-music') || document.getElementById('iv-library'), blob = document.getElementById('ivm-data');
@@ -27,6 +32,7 @@
   var I_SHUFFLE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="m15 15 6 6"></path><path d="m4 4 5 5"></path></svg>';
   var I_LINK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"></path><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"></path></svg>';
   var I_POP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg>';
+  var I_LYRICS = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11"></path><path d="M4 11h11"></path><path d="M4 16h7"></path><path d="M19 5v10"></path><circle cx="17" cy="16" r="2.4"></circle></svg>';
   var I_HEART = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"></path></svg>';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -59,7 +65,8 @@
       '<div class="ivm-bar-seek"><span class="ivm-bar-time ivm-t-now">0:00</span>' +
         '<input type="range" class="ivm-range" min="0" max="100" step="1" value="0" aria-label="Position in the song">' +
         '<span class="ivm-bar-time ivm-t-all">0:00</span></div>' +
-      '<div class="ivm-bar-end"><button type="button" class="ivm-bar-heart" aria-pressed="false" aria-label="Save this song to My library">' + I_HEART.replace('width="17" height="17"', 'width="19" height="19"') + '</button>' +
+      '<div class="ivm-bar-end"><button type="button" class="ivm-bar-lyr" hidden aria-pressed="false" aria-label="Lyrics" title="Lyrics">' + I_LYRICS + '</button>' +
+        '<button type="button" class="ivm-bar-heart" aria-pressed="false" aria-label="Save this song to My library">' + I_HEART.replace('width="17" height="17"', 'width="19" height="19"') + '</button>' +
         '<button type="button" class="ivm-bar-shuf" aria-pressed="false" aria-label="Shuffle">' + I_SHUFFLE + '</button>' +
         '<button type="button" class="ivm-bar-pop" aria-label="Pop out: keep playing in a small window" title="Pop out: keep playing in a small window">' + I_POP + '</button></div>' +
     '</div>';
@@ -69,6 +76,7 @@
   var bNow = bar.querySelector('.ivm-t-now'), bAll = bar.querySelector('.ivm-t-all'), bShuf = bar.querySelector('.ivm-bar-shuf'), bHeart = bar.querySelector('.ivm-bar-heart');
   var heroImg = document.getElementById('ivm-hero-img'), heroK = document.getElementById('ivm-hero-k'), heroT = document.getElementById('ivm-hero-t');
   var shuffleBtn = document.getElementById('ivm-shuffle'), playAllBtn = document.getElementById('ivm-playall');
+  var bLyr = bar.querySelector('.ivm-bar-lyr'), featEl = document.getElementById('ivm-feat');
 
   /* ---------------- playing ---------------- */
   var audio = new Audio(); audio.preload = 'none';
@@ -111,6 +119,13 @@
     bar.classList.toggle('is-playing', playing);
     bPP.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     if (heroK && cur) heroK.textContent = playing ? 'Now playing' : 'Up next';
+    if (featEl) {
+      var fs = byId(featEl.getAttribute('data-id')), fon = !!(cur && fs && cur.id === fs.id);
+      featEl.classList.toggle('is-current', fon);
+      featEl.classList.toggle('is-playing', fon && playing);
+      var fl = featEl.querySelector('.ivm-feat-go span'); if (fl) fl.textContent = fon && playing ? 'Pause' : (fon && audio.currentTime > 1 ? 'Resume' : 'Play');
+      featEl.querySelectorAll('.ivm-feat-art,.ivm-feat-go').forEach(function (b) { if (fs) b.setAttribute('aria-label', (fon && playing ? 'Pause ' : 'Play ') + fs.title); });
+    }
   }
   function select(song, play, quiet) {
     if (!song) return;
@@ -127,6 +142,7 @@
       if (heroT) heroT.textContent = song.title || '';
       if (!quiet) address();
       session(song);
+      lyricsFor(song);
     }
     paintHearts();
     bar.classList.add('is-on');
@@ -184,7 +200,9 @@
     var t = audio.currentTime || 0, d = +bRange.max || 1;
     bRange.value = t; bRange.style.setProperty('--p', Math.min(100, t / d * 100) + '%');
     bNow.textContent = clock(t);
+    lightLyrics();
   });
+  audio.addEventListener('seeked', function () { lightLyrics(true); });
   bRange.addEventListener('input', function () {
     dragging = true;
     bRange.style.setProperty('--p', Math.min(100, bRange.value / (+bRange.max || 1) * 100) + '%');
@@ -227,6 +245,120 @@
     toast('Playing in the small window.');
   });
 
+
+  /* ---------------- lyrics, lit as they are sung ---------------- */
+  /* Every lyrics box on the page (the featured block's, the panel's) is a .ivm-lyr with one <p> per line,
+     each carrying the second it starts (data-t) and, before a long instrumental, the second the
+     singing stops (data-e). A box only lights up while its own song is the one playing. It follows
+     the singing unless the listener has just scrolled it themselves. */
+  var LEAD = 0.2, pendingSeek = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lyricsHtml(song) {
+    return (song.lyrics || []).map(function (l) {
+      return '<p class="ivm-ly' + (l.p ? ' ivm-ly-p' : '') + '" data-t="' + (+l.t || 0) + '"' + (l.e != null ? ' data-e="' + (+l.e) + '"' : '') + '>' + esc(l.l) + '</p>';
+    }).join('');
+  }
+  function boxes() { return Array.prototype.slice.call(document.querySelectorAll('.ivm-lyr')); }
+  function wireBox(box) {
+    if (box._wired) return; box._wired = true;
+    var hold = function () { box._held = Date.now(); };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { box.addEventListener(ev, hold, { passive: true }); });
+    box.addEventListener('click', function (e) {
+      var p = e.target.closest('.ivm-ly'); if (!p) return;
+      var song = byId(box.getAttribute('data-id')); if (!song) return;
+      var t = Math.max(0, (+p.getAttribute('data-t') || 0) - 0.15);
+      box._held = 0;
+      if (cur && cur.id === song.id && audio.readyState > 0) { try { audio.currentTime = t; } catch (x) {} if (audio.paused) toggle(); }
+      else { pendingSeek = t; select(song, true); }
+    });
+  }
+  function lineAt(lines, now) {
+    var a = -1;
+    for (var i = 0; i < lines.length; i++) { if (+lines[i].getAttribute('data-t') - LEAD <= now) a = i; else break; }
+    if (a > -1) { var e = lines[a].getAttribute('data-e'); if (e != null && now > +e) a = -1; }
+    return a;
+  }
+  function lightLyrics(jump) {
+    var now = audio.currentTime || 0;
+    boxes().forEach(function (box) {
+      wireBox(box);
+      var mine = !!cur && box.getAttribute('data-id') === cur.id;
+      box.classList.toggle('is-live', mine && (audio.currentTime > 0 || !audio.paused));
+      var lines = box.querySelectorAll('.ivm-ly'), a = mine ? lineAt(lines, now) : -1;
+      if (box._a === a && !jump) return;
+      box._a = a;
+      for (var i = 0; i < lines.length; i++) { lines[i].classList.toggle('is-on', i === a); lines[i].classList.toggle('is-past', a > -1 && i < a); }
+      if (a < 0 || (box._held && Date.now() - box._held < 4000)) return;
+      var ln = lines[a], top = ln.offsetTop - box.clientHeight * 0.36 + ln.offsetHeight / 2;
+      try { box.scrollTo({ top: Math.max(0, top), behavior: reduce || jump ? 'auto' : 'smooth' }); } catch (x) { box.scrollTop = top; }
+    });
+  }
+  audio.addEventListener('loadedmetadata', function () {
+    if (pendingSeek == null) return;
+    try { audio.currentTime = pendingSeek; } catch (x) {}
+    pendingSeek = null;
+  });
+
+  /* the lyrics panel: opened from the bar, over the page, with the bar still under it */
+  var sheet = null;
+  function sheetOpen() { return !!(sheet && !sheet.hidden); }
+  function closeSheet() {
+    if (!sheetOpen()) return;
+    sheet.hidden = true; document.documentElement.classList.remove('ivm-lyr-open');
+    bLyr.setAttribute('aria-pressed', 'false');
+    try { bLyr.focus(); } catch (x) {}
+  }
+  function fillSheet(song) {
+    if (!sheet) return;
+    sheet.querySelector('.ivm-ls-img').src = img(song.art, 300);
+    sheet.querySelector('.ivm-ls-t').textContent = song.title || '';
+    var ep = sheet.querySelector('.ivm-ls-e'); ep.textContent = song.episodeTitle || ''; ep.href = '/episodes/' + encodeURIComponent(song.episode || '');
+    var box = sheet.querySelector('.ivm-lyr'); box.setAttribute('data-id', song.id); box.setAttribute('aria-label', 'Lyrics: ' + (song.title || ''));
+    box.innerHTML = lyricsHtml(song); box._a = undefined; box.scrollTop = 0;
+  }
+  function openSheet() {
+    if (!cur || !cur.lyrics || !cur.lyrics.length) return;
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.className = 'ivm-lsheet'; sheet.hidden = true;
+      sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'false'); sheet.setAttribute('aria-labelledby', 'ivm-ls-t');
+      sheet.innerHTML = '<div class="ivm-ls-card"><div class="ivm-ls-head"><img class="ivm-ls-img" alt="" width="52" height="52">' +
+        '<div class="ivm-ls-txt"><span class="ivm-ls-k">' + I_LYRICS.replace('width="19" height="19"', 'width="13" height="13"') + 'Lyrics</span><span class="ivm-ls-t" id="ivm-ls-t"></span><a class="ivm-ls-e" href="#"></a></div>' +
+        '<button type="button" class="ivm-ls-x" aria-label="Close the lyrics"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>' +
+        '<div class="ivm-lyr ivm-lyr-big" tabindex="0"></div></div>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.ivm-ls-x')) closeSheet(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheetOpen()) closeSheet(); });
+    }
+    fillSheet(cur);
+    sheet.style.bottom = bar.offsetHeight + 'px';
+    sheet.hidden = false; document.documentElement.classList.add('ivm-lyr-open');
+    bLyr.setAttribute('aria-pressed', 'true');
+    lightLyrics(true);
+    try { sheet.querySelector('.ivm-ls-x').focus(); } catch (x) {}
+  }
+  function lyricsFor(song) {
+    var has = !!(song && song.lyrics && song.lyrics.length);
+    bLyr.hidden = !has;
+    bar.classList.toggle('has-lyr', has);
+    if (sheetOpen()) { if (has) fillSheet(song); else closeSheet(); }
+    lightLyrics(true);
+  }
+  bLyr.addEventListener('click', function () { if (sheetOpen()) closeSheet(); else openSheet(); });
+  window.addEventListener('resize', function () { if (sheetOpen()) sheet.style.bottom = bar.offsetHeight + 'px'; });
+
+  /* ---------------- the featured song ---------------- */
+  if (featEl) {
+    featEl.addEventListener('click', function (e) {
+      var song = byId(featEl.getAttribute('data-id')); if (!song) return;
+      if (e.target.closest('a') || e.target.closest('.ivm-lyr')) return;
+      if (e.target.closest('.ivm-share')) { share(song); return; }
+      if (e.target.closest('.ivm-heart')) { heart(song, e.target.closest('.ivm-heart')); return; }
+      if (e.target.closest('.ivm-feat-art,.ivm-feat-go')) { if (cur && cur.id === song.id) toggle(); else select(song, true); }
+    });
+  }
+  boxes().forEach(wireBox);
+
   /* ---------------- a link to one song ---------------- */
   function linkFor(song) { return window.location.origin + '/music?song=' + encodeURIComponent(song.id); }
   function share(song) {
@@ -263,6 +395,7 @@
       if (s && h) paintHeart(h, s);
     });
     if (cur) paintHeart(bHeart, cur);
+    if (featEl) { var fsg = byId(featEl.getAttribute('data-id')), fh = featEl.querySelector('.ivm-heart'); if (fsg && fh) paintHeart(fh, fsg); }
     var n = savedIds().length, c = document.getElementById('ivm-saved-n');
     if (c) { c.textContent = n ? String(n) : ''; c.hidden = !n; }
   }
