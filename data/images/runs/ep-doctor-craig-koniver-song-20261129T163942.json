@@ -1,0 +1,25 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-doctor-craig-koniver-song",
+ "bytes_added": 0,
+ "copied": [
+  {
+   "bytes_added": 0,
+   "h": 1254,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-doctor-craig-koniver/electric-oceans-song-cover",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/doctor-craig-koniver/electric-oceans-song-cover.jpg",
+   "w": 1254,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-11-29T16:39:45+00:00",
+ "skipped": [],
+ "started": "2026-11-29T16:39:42+00:00"
+}
