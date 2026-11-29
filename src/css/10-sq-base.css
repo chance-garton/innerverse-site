@@ -641,46 +641,6 @@ body:not(.sqs-edit-mode) #header{display:none!important;}
 body{padding-top:112px!important;}
 @media (max-width:860px){ body{padding-top:112px!important;} }
 
-/* ============================================================
-   IV SITE FOOTER — custom sitewide footer
-   Namespaced iv-footer-*, independent of iv-nav-* above.
-   ============================================================ */
-#iv-footer{background:#08090d;border-top:1px solid rgba(255,255,255,.06);padding:64px 32px 32px;}
-.iv-footer-inner{max-width:1200px;margin:0 auto;}
-.iv-footer-brand{max-width:560px;margin-bottom:52px;}
-.iv-footer-title{
-  font-family:"Fjalla One",sans-serif;font-weight:700;font-size:30px;
-  letter-spacing:1px;line-height:1.3;color:#fff;text-transform:uppercase;
-  margin:0 0 16px;
-}
-.iv-footer-accent{color:rgb(0,137,255);}
-.iv-footer-tagline{font-family:"Manrope",sans-serif;font-size:15px;line-height:1.7;color:rgba(255,255,255,.6);margin:0;}
-.iv-footer-cols{display:grid;grid-template-columns:repeat(3,minmax(160px,220px));gap:40px;margin-bottom:48px;}
-.iv-footer-col{display:flex;flex-direction:column;gap:14px;}
-.iv-footer-col-head{
-  font-family:"Fjalla One",sans-serif;font-size:12.5px;letter-spacing:2px;
-  color:rgb(0,137,255);text-transform:uppercase;margin-bottom:4px;
-}
-.iv-footer-link{
-  display:inline-block;width:fit-content;margin:0;padding:0;border:0;
-  -webkit-appearance:none;appearance:none;
-  font:inherit;font-family:"Manrope",sans-serif;font-size:14.5px;font-weight:400;
-  color:#fff;text-decoration:none;
-  background:none;cursor:pointer;text-align:left;
-  transition:color .15s ease;
-}
-.iv-footer-link:hover,.iv-footer-link:focus-visible{color:rgb(0,137,255);}
-.iv-footer-rule{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,.08);}
-.iv-footer-bottom{max-width:1200px;margin:0 auto;padding:22px 0 0;}
-.iv-footer-copy{font-family:"Manrope",sans-serif;font-size:13px;color:rgba(255,255,255,.35);}
-@media (max-width:700px){
-  .iv-footer-cols{grid-template-columns:1fr 1fr;}
-}
-@media (max-width:460px){
-  .iv-footer-cols{grid-template-columns:1fr;}
-  .iv-footer-title{font-size:24px;}
-}
-
 /* Hide the old site's native footer sections */
 #footer-sections{display:none!important;}
 

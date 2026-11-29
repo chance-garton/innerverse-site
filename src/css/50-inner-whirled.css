@@ -63,8 +63,6 @@ html.iv-iw .iv-banner{background:#150F28;border-top-color:rgba(109,63,240,0.5);}
 html.iv-iw .iv-banner a{color:var(--lapis-lit);border-bottom-color:rgba(165,150,245,0.45);}
 /* the comments band: the older iv-comments rule paints it black to navy, which outranks the Lapis surface */
 html.iv-2026.iv-iw section.blog-item-comments{background:var(--surface)!important;background-image:none!important;}
-html.iv-iw #iv-footer{background:#0C0819;}
-html.iv-iw .iv-footer-accent,html.iv-iw .iv-footer-col-head,html.iv-iw .iv-footer-link:hover{color:var(--lapis-lit);}
 
 /* ---- /plus: violet furniture, gold on the membership marks ---- */
 html.iv-2026.iv-plus-ep.iv-iw .iv-header-topic,
