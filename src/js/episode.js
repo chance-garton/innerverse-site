@@ -4059,3 +4059,49 @@
   function check() { if (!isNaN(at) && Date.now() >= at) { b.remove(); return true; } return false; }
   if (!check()) setInterval(check, 30000);
 })();
+
+/* Full screen on an iPad when the site runs as a home-screen web app
+   (2026-12-01, an iPad listener). iPadOS turns the browser's full screen
+   off there, so YouTube and Vimeo hide their full screen button. On those
+   iPads only, a Full screen button joins the Watch/Listen row and fills the
+   screen with the player; phones, Android, computers and a normal Safari
+   tab keep the players' own full screen and never see it. Twin of the
+   app's NEED_VFULL in inner-circle app/index.html. */
+(function () {
+  var d = document, root = d.documentElement;
+  var needed = !(d.fullscreenEnabled || d.webkitFullscreenEnabled) &&
+    !/iPhone|iPod/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  if (!needed) return;
+  function set(on) {
+    root.classList.toggle('iv-vfull', !!on);
+    var b = d.getElementById('iv-vfull-btn'); if (b) b.setAttribute('aria-pressed', String(!!on));
+  }
+  var exit = d.createElement('button');
+  exit.type = 'button'; exit.className = 'iv-vfull-exit'; exit.textContent = 'Exit full screen';
+  exit.addEventListener('click', function () { set(false); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('pagehide', function () { set(false); });
+  function add() {
+    var ratio = d.querySelector('.iv-ratio');
+    if (!ratio || d.getElementById('iv-vfull-btn')) return !!ratio;
+    var b = d.createElement('button');
+    b.type = 'button'; b.className = 'iv-pip-btn iv-vfull-btn'; b.id = 'iv-vfull-btn';
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span>Full screen</span>';
+    b.addEventListener('click', function () {
+      if (!exit.parentNode) d.body.appendChild(exit);
+      set(true);
+    });
+    var row = d.querySelector('.iv-toggle-btns');
+    if (row) row.appendChild(b);
+    else ratio.parentNode.insertBefore(b, ratio.nextSibling);
+    /* Listen hides the watch panel: leave full screen with it */
+    d.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('.iv-tbtn[data-panel="listen"]');
+      if (t) set(false);
+    });
+    return true;
+  }
+  var tries = 0;
+  (function poll() { if (add() || ++tries > 40) return; setTimeout(poll, 500); })();
+})();
