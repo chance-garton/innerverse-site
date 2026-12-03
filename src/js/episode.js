@@ -1063,9 +1063,10 @@
         topics: linkedIds(f['Topics']), cats: linkedIds(f['Show Categories']),
         guests: linkedIds(f['Guests']), date: f['Publish Date'] || '',
         thumb: f['Thumbnail URL'] || '', num: f['Episode Number'],
-        topicLine: f['Topic Line'] || ''
+        topicLine: f['Topic Line'] || '', subjects: f['Subject Tags'] || []
       };
     });
+    relSubjectWeights(docs);
     var n = docs.length, df = {};
     docs.forEach(function (d) { Object.keys(d.tf).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
     docs.forEach(function (d) {
@@ -1077,6 +1078,29 @@
       d.vec = vec; d.norm = Math.sqrt(sum) || 1;
     });
     return docs;
+  }
+
+  /* Subject tags (search phase 1, 2026-12-03). Each shared subject counts
+     by how rare it is (log of catalogue size over the episodes carrying
+     it, divided by its maximum), so two episodes on the Etruscans count
+     for more than two on consciousness. The sum is capped at 2.5 and
+     weighted 3 in the rank, a supporting signal next to the text score.
+     Tested on the whole catalogue: every page still fills six cards, about
+     two cards in six change, and the tuned examples above still hold.
+     Shared with the /plus related cards below. */
+  function relSubjectWeights(docs) {
+    var df = {}, n = docs.length || 1, max = Math.log(n) || 1;
+    docs.forEach(function (d) { (d.subjects || []).forEach(function (t) { df[t] = (df[t] || 0) + 1; }); });
+    docs.forEach(function (d) {
+      d.sw = {};
+      (d.subjects || []).forEach(function (t) { d.sw[t] = Math.log(n / df[t]) / max; });
+    });
+  }
+  function relSubjectScore(a, b) {
+    var sum = 0;
+    if (!a.sw || !b.sw) return 0;
+    Object.keys(a.sw).forEach(function (t) { if (b.sw[t] !== undefined) sum += a.sw[t]; });
+    return Math.min(2.5, sum);
   }
 
   function relCosine(a, b) {
@@ -1106,6 +1130,7 @@
         + 4.5 * relOverlap(me.guests, d.guests)
         + 2 * relOverlap(me.topics, d.topics)
         + 1.5 * relOverlap(me.cats, d.cats)
+        + 3 * relSubjectScore(me, d)
         + Math.max(0, 0.5 - years * 0.08);
       if (score >= REL_FLOOR) scored.push({ doc: d, score: score });
     });
@@ -2537,9 +2562,11 @@
       words.forEach(function (w) { tf[w] = (tf[w] || 0) + 1; });
       return {
         slug: p.slug || '', title: p.title || '', url: p.url || '', tf: tf,
-        shows: p.shows || [], themes: p.themes || [], date: p.date || '', thumb: p.thumb || ''
+        shows: p.shows || [], themes: p.themes || [], date: p.date || '', thumb: p.thumb || '',
+        subjects: p.tags || []
       };
     });
+    relSubjectWeights(docs);
     var n = docs.length, df = {};
     docs.forEach(function (d) { Object.keys(d.tf).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
     docs.forEach(function (d) {
@@ -2579,6 +2606,7 @@
       var score = 10 * plusRelCosine(me, d)
         + 3 * plusRelOverlap(me.themes, d.themes)
         + 2 * plusRelOverlap(me.shows, d.shows)
+        + 3 * relSubjectScore(me, d)
         + Math.max(0, 0.5 - years * 0.08);
       if (score >= PLUSREL_FLOOR) scored.push({ doc: d, score: score });
     });
