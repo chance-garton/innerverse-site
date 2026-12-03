@@ -721,6 +721,7 @@ class Related:
                 "guests": linked_ids(f.get("Guests")), "date": f.get("Publish Date") or "",
                 "thumb": f.get("Thumbnail URL") or "", "num": f.get("Episode Number"),
                 "topicLine": f.get("Topic Line") or "",
+                "subjects": f.get("Subject Tags") or [],
             })
         n = len(docs)
         df = {}
@@ -736,6 +737,16 @@ class Related:
                 ss += v * v
             d["vec"] = vec
             d["norm"] = math.sqrt(ss) or 1
+        # Subject tags (search phase 1, 2026-12-03): each shared subject adds
+        # by rarity, log(n / episodes carrying it) / log(n), capped at 2.5 and
+        # weighted 3. Twin of relSubjectWeights/relSubjectScore in episode.js.
+        sdf = {}
+        for d in docs:
+            for t in d["subjects"]:
+                sdf[t] = sdf.get(t, 0) + 1
+        smax = math.log(n) if n > 1 else 1
+        for d in docs:
+            d["sw"] = {t: math.log(n / sdf[t]) / smax for t in d["subjects"]}
         self.docs = docs
         self.by_slug = {d["slug"]: d for d in docs}
         self.live = live_slugs
@@ -745,6 +756,10 @@ class Related:
         small, large = (a, b) if len(a["vec"]) < len(b["vec"]) else (b, a)
         dot = sum(v * large["vec"].get(w, 0) for w, v in small["vec"].items())
         return dot / (a["norm"] * b["norm"])
+
+    @staticmethod
+    def _subjects(a, b):
+        return min(2.5, sum(w for t, w in a["sw"].items() if t in b["sw"]))
 
     @staticmethod
     def _overlap(a, b):
@@ -769,6 +784,7 @@ class Related:
                     pass
             score = (10 * self._cos(me, d) + 4.5 * self._overlap(me["guests"], d["guests"])
                      + 2 * self._overlap(me["topics"], d["topics"]) + 1.5 * self._overlap(me["cats"], d["cats"])
+                     + 3 * self._subjects(me, d)
                      + max(0, 0.5 - years * 0.08))
             if score >= 3.0:
                 scored.append((score, d))
