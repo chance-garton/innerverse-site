@@ -108,8 +108,9 @@
     document.documentElement.classList.add('ivr-on');
     Array.prototype.forEach.call(document.querySelectorAll('audio,video'), function (m) { try { m.pause(); } catch (e) {} });
     var track = el.querySelector('.ivr-track');
-    // a phone only starts a video by itself when it is muted: start muted there, with Tap for sound (2026-12-06)
-    V = { i: i, L: L, player: null, ready: false, muted: matchMedia('(pointer:coarse)').matches, el: el, track: track };
+    // with sound from the start: the tap that opened it allows that (Chance, 2026-12-07: never start muted);
+    // only if a phone refuses does it fall back to muted with Tap for sound (watchStart)
+    V = { i: i, L: L, player: null, ready: false, muted: false, el: el, track: track };
     ui();
     var s0 = track.querySelector('.ivr-slide[data-i="' + i + '"]'); if (s0) track.scrollTop = s0.offsetTop;
     var t = null;
