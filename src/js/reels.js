@@ -15,7 +15,6 @@
 
   var I_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg>';
   var I_BIG = I_PLAY.replace('width="18" height="18"', 'width="34" height="34"');
-  var I_SM = I_PLAY.replace('width="18" height="18"', 'width="12" height="12"');
   var I_X = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>';
   var I_UP = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>';
   var I_DOWN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
@@ -41,10 +40,13 @@
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.getAttribute('data-rid') && !t.getAttribute('data-fixed')) { t.setAttribute('data-fixed', '1'); t.src = 'https://i.ytimg.com/vi/' + t.getAttribute('data-rid') + '/hqdefault.jpg'; } }, true);
   Array.prototype.forEach.call(root.querySelectorAll('img[data-rid]'), fixImg);
 
+  function len(s) { s = Math.round(+s || 0); return s > 0 ? Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) : ''; }
   function tileHtml(r) {
+    var d = len(r.seconds);
     return '<a class="ivr-tile" href="' + base() + '/reels?v=' + esc(r.id) + '" data-id="' + esc(r.id) + '">' +
-      '<img src="' + esc(thumb(r.id)) + '" data-rid="' + esc(r.id) + '" alt="" width="270" height="480" loading="lazy" decoding="async">' +
-      '<span class="ivr-tile-p">' + I_SM + '</span><span class="ivr-tile-t">' + esc(clean(r.title)) + '</span></a>';
+      '<span class="ivr-tile-pic"><img src="' + esc(thumb(r.id)) + '" data-rid="' + esc(r.id) + '" alt="" width="270" height="480" loading="lazy" decoding="async">' +
+      (d ? '<span class="ivr-tile-d">' + d + '</span>' : '') + '</span>' +
+      '<span class="ivr-tile-t">' + esc(clean(r.title)) + '</span></a>';
   }
 
   /* the full episode for a reel: the Plus+ version for a signed-in member when there is one */
@@ -77,7 +79,7 @@
       '<img class="ivr-bg" src="' + esc(thumb(r.id)) + '" data-rid="' + esc(r.id) + '" alt="" loading="lazy" decoding="async">' +
       '<div class="ivr-hit" data-tap></div>' +
       '<div class="ivr-side"><button type="button" data-sound aria-label="Sound">' + I_SOUND + '</button><button type="button" data-share aria-label="Share">' + I_SHARE + '</button></div>' +
-      '<div class="ivr-info"><div class="ivr-ti">' + esc(clean(r.title)) + '</div>' + (ep ? '<div class="ivr-from">From: ' + esc(clean(ep.title)) + '</div>' : '') + go + '</div></section>';
+      '<div class="ivr-info"><div class="ivr-ti">' + esc(clean(r.title)) + '</div>' + (ep ? '<div class="ivr-from' + (ep.plus ? ' ivr-from-plus' : '') + '"><span class="ivr-from-k">From the episode</span><span class="ivr-from-t">' + esc(clean(ep.title)) + '</span></div>' : '') + go + '</div></section>';
   }
   /* Shuffle (2026-12-07, Chance): a fresh random order of every reel, for this viewing only */
   function shuffled() { var xs = LIST.slice(); for (var k = xs.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = xs[k]; xs[k] = xs[j]; xs[j] = t; } return xs; }
@@ -102,13 +104,21 @@
       '<div class="ivr-top"><span class="ivr-lbl">Reels</span><span class="ivr-tbtns"><button type="button" class="ivr-x" data-shuffle aria-label="Shuffle">' + I_SHUF + '</button><button type="button" class="ivr-x" data-close aria-label="Close">' + I_X + '</button></span></div>' +
       '<div class="ivr-nav"><button type="button" data-prev aria-label="Previous reel">' + I_UP + '</button><button type="button" data-next aria-label="Next reel">' + I_DOWN + '</button></div>' +
       '<button type="button" class="ivr-snd" data-sound>' + I_MUTE + '<span>Tap for sound</span></button>' +
-      '<div class="ivr-paused">' + I_BIG + '</div>';
+      '<div class="ivr-paused">' + I_BIG + '</div>' +
+      '<div class="ivr-prog" aria-hidden="true"><i></i></div>';
     document.documentElement.classList.add('ivr-on');
     Array.prototype.forEach.call(document.querySelectorAll('audio,video'), function (m) { try { m.pause(); } catch (e) {} });
     var track = el.querySelector('.ivr-track');
     // with sound from the start (Chance, 2026-12-07: never start muted); only if a phone refuses does it fall back to
     // muted with Tap for sound (watchStart)
     V = { i: i, L: L, player: P.ready ? P.player : null, ready: P.ready, muted: false, el: el, track: track };
+    // the thin line along the bottom of the picture: how far through the reel
+    var bar = el.querySelector('.ivr-prog i');
+    V.pt = setInterval(function () {
+      if (!V || !V.ready || !bar) return;
+      var d = 0, c = 0; try { d = V.player.getDuration() || 0; c = V.player.getCurrentTime() || 0; } catch (e) {}
+      bar.style.width = (d > 0 ? Math.max(0, Math.min(100, c / d * 100)) : 0) + '%';
+    }, 200);
     ui();
     var s0 = track.querySelector('.ivr-slide[data-i="' + i + '"]'); if (s0) track.scrollTop = s0.offsetTop;
     var t = null;
@@ -199,7 +209,7 @@
   }
   function close(fromPop) {
     if (!V) return;
-    clearTimeout(V.st); clearTimeout(V.nt);
+    clearTimeout(V.st); clearTimeout(V.nt); clearInterval(V.pt);
     try { P.ready && P.player.stopVideo(); } catch (e) {} // the player stays, ready for the next tap
     V.el.className = 'ivr-view ivr-off'; V.el.querySelector('.ivr-body').innerHTML = ''; V = null;
     document.documentElement.classList.remove('ivr-on');
