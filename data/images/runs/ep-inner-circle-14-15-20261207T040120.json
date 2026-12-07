@@ -1,0 +1,38 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-inner-circle-14-15",
+ "bytes_added": 564204,
+ "copied": [
+  {
+   "bytes_added": 286785,
+   "h": 720,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-14/inner-circle-14-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-14/inner-circle-14-thumbnail.jpg",
+   "w": 1280,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 277419,
+   "h": 720,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-15/inner-circle-15-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-15/inner-circle-15-thumbnail.jpg",
+   "w": 1280,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-12-07T04:01:27+00:00",
+ "skipped": [],
+ "started": "2026-12-07T04:01:20+00:00"
+}
