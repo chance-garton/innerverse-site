@@ -34,7 +34,7 @@
   function fixImg(im) {
     if (!im || im.getAttribute('data-fixed')) return;
     if (im.complete && im.naturalWidth && im.naturalWidth > 120) return;
-    if (im.complete && (im.naturalWidth <= 120)) { im.setAttribute('data-fixed', '1'); im.src = 'https://i.ytimg.com/vi/' + im.getAttribute('data-rid') + '/hqdefault.jpg'; }
+    if (im.complete && im.naturalWidth && im.naturalWidth <= 120) { im.setAttribute('data-fixed', '1'); im.src = 'https://i.ytimg.com/vi/' + im.getAttribute('data-rid') + '/hqdefault.jpg'; }
   }
   document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.getAttribute('data-rid')) fixImg(t); }, true);
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.getAttribute('data-rid') && !t.getAttribute('data-fixed')) { t.setAttribute('data-fixed', '1'); t.src = 'https://i.ytimg.com/vi/' + t.getAttribute('data-rid') + '/hqdefault.jpg'; } }, true);
