@@ -166,6 +166,14 @@
       '<div class="ivh-new-foot"><a class="ivh-btn ivh-btn-secondary ivh-btn-sm ivh-new-all" href="/episodes"><span>View all episodes</span>' + ARROW + '</a></div>' +
     '</div></section>' +
 
+    /* Reels (2026-12-06): the newest YouTube Shorts, filled in below from shorts.json; hidden until they load. */
+    '<section class="ivh-sec ivh-reels" id="ivh-reels" aria-labelledby="ivh-reels-h" hidden><div class="ivh-wrap">' +
+      '<div class="ivh-head"><div class="ivh-head-text"><div class="ivh-label">Short clips</div>' +
+      '<h2 class="ivh-h2" id="ivh-reels-h">Reels</h2></div>' +
+      '<a class="ivh-btn ivh-btn-secondary ivh-btn-sm" href="/reels"><span>See all reels</span>' + ARROW + '</a></div>' +
+      '<div class="ivh-reelrow" id="ivh-reelrow"></div>' +
+    '</div></section>' +
+
     /* Plus+ */
     '<section class="ivh-plus" id="ivh-plus" aria-labelledby="ivh-plus-h"><div class="ivh-wrap">' +
       '<div class="ivh-plus-visitor">' +
@@ -238,6 +246,21 @@
       '</div>' +
     '</div></section>';
   root.appendChild(rest);
+
+  /* Reels row: each tile opens that reel on /reels, where a swipe brings the next one. */
+  fetch(DATA + 'shorts.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var xs = (j && j.shorts) || [];
+    var row = document.getElementById('ivh-reelrow'), sec = document.getElementById('ivh-reels');
+    if (!xs.length || !row || !sec) return;
+    var P = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg>';
+    row.innerHTML = xs.slice(0, 12).map(function (x) {
+      return '<a class="ivr-tile" href="/reels?v=' + encodeURIComponent(x.id) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + esc(x.id) + '/oardefault.jpg" alt="" width="270" height="480" loading="lazy" decoding="async" ' +
+        'onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src=\'https://i.ytimg.com/vi/' + esc(x.id) + '/hqdefault.jpg\'}">' +
+        '<span class="ivr-tile-p">' + P + '</span><span class="ivr-tile-t">' + esc(clean(x.title)) + '</span></a>';
+    }).join('');
+    sec.hidden = false;
+  }).catch(function () {});
 
   /* ---------------- phone: the latest episode and the search on screen 1 ----------------
      Phones (up to 700px) get a separate layout (claude/iv-home.md, "Phone layout").

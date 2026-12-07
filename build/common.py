@@ -173,6 +173,7 @@ NAV_LINKS = [
     ("podcast", "Episodes", "/episodes", None, "visitor"),
     ("plus", "Plus+", "/plus", "Plus+ Episodes", "all"),
     ("music", "Music", "/music", None, "all"),
+    ("reels", "Reels", "/reels", None, "all"),  # 2026-12-06 (Chance): reels on the site and in the app
     ("circle", "Inner Circle", "https://circle.innerversepodcast.com/", "Chat", "all"),
     ("anatomy", "Biofield Anatomy", "/biofield-anatomy", None, "member"),
     ("app", "App", "https://circle.innerversepodcast.com/app/", None, "all"),
@@ -276,6 +277,7 @@ FOOTER_COLS = [
         ("All Episodes", "/episodes", False, "visitor"),
         ("Plus+ Episodes", "/plus", False, "member"),  # 2026-11-29 (Chance): a member is never sent to the free archive
         ("InnerVerse Music", "/music", False),
+        ("Reels", "/reels", False),
         ("InnerVerse App", "https://circle.innerversepodcast.com/app/", False),
         ("YouTube", "https://www.youtube.com/@InnerVersePodcast", True),
         ("Apple Podcasts", "https://podcasts.apple.com/us/podcast/innerverse/id1066918535", True),
