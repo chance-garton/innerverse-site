@@ -21,6 +21,7 @@
   var I_DOWN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
   var I_SOUND = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"></path><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg>';
   var I_MUTE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"></path><path d="m16 9.5 5 5M21 9.5l-5 5"></path></svg>';
+  var I_SHUF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="m15 15 6 6"></path><path d="M4 4l5 5"></path></svg>';
   var I_SHARE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -78,16 +79,28 @@
       '<div class="ivr-side"><button type="button" data-sound aria-label="Sound">' + I_SOUND + '</button><button type="button" data-share aria-label="Share">' + I_SHARE + '</button></div>' +
       '<div class="ivr-info"><div class="ivr-ti">' + esc(clean(r.title)) + '</div>' + (ep ? '<div class="ivr-from">From: ' + esc(clean(ep.title)) + '</div>' : '') + go + '</div></section>';
   }
-  function open(id, push) {
-    var i = idx(id); if (i < 0) i = 0;
+  /* Shuffle (2026-12-07, Chance): a fresh random order of every reel, for this viewing only */
+  function shuffled() { var xs = LIST.slice(); for (var k = xs.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = xs[k]; xs[k] = xs[j]; xs[j] = t; } return xs; }
+  function vidx(id) { if (!V) return -1; for (var i = 0; i < V.L.length; i++) if (V.L[i].id === id) return i; return -1; }
+  function shuffle() {
     if (!LIST.length) return;
-    if (V) { go(i); return; }
+    var xs = shuffled();
+    if (!V) { open(xs[0].id, true, xs); return; }
+    V.L = xs; V.i = 0; // same player, so sound stays on
+    V.track.innerHTML = xs.map(slide).join(''); V.track.scrollTop = 0;
+    play(0); flash('Shuffled');
+  }
+  function open(id, push, order) {
+    if (!LIST.length) return;
+    if (V) { var k = vidx(id); go(k < 0 ? 0 : k); return; }
+    var L = order || LIST;
+    var i = 0; for (var n = 0; n < L.length; n++) if (L[n].id === id) { i = n; break; }
     var el = document.createElement('div');
     el.className = 'ivr-view';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Reels');
     el.innerHTML = '<div class="ivr-play"><div id="ivr-yt"></div></div>' +
-      '<div class="ivr-track">' + LIST.map(slide).join('') + '</div>' +
-      '<div class="ivr-top"><span class="ivr-lbl">Reels</span><button type="button" class="ivr-x" data-close aria-label="Close">' + I_X + '</button></div>' +
+      '<div class="ivr-track">' + L.map(slide).join('') + '</div>' +
+      '<div class="ivr-top"><span class="ivr-lbl">Reels</span><span class="ivr-tbtns"><button type="button" class="ivr-x" data-shuffle aria-label="Shuffle">' + I_SHUF + '</button><button type="button" class="ivr-x" data-close aria-label="Close">' + I_X + '</button></span></div>' +
       '<div class="ivr-nav"><button type="button" data-prev aria-label="Previous reel">' + I_UP + '</button><button type="button" data-next aria-label="Next reel">' + I_DOWN + '</button></div>' +
       '<button type="button" class="ivr-snd" data-sound>' + I_MUTE + '<span>Tap for sound</span></button>' +
       '<div class="ivr-paused">' + I_BIG + '</div>';
@@ -95,7 +108,9 @@
     document.documentElement.classList.add('ivr-on');
     Array.prototype.forEach.call(document.querySelectorAll('audio,video'), function (m) { try { m.pause(); } catch (e) {} });
     var track = el.querySelector('.ivr-track');
-    V = { i: i, player: null, ready: false, muted: false, el: el, track: track };
+    // a phone only starts a video by itself when it is muted: start muted there, with Tap for sound (2026-12-06)
+    V = { i: i, L: L, player: null, ready: false, muted: matchMedia('(pointer:coarse)').matches, el: el, track: track };
+    ui();
     var s0 = track.querySelector('.ivr-slide[data-i="' + i + '"]'); if (s0) track.scrollTop = s0.offsetTop;
     var t = null;
     track.addEventListener('scroll', function () {
@@ -104,15 +119,15 @@
       t = setTimeout(function () { if (!V) return; var k = Math.round(track.scrollTop / Math.max(1, track.clientHeight)); if (k !== V.i) { V.i = k; play(k); } else el.classList.add('ready'); }, 140);
     }, { passive: true });
     el.addEventListener('click', onClick);
-    setUrl(LIST[i].id, push);
+    setUrl(L[i].id, push);
     ytApi().then(function () {
       if (!V || V.player) return;
-      var r = LIST[V.i];
+      var r = V.L[V.i];
       V.player = new YT.Player('ivr-yt', {
         videoId: r.id,
-        playerVars: { autoplay: 1, playsinline: 1, controls: 0, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3, disablekb: 1, loop: 1, playlist: r.id },
+        playerVars: { autoplay: 1, mute: V.muted ? 1 : 0, playsinline: 1, controls: 0, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3, disablekb: 1, loop: 1, playlist: r.id },
         events: {
-          onReady: function () { if (!V) return; V.ready = true; try { V.player.playVideo(); } catch (e) {} watchStart(); },
+          onReady: function () { if (!V) return; V.ready = true; try { if (V.muted) V.player.mute(); V.player.playVideo(); } catch (e) {} ui(); watchStart(); },
           onStateChange: function (ev) { state(ev.data); }
         }
       });
@@ -123,13 +138,17 @@
     V.st = setTimeout(function () {
       if (!V || !V.player || !V.ready) return;
       var s = -1; try { s = V.player.getPlayerState(); } catch (e) {}
-      if (s !== 1 && s !== 3) { try { V.player.mute(); V.player.playVideo(); } catch (e) {} V.muted = true; ui(); }
-    }, 1400);
+      if (s !== 1 && s !== 3) {
+        try { V.player.mute(); V.player.playVideo(); } catch (e) {} V.muted = true; ui();
+        // still nothing: let the tap reach YouTube's own play button until it plays
+        clearTimeout(V.nt); V.nt = setTimeout(function () { if (!V) return; var s2 = -1; try { s2 = V.player.getPlayerState(); } catch (e) {} if (s2 !== 1 && s2 !== 3) V.el.classList.add('needtap'); }, 1600);
+      }
+    }, 900);
   }
   function state(s) {
     if (!V) return;
     if (s === 1) {
-      V.el.classList.add('ready'); V.el.classList.remove('paused');
+      V.el.classList.add('ready'); V.el.classList.remove('paused', 'needtap'); clearTimeout(V.nt);
       Array.prototype.forEach.call(V.el.querySelectorAll('.ivr-slide'), function (x) { x.classList.toggle('live', +x.getAttribute('data-i') === V.i); });
     }
     if (s === 0) { try { V.player.seekTo(0, true); V.player.playVideo(); } catch (e) {} }
@@ -141,23 +160,23 @@
     Array.prototype.forEach.call(V.el.querySelectorAll('.ivr-side [data-sound]'), function (b) { b.innerHTML = V.muted ? I_MUTE : I_SOUND; b.setAttribute('aria-label', V.muted ? 'Turn sound on' : 'Mute'); });
   }
   function play(i) {
-    var r = LIST[i]; if (!r || !V) return;
+    if (!V) return; var r = V.L[i]; if (!r) return;
     Array.prototype.forEach.call(V.el.querySelectorAll('.ivr-slide'), function (x) { x.classList.remove('live'); });
     V.el.classList.remove('paused');
     setUrl(r.id, false);
     if (!V.player || !V.ready) return;
     try { V.player.loadPlaylist([r.id], 0, 0); V.player.setLoop(true); } catch (e) { try { V.player.loadVideoById(r.id); } catch (e2) {} }
-    if (!V.muted) watchStart();
+    watchStart();
   }
   function go(i) {
     if (!V) return;
-    i = Math.max(0, Math.min(LIST.length - 1, i));
+    i = Math.max(0, Math.min(V.L.length - 1, i));
     var s = V.track.querySelector('.ivr-slide[data-i="' + i + '"]');
     if (s) V.track.scrollTo({ top: s.offsetTop, behavior: 'smooth' });
   }
   function close(fromPop) {
     if (!V) return;
-    clearTimeout(V.st);
+    clearTimeout(V.st); clearTimeout(V.nt);
     try { V.player && V.player.destroy(); } catch (e) {}
     V.el.remove(); V = null;
     document.documentElement.classList.remove('ivr-on');
@@ -171,6 +190,7 @@
     if (!V) return;
     var t = e.target;
     if (t.closest('[data-close]')) { close(false); return; }
+    if (t.closest('[data-shuffle]')) { shuffle(); return; }
     if (t.closest('[data-prev]')) { go(V.i - 1); return; }
     if (t.closest('[data-next]')) { go(V.i + 1); return; }
     if (t.closest('[data-sound]')) {
@@ -179,7 +199,7 @@
       V.muted = !V.muted; ui(); return;
     }
     if (t.closest('[data-share]')) {
-      var r = LIST[V.i]; if (!r) return;
+      var r = V.L[V.i]; if (!r) return;
       var u = location.origin + base() + '/reels?v=' + r.id;
       if (navigator.share) navigator.share({ title: r.title, url: u }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { flash('Link copied'); });
@@ -206,10 +226,11 @@
   });
   window.addEventListener('popstate', function () {
     var v = new URLSearchParams(location.search).get('v');
-    if (V && !v) close(true); else if (v && idx(v) >= 0) open(v, false);
+    if (V && !v) close(true); else if (v && (V ? vidx(v) >= 0 : idx(v) >= 0)) open(v, false);
   });
 
   root.addEventListener('click', function (e) {
+    if (e.target.closest('#ivr-shuffle')) { e.preventDefault(); shuffle(); return; }
     var a = e.target.closest('.ivr-tile, #ivr-start');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
@@ -230,6 +251,8 @@
       var st = document.getElementById('ivr-start'); if (st) st.href = base() + '/reels?v=' + LIST[0].id;
     }).catch(function () {});
   }
+
+  setTimeout(function () { ytApi().catch(function () {}); }, 1500); // so a tapped reel starts at once
 
   var start = new URLSearchParams(location.search).get('v');
   if (start && idx(start) >= 0) open(start, false);
