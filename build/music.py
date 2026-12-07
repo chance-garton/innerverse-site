@@ -51,6 +51,9 @@ def load_songs():
     return _LOADED
 
 
+META = {}  # songs.json's top-level fields other than the list (featuredStart)
+
+
 def _read_songs():
     try:
         req = urllib.request.Request(SONGS_URL, headers={"User-Agent": "innerverse-site-build"})
@@ -58,11 +61,14 @@ def _read_songs():
             d = json.loads(r.read().decode("utf-8"))
         songs = d.get("songs") or []
         if songs:
+            META.update({k: v for k, v in d.items() if k != "songs"})
             return songs, "live"
     except Exception:
         pass
     with open(SNAPSHOT, encoding="utf-8") as f:
-        return (json.load(f).get("songs") or []), "snapshot"
+        d = json.load(f)
+    META.update({k: v for k, v in d.items() if k != "songs"})
+    return (d.get("songs") or []), "snapshot"
 
 
 def clock(sec):
@@ -100,7 +106,7 @@ def row(s, n, dates):
         '<span class="ivm-ico">' + I_PLAY + '</span><span class="ivm-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>'
         + cover +
         '<div class="ivm-main"><span class="ivm-title">' + esc(title) + "</span>"
-        '<a class="ivm-ep" href="' + esc(url("/episodes/" + ep)) + '">' + esc(ep_title) + "</a></div>"
+        '<a class="ivm-ep" href="' + esc(url(s.get("href") or "/episodes/" + ep)) + '">' + esc(ep_title) + "</a></div>"
         '<span class="ivm-date">' + esc(month_year(dates.get(ep))) + "</span>"
         '<span class="ivm-acts"><button type="button" class="ivm-act ivm-share" aria-label="Copy a link to ' + esc(title) + '">' + I_LINK + "</button>"
         # The heart is in every row from the start: it saves for a Plus+ member and opens the Plus+ pitch for anyone else.
@@ -138,7 +144,7 @@ def featured_html(s, dates):
         '<div class="ivm-feat-head">'
         '<div class="ivm-kicker">' + I_NOTE + "<span>" + kick + "</span></div>"
         '<h2 id="ivm-feat-h">' + esc(title) + "</h2>"
-        '<a class="ivm-feat-ep" href="' + esc(url("/episodes/" + ep)) + '"><span>From the episode</span>' + esc(ep_title) + "</a>"
+        '<a class="ivm-feat-ep" href="' + esc(url(s.get("href") or "/episodes/" + ep)) + '"><span>From the episode</span>' + esc(ep_title) + "</a>"
         '<p class="ivm-feat-meta">' + meta + "</p>"
         '<div class="ivm-feat-btns"><button type="button" class="ivm-btn ivm-btn-primary ivm-feat-go">'
         + I_PLAY.replace('width="18" height="18"', 'class="ivm-i-play" width="18" height="18"') + I_PAUSE.replace('width="18" height="18"', 'class="ivm-i-pause" width="18" height="18"')
@@ -153,10 +159,33 @@ def featured_html(s, dates):
     )
 
 
+def featured_song(songs, meta):
+    """The featured song. Several featured songs (2026-12-07, Chance: Saturnalia Crossing and Electric
+    Oceans take turns, Saturnalia first) rotate one per day in Central time from songs.json's
+    featuredStart, in order of their "featured" number; the app does the same (featuredSong in
+    inner-circle app/index.html). The hourly build keeps the page on the day's song."""
+    import datetime
+    from zoneinfo import ZoneInfo
+    f = [x for x in songs if x.get("featured")]
+    f.sort(key=lambda x: 1 if x["featured"] is True else float(x["featured"]))
+    if len(f) < 2:
+        return f[0] if f else None
+    today = datetime.datetime.now(ZoneInfo("America/Chicago")).date()
+    try:
+        start = datetime.date.fromisoformat(meta.get("featuredStart") or "")
+    except ValueError:
+        start = today
+    return f[max(0, (today - start).days) % len(f)]
+
+
 def build(episodes):
     """episodes: the free index's list (slug, date, thumb), for each song's air date."""
     songs, source = load_songs()
     dates = {e["slug"]: e.get("date") or "" for e in episodes}
+    # members-only episodes (Inner Circle, 2026-12-07) are not in the free index: use the song's own air date
+    for x in songs:
+        if x.get("episode") and not dates.get(x["episode"]) and x.get("added"):
+            dates[x["episode"]] = x["added"]
     title = "InnerVerse Music | Original Songs from the InnerVerse Podcast"
     desc = ("Listen free to InnerVerse Music: original songs made for episodes of the InnerVerse podcast. "
             "Press play, then follow any song into the conversation behind it.")
@@ -188,7 +217,7 @@ def build(episodes):
     data = {"songs": songs, "dates": {s["episode"]: dates.get(s["episode"], "") for s in songs if s.get("episode")},
             "audio": AUDIO_BASE, "live": SONGS_URL}
     hero_art = iv_img(first_art, 750)
-    featured = next((x for x in songs if x.get("featured")), None)
+    featured = featured_song(songs, META)
     body_html = (
         '<main id="iv-main"><div class="ivm" id="iv-music">'
         '<header class="ivm-hero' + (" ivm-hero-feat" if featured else "") + '"><div class="ivm-hero-text">'

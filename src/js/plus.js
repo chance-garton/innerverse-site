@@ -70,8 +70,9 @@
   /* The old site category spellings are the matching keys and are never
      edited; these are display names only. Case is folded on load because a
      re-tagged post once split a show in two with one stray capital. */
-  var SHOW_CANON = { 'innerverse': 'InnerVerse', 'inner whirled': 'Inner Whirled', 'vibe rant': 'Vibe Rant', 'astro-herbalism': 'Astro-Herbalism' };
-  var SHOW_ORDER = ['InnerVerse', 'Inner Whirled', 'Vibe Rant', 'Astro-Herbalism'];
+  var SHOW_CANON = { 'innerverse': 'InnerVerse', 'inner whirled': 'Inner Whirled', 'vibe rant': 'Vibe Rant', 'astro-herbalism': 'Astro-Herbalism', 'inner circle': 'Inner Circle' };
+  /* 2026-12-07 (Chance): Inner Circle, his members-only solo podcast, is a selectable show. */
+  var SHOW_ORDER = ['InnerVerse', 'Inner Whirled', 'Inner Circle', 'Vibe Rant', 'Astro-Herbalism'];
   var THEME_LABEL = { 'Myth-Symbolism-Language': 'Myth, Symbolism & Language', 'Consciousness And Reality': 'Consciousness & Reality' };
   var GUEST_HIDE = ['Chance Garton'];
   var MIN_TAG = 2, MIN_GUEST = 2;
@@ -144,6 +145,7 @@
     var shows = e.shows || [];
     if (shows.indexOf('Astro-Herbalism') >= 0) return 'Astro-Herbalism';
     if (shows.indexOf('Vibe Rant') >= 0) return 'Vibe Rant' + (e.num != null && e.num !== '' ? ' \u00b7 Episode ' + e.num : '');
+    if (shows.indexOf('Inner Circle') >= 0) return 'Inner Circle' + (e.num != null && e.num !== '' ? ' \u00b7 Episode ' + e.num : '');
     return shows[0] || 'InnerVerse';
   }
   function whenOf(e) {

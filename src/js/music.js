@@ -140,7 +140,7 @@
       bRange.value = 0; bRange.max = song.seconds || 100; bRange.style.setProperty('--p', '0%');
       bNow.textContent = '0:00'; bAll.textContent = clock(song.seconds);
       bTitle.textContent = song.title || '';
-      bEp.textContent = song.episodeTitle || ''; bEp.href = '/episodes/' + encodeURIComponent(song.episode || '');
+      bEp.textContent = song.episodeTitle || ''; bEp.href = (song.href || '/episodes/' + encodeURIComponent(song.episode || ''));
       bImg.src = img(song.art, 300);
       if (heroImg && song.art) heroImg.src = img(song.art, 750);
       if (heroT) heroT.textContent = song.title || '';
@@ -317,7 +317,7 @@
     if (!sheet) return;
     sheet.querySelector('.ivm-ls-img').src = img(song.art, 300);
     sheet.querySelector('.ivm-ls-t').textContent = song.title || '';
-    var ep = sheet.querySelector('.ivm-ls-e'); ep.textContent = song.episodeTitle || ''; ep.href = '/episodes/' + encodeURIComponent(song.episode || '');
+    var ep = sheet.querySelector('.ivm-ls-e'); ep.textContent = song.episodeTitle || ''; ep.href = (song.href || '/episodes/' + encodeURIComponent(song.episode || ''));
     var box = sheet.querySelector('.ivm-lyr'); box.setAttribute('data-id', song.id); box.setAttribute('aria-label', 'Lyrics: ' + (song.title || ''));
     box.innerHTML = lyricsHtml(song); box._a = undefined; box.scrollTop = 0;
   }
@@ -553,8 +553,8 @@
     return '<li class="ivm-row" data-id="' + esc(s.id) + '">' +
       '<button type="button" class="ivm-play" aria-label="Play ' + esc(s.title) + '"><span class="ivm-num">' + n + '</span><span class="ivm-ico">' + I_PLAY + '</span><span class="ivm-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
       (art ? '<img class="ivm-cover" src="' + esc(art) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' : '<span class="ivm-cover ivm-cover-none"></span>') +
-      '<div class="ivm-main"><span class="ivm-title">' + esc(s.title) + '</span><a class="ivm-ep" href="/episodes/' + encodeURIComponent(s.episode || '') + '">' + esc(s.episodeTitle) + '</a></div>' +
-      '<span class="ivm-date">' + esc(monthYear(dates[s.episode])) + '</span>' +
+      '<div class="ivm-main"><span class="ivm-title">' + esc(s.title) + '</span><a class="ivm-ep" href="' + esc(s.href || '/episodes/' + encodeURIComponent(s.episode || '')) + '">' + esc(s.episodeTitle) + '</a></div>' +
+      '<span class="ivm-date">' + esc(monthYear(dates[s.episode] || s.added)) + '</span>' +
       '<span class="ivm-acts"><button type="button" class="ivm-act ivm-share" aria-label="Copy a link to ' + esc(s.title) + '">' + I_LINK + '</button>' +
         '<button type="button" class="ivm-act ivm-heart" aria-pressed="false" aria-label="Save ' + esc(s.title) + ' to My library">' + I_HEART + '</button></span>' +
       '<span class="ivm-len">' + clock(s.seconds) + '</span></li>';
