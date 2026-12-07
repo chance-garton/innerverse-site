@@ -53,7 +53,7 @@
   function epFor(r) {
     var e = r && r.episode && EPS[r.episode];
     if (!e) return null;
-    if (member() && e.p) return { href: base() + '/plus/' + e.p, title: e.t, plus: true };
+    if ((member() || e.o) && e.p) return { href: base() + '/plus/' + e.p, title: e.t, plus: true }; // e.o: members-only episode, no free page
     return { href: base() + '/episodes/' + r.episode, title: e.t, plus: false };
   }
 
@@ -278,7 +278,7 @@
       var have = {}; LIST.forEach(function (r) { have[r.id] = 1; });
       var fresh = j.shorts.filter(function (r) { return r && r.id && !have[r.id]; });
       if (!fresh.length) return;
-      fresh.forEach(function (r) { if (r.episode && !EPS[r.episode] && r.episodeTitle) EPS[r.episode] = { t: r.episodeTitle, p: '' }; });
+      fresh.forEach(function (r) { if (r.episode && !EPS[r.episode] && r.episodeTitle) EPS[r.episode] = r.plusOnly ? { t: r.episodeTitle, p: r.episode, o: 1 } : { t: r.episodeTitle, p: '' }; });
       LIST = fresh.concat(LIST);
       if (grid) grid.insertAdjacentHTML('afterbegin', fresh.map(tileHtml).join(''));
       var st = document.getElementById('ivr-start'); if (st) st.href = base() + '/reels?v=' + LIST[0].id;
