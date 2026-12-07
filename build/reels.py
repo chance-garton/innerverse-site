@@ -13,6 +13,7 @@ goes to /plus/<plus slug> when the episode has a Plus+ version (Chance, 2026-12-
 A reel's own link is /reels?v=<YouTube id>.
 """
 import json
+import re
 import os
 
 from common import LIVE_ORIGIN, esc, footer, head, json_ld, nav, page, url
@@ -65,11 +66,16 @@ def build(data_dir, episodes, plus_episodes):
     for p in plus_episodes:
         if "/plus/" in (p.get("url") or "") and p.get("freeSlug"):
             plus[p["freeSlug"]] = p["slug"]
+    # members-only episodes with no free page (Inner Circle, 2026-12-07): the link goes to /plus/<slug> for everyone
+    plus_only = {p["slug"]: re.sub(r"\s*\(PLUS\)\s*$", "", p.get("title") or "") for p in plus_episodes
+                 if p.get("slug") and p["slug"] not in titles and (p.get("freeSlug") or p["slug"]) not in titles}
     eps = {}
     for r in shorts:
         s = r.get("episode")
         if s and s in titles:
             eps[s] = {"t": titles[s], "p": plus.get(s, "")}
+        elif s and s in plus_only:
+            eps[s] = {"t": plus_only[s], "p": s, "o": 1}
     title = "Reels | Short Clips from the InnerVerse Podcast"
     desc = ("Short clips from the InnerVerse podcast with Chance Garton: mythology, symbolism, natural health, "
             "astrology and lost history in under a minute, each one a doorway into its full episode.")
