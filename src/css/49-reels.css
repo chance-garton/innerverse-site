@@ -32,6 +32,8 @@ html.iv-reels-page body{background:var(--ground);}
 /* the full-screen player */
 html.ivr-on,html.ivr-on body{overflow:hidden;}
 .ivr-view{position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;font-family:var(--font-sans);overscroll-behavior:contain;}
+.ivr-view.ivr-off{visibility:hidden;pointer-events:none;}
+.ivr-body{display:contents;}
 .ivr-view.needtap .ivr-play{opacity:1;}
 .ivr-view.needtap .ivr-track{pointer-events:none;}
 .ivr-view.needtap .ivr-bg{opacity:0;}

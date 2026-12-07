@@ -95,22 +95,20 @@
     if (V) { var k = vidx(id); go(k < 0 ? 0 : k); return; }
     var L = order || LIST;
     var i = 0; for (var n = 0; n < L.length; n++) if (L[n].id === id) { i = n; break; }
-    var el = document.createElement('div');
+    var el = view();
     el.className = 'ivr-view';
-    el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Reels');
-    el.innerHTML = '<div class="ivr-play"><div id="ivr-yt"></div></div>' +
+    el.querySelector('.ivr-body').innerHTML =
       '<div class="ivr-track">' + L.map(slide).join('') + '</div>' +
       '<div class="ivr-top"><span class="ivr-lbl">Reels</span><span class="ivr-tbtns"><button type="button" class="ivr-x" data-shuffle aria-label="Shuffle">' + I_SHUF + '</button><button type="button" class="ivr-x" data-close aria-label="Close">' + I_X + '</button></span></div>' +
       '<div class="ivr-nav"><button type="button" data-prev aria-label="Previous reel">' + I_UP + '</button><button type="button" data-next aria-label="Next reel">' + I_DOWN + '</button></div>' +
       '<button type="button" class="ivr-snd" data-sound>' + I_MUTE + '<span>Tap for sound</span></button>' +
       '<div class="ivr-paused">' + I_BIG + '</div>';
-    document.body.appendChild(el);
     document.documentElement.classList.add('ivr-on');
     Array.prototype.forEach.call(document.querySelectorAll('audio,video'), function (m) { try { m.pause(); } catch (e) {} });
     var track = el.querySelector('.ivr-track');
-    // with sound from the start: the tap that opened it allows that (Chance, 2026-12-07: never start muted);
-    // only if a phone refuses does it fall back to muted with Tap for sound (watchStart)
-    V = { i: i, L: L, player: null, ready: false, muted: false, el: el, track: track };
+    // with sound from the start (Chance, 2026-12-07: never start muted); only if a phone refuses does it fall back to
+    // muted with Tap for sound (watchStart)
+    V = { i: i, L: L, player: P.ready ? P.player : null, ready: P.ready, muted: false, el: el, track: track };
     ui();
     var s0 = track.querySelector('.ivr-slide[data-i="' + i + '"]'); if (s0) track.scrollTop = s0.offsetTop;
     var t = null;
@@ -119,20 +117,42 @@
       clearTimeout(t);
       t = setTimeout(function () { if (!V) return; var k = Math.round(track.scrollTop / Math.max(1, track.clientHeight)); if (k !== V.i) { V.i = k; play(k); } else el.classList.add('ready'); }, 140);
     }, { passive: true });
-    el.addEventListener('click', onClick);
     setUrl(L[i].id, push);
+    if (V.ready) startReel(i); // still inside the tap, so it may play with sound
+    else player(); // first time: it plays as soon as the player is ready
+  }
+  /* One player, made ahead of time and kept (2026-12-07, Chance: a tapped reel must play at once with sound).
+     A phone only allows sound when play is asked for inside the tap itself, so the player has to be ready by then. */
+  var P = { player: null, ready: false }, VIEW = null;
+  function view() {
+    if (VIEW) return VIEW;
+    VIEW = document.createElement('div');
+    VIEW.className = 'ivr-view ivr-off';
+    VIEW.setAttribute('role', 'dialog'); VIEW.setAttribute('aria-label', 'Reels');
+    VIEW.innerHTML = '<div class="ivr-play"><div id="ivr-yt"></div></div><div class="ivr-body"></div>';
+    document.body.appendChild(VIEW);
+    VIEW.addEventListener('click', onClick);
+    return VIEW;
+  }
+  function player() {
+    if (P.player || !LIST.length) return;
+    view();
     ytApi().then(function () {
-      if (!V || V.player) return;
-      var r = V.L[V.i];
-      V.player = new YT.Player('ivr-yt', {
-        videoId: r.id,
-        playerVars: { autoplay: 1, mute: V.muted ? 1 : 0, playsinline: 1, controls: 0, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3, disablekb: 1, loop: 1, playlist: r.id },
+      if (P.player || !window.YT || !YT.Player) return;
+      P.player = new YT.Player('ivr-yt', {
+        videoId: LIST[0].id,
+        playerVars: { autoplay: 0, playsinline: 1, controls: 0, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3, disablekb: 1 },
         events: {
-          onReady: function () { if (!V) return; V.ready = true; try { if (V.muted) V.player.mute(); V.player.playVideo(); } catch (e) {} ui(); watchStart(); },
-          onStateChange: function (ev) { state(ev.data); }
+          onReady: function () { P.ready = true; if (V && !V.ready) { V.player = P.player; V.ready = true; startReel(V.i); } },
+          onStateChange: function (ev) { if (V) state(ev.data); }
         }
       });
     });
+  }
+  function startReel(i) { // reel i on the kept player, with sound unless muted
+    var r = V && V.L[i]; if (!r || !V.ready) return;
+    try { V.player.loadVideoById(r.id); if (V.muted) V.player.mute(); else { V.player.unMute(); V.player.setVolume(100); } V.player.playVideo(); } catch (e) {}
+    ui(); watchStart();
   }
   function watchStart() {
     clearTimeout(V.st);
@@ -144,7 +164,7 @@
         // still nothing: let the tap reach YouTube's own play button until it plays
         clearTimeout(V.nt); V.nt = setTimeout(function () { if (!V) return; var s2 = -1; try { s2 = V.player.getPlayerState(); } catch (e) {} if (s2 !== 1 && s2 !== 3) V.el.classList.add('needtap'); }, 1600);
       }
-    }, 900);
+    }, 1500);
   }
   function state(s) {
     if (!V) return;
@@ -166,8 +186,7 @@
     V.el.classList.remove('paused');
     setUrl(r.id, false);
     if (!V.player || !V.ready) return;
-    try { V.player.loadPlaylist([r.id], 0, 0); V.player.setLoop(true); } catch (e) { try { V.player.loadVideoById(r.id); } catch (e2) {} }
-    watchStart();
+    startReel(i);
   }
   function go(i) {
     if (!V) return;
@@ -178,8 +197,8 @@
   function close(fromPop) {
     if (!V) return;
     clearTimeout(V.st); clearTimeout(V.nt);
-    try { V.player && V.player.destroy(); } catch (e) {}
-    V.el.remove(); V = null;
+    try { P.ready && P.player.stopVideo(); } catch (e) {} // the player stays, ready for the next tap
+    V.el.className = 'ivr-view ivr-off'; V.el.querySelector('.ivr-body').innerHTML = ''; V = null;
     document.documentElement.classList.remove('ivr-on');
     if (!fromPop) { if (history.state && history.state.ivr) history.back(); else history.replaceState(null, '', base() + '/reels'); }
   }
@@ -253,7 +272,7 @@
     }).catch(function () {});
   }
 
-  setTimeout(function () { ytApi().catch(function () {}); }, 1500); // so a tapped reel starts at once
+  setTimeout(player, 1500); // the player waits ready, so a tapped reel starts at once with sound
 
   var start = new URLSearchParams(location.search).get('v');
   if (start && idx(start) >= 0) open(start, false);
