@@ -1,0 +1,367 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-inner-circle-archive",
+ "bytes_added": 47166539,
+ "copied": [
+  {
+   "bytes_added": 2874423,
+   "h": 1024,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-1/inner-circle-1-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-1/inner-circle-1-thumbnail.png",
+   "w": 1821,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 2033015,
+   "h": 1024,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-1/inner-circle-1-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-1/inner-circle-1-square.png",
+   "w": 1024,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 2503818,
+   "h": 1028,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-2/inner-circle-2-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-2/inner-circle-2-thumbnail.png",
+   "w": 1828,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 1574041,
+   "h": 1028,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-2/inner-circle-2-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-2/inner-circle-2-square.png",
+   "w": 1028,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 1678489,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-3/inner-circle-3-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-3/inner-circle-3-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 1108831,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-3/inner-circle-3-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-3/inner-circle-3-square.jpg",
+   "w": 1080,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 1028677,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-4/inner-circle-4-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-4/inner-circle-4-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 633925,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-4/inner-circle-4-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-4/inner-circle-4-square.jpg",
+   "w": 1080,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 1658699,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-5/inner-circle-5-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-5/inner-circle-5-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 1631720,
+   "h": 1440,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-5/inner-circle-5-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-5/inner-circle-5-square.jpg",
+   "w": 1440,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 1783696,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-6/inner-circle-6-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-6/inner-circle-6-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 1655702,
+   "h": 1440,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-6/inner-circle-6-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-6/inner-circle-6-square.jpg",
+   "w": 1440,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 1668057,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-7/inner-circle-7-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-7/inner-circle-7-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 2441031,
+   "h": 1980,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-7/inner-circle-7-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-7/inner-circle-7-square.jpg",
+   "w": 1980,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 2122788,
+   "h": 1097,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-8/inner-circle-8-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-8/inner-circle-8-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 2270022,
+   "h": 1536,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-8/inner-circle-8-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-8/inner-circle-8-square.jpg",
+   "w": 1536,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 1900615,
+   "h": 1097,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-9/inner-circle-9-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-9/inner-circle-9-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 5036954,
+   "h": 1536,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-9/inner-circle-9-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-9/inner-circle-9-square.png",
+   "w": 1536,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 2035873,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-10/inner-circle-10-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-10/inner-circle-10-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 2805640,
+   "h": 1536,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-10/inner-circle-10-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-10/inner-circle-10-square.jpg",
+   "w": 1536,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 977491,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-11/inner-circle-11-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-11/inner-circle-11-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 637656,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-11/inner-circle-11-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-11/inner-circle-11-square.jpg",
+   "w": 1080,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 1580974,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-12/inner-circle-12-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-12/inner-circle-12-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 1030951,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-12/inner-circle-12-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-12/inner-circle-12-square.jpg",
+   "w": 1080,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 1201615,
+   "h": 1080,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-circle-13/inner-circle-13-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-13/inner-circle-13-thumbnail.jpg",
+   "w": 1920,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 1291836,
+   "h": 1024,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming/inner-circle-logo",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-logo.png",
+   "w": 1024,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-12-07T02:58:34+00:00",
+ "skipped": [],
+ "started": "2026-12-07T02:56:51+00:00"
+}
