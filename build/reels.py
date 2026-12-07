@@ -19,6 +19,7 @@ from common import LIVE_ORIGIN, esc, footer, head, json_ld, nav, page, url
 
 DATA_URL = "https://raw.githubusercontent.com/chance-garton/innerverse-data/main/shorts.json"
 I_REELS = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"></path></svg>'
+I_SHUF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="m15 15 6 6"></path><path d="M4 4l5 5"></path></svg>'
 I_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg>'
 I_PLAY_SM = I_PLAY.replace('width="18" height="18"', 'width="12" height="12"')
 
@@ -86,7 +87,8 @@ def build(data_dir, episodes, plus_episodes):
         '<header class="ivr-hero"><div class="ivm-kicker">' + I_REELS + "<span>Short clips from the show</span></div>"
         "<h1>Reels</h1>"
         '<p class="ivr-lede">Tap any reel to watch, swipe or scroll for the next one, and jump into the full episode whenever one grabs you.</p>'
-        + ('<div class="ivr-btns"><a class="ivm-btn ivm-btn-primary" id="ivr-start" href="' + esc(url("/reels")) + "?v=" + esc(first) + '">' + I_PLAY + "<span>Watch from the newest</span></a></div>" if first else "")
+        + ('<div class="ivr-btns"><a class="ivm-btn ivm-btn-primary" id="ivr-start" href="' + esc(url("/reels")) + "?v=" + esc(first) + '">' + I_PLAY + "<span>Watch newest</span></a>"
+           '<button type="button" class="ivm-btn ivm-btn-secondary" id="ivr-shuffle">' + I_SHUF + "<span>Shuffle</span></button></div>" if first else "")
         + "</header>"
         + ('<div class="ivr-grid" id="ivr-grid">' + "".join(tile(r, i < 8) for i, r in enumerate(shorts)) + "</div>"
            if shorts else '<p class="ivr-lede">The reels are on their way. Find them on <a href="https://www.youtube.com/@InnerVersePodcast/shorts">YouTube</a> for now.</p>')
