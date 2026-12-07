@@ -114,8 +114,10 @@
     var t = null;
     track.addEventListener('scroll', function () {
       el.classList.remove('ready');
+      // the reel leaving the screen goes quiet at once, not when the next one starts (Chance, 2026-12-07)
+      if (V && !V.hush && Math.abs(track.scrollTop - V.i * track.clientHeight) > track.clientHeight * 0.15) { V.hush = true; try { if (V.ready) V.player.pauseVideo(); } catch (e) {} }
       clearTimeout(t);
-      t = setTimeout(function () { if (!V) return; var k = Math.round(track.scrollTop / Math.max(1, track.clientHeight)); if (k !== V.i) { V.i = k; play(k); } else el.classList.add('ready'); }, 140);
+      t = setTimeout(function () { if (!V) return; var k = Math.round(track.scrollTop / Math.max(1, track.clientHeight)); if (k !== V.i) { V.i = k; play(k); } else { el.classList.add('ready'); if (V.hush) { V.hush = false; try { V.player.playVideo(); } catch (e) {} } } }, 140);
     }, { passive: true });
     setUrl(L[i].id, push);
     if (V.ready) startReel(i); // still inside the tap, so it may play with sound
@@ -151,6 +153,7 @@
   }
   function startReel(i) { // reel i on the kept player, with sound unless muted
     var r = V && V.L[i]; if (!r || !V.ready) return;
+    V.hush = false;
     try { V.player.loadVideoById(r.id); if (V.muted) V.player.mute(); else { V.player.unMute(); V.player.setVolume(100); } V.player.playVideo(); } catch (e) {}
     ui(); watchStart();
   }
@@ -173,7 +176,7 @@
       Array.prototype.forEach.call(V.el.querySelectorAll('.ivr-slide'), function (x) { x.classList.toggle('live', +x.getAttribute('data-i') === V.i); });
     }
     if (s === 0) { try { V.player.seekTo(0, true); V.player.playVideo(); } catch (e) {} }
-    if (s === 2) V.el.classList.add('paused');
+    if (s === 2 && !V.hush) V.el.classList.add('paused');
   }
   function ui() {
     if (!V) return;
