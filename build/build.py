@@ -55,6 +55,7 @@ def llms_txt(newest):
         "- [Home](" + o + "/): what InnerVerse is, the latest episode and how to listen",
         "- [Episodes](" + o + "/episodes): the full free archive, searchable by topic, show and guest",
         "- [InnerVerse Music](" + o + "/music): original songs made for InnerVerse episodes, free to play",
+        "- [Reels](" + o + "/reels): short clips from the show, each linked to its full episode",
         "- [About](" + o + "/about): Chance Garton and the history of the show",
         "- [InnerVerse Plus+](" + o + "/plus): the members' archive with full-length and bonus episodes",
         "- [Biofield Tuning](" + o + "/biofield-tuning): remote sound healing sessions with Chance Garton over Zoom",
@@ -101,6 +102,7 @@ import plus_episode  # noqa: E402
 import redirects  # noqa: E402
 import biofield_anatomy  # noqa: E402
 import music  # noqa: E402
+import reels  # noqa: E402
 import library  # noqa: E402
 import player  # noqa: E402
 
@@ -252,6 +254,10 @@ def main():
     mu, music_report = music.build(list(index.values()))
     write("music.html", mu)
     write("music/index.html", mu)
+    # Reels (build/reels.py, 2026-12-06): the channel's YouTube Shorts, each leading to its full episode.
+    rl, reels_report = reels.build(DATA, list(index.values()), plus_eps)
+    write("reels.html", rl)
+    write("reels/index.html", rl)
     # My library (build/library.py): a Plus+ member's own page. Never listed and not in the sitemap.
     lb = library.build(list(index.values()))
     write("library.html", lb)
@@ -270,7 +276,7 @@ def main():
     newest_date = max([d for d in [s[1] for s in sitemap] if d] or [today])
     sitemap[:0] = [(common.LIVE_ORIGIN + "/", newest_date), (common.LIVE_ORIGIN + "/episodes", newest_date),
                    (common.LIVE_ORIGIN + "/plus", newest_date),
-                   (common.LIVE_ORIGIN + "/music", ""),
+                   (common.LIVE_ORIGIN + "/music", ""), (common.LIVE_ORIGIN + "/reels", ""),
                    (common.LIVE_ORIGIN + "/about", ""), (common.LIVE_ORIGIN + "/biofield-tuning", ""),
                    (common.LIVE_ORIGIN + "/contact", ""), (common.LIVE_ORIGIN + "/support", "")]
     write("llms.txt", llms_txt(newest))
@@ -310,6 +316,7 @@ def main():
               # The commits this build came from; a scheduled run compares them with the live copy and stops early when both are unchanged.
               "siteCommit": os.environ.get("IV_SITE_SHA", ""), "dataCommit": os.environ.get("IV_DATA_SHA", "")}
     report["music"] = music_report
+    report["reels"] = reels_report
     write("build-report.json", json.dumps(report, indent=1))
     print(json.dumps(report))
 

@@ -24,6 +24,8 @@ html.iv-plus-member #iv-nav.iv-nav-v2 .iv-nav-center .iv-nav-link:not(.iv-nav-tu
 #iv-nav.iv-nav-v2 .iv-nav-actions{gap:12px;}
 #iv-nav.iv-nav-v2 a.iv-nav-join{margin-left:6px;}
 @media (max-width:1280px){#iv-nav.iv-nav-v2 .iv-nav-center{gap:24px;}}
+/* Reels made a visitor's bar eight links (2026-12-06): the tight bar below now runs to 1440px, and the links sit a little closer up to 1680px. */
+@media (min-width:1441px) and (max-width:1680px){#iv-nav.iv-nav-v2 .iv-nav-center{gap:24px;}}
 
 /* ---- search button ---- */
 #iv-nav.iv-nav-v2 .iv-nav-search svg{width:20px;height:20px;}
@@ -123,9 +125,9 @@ html.iv-plus-member #iv-nav a.iv-nav-sp-all:hover,html.iv-plus-member #iv-nav a.
 #iv-nav.iv-nav-v2 .iv-nav-mobile-panel{max-height:calc(100vh - var(--header-height,65px));max-height:calc(100dvh - var(--header-height,65px));overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;}
 @media (max-width:700px){#iv-nav.iv-nav-v2 .iv-nav-search{width:36px;height:36px;}}
 /* A tighter bar for narrow desktops (Music made a visitor's bar seven links, 2026-11-25): the same links,
-   closer together, so nothing touches between the phone menu's breakpoint and about 1200px. Inner Whirled
+   closer together, so nothing touches between the phone menu's breakpoint and 1440px (1200px until Reels, 2026-12-06). Inner Whirled
    pages have a wider wordmark, so they keep the tight bar up to 1340px. */
-@media (min-width:1101px) and (max-width:1200px){
+@media (min-width:1101px) and (max-width:1440px){
   #iv-nav.iv-nav-v2 .iv-nav-inner,#iv-nav.iv-nav-v2.iv-nav-scrolled .iv-nav-inner{padding-left:32px;padding-right:32px;gap:18px;}
   #iv-nav.iv-nav-v2 .iv-nav-center{gap:18px;}
   #iv-nav.iv-nav-v2 .iv-nav-center .iv-nav-link{font-size:16px;letter-spacing:1.3px;}
