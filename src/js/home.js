@@ -35,6 +35,8 @@
   var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
   var PLAY_LG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
   var ARROW = '<svg class="ivh-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+  var CHEV_L = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"></path></svg>';
+  var CHEV_R = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"></path></svg>';
   var SEARCH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>';
   var LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
 
@@ -170,8 +172,12 @@
     '<section class="ivh-sec ivh-reels" id="ivh-reels" aria-labelledby="ivh-reels-h" hidden><div class="ivh-wrap">' +
       '<div class="ivh-head"><div class="ivh-head-text"><div class="ivh-label">Short clips</div>' +
       '<h2 class="ivh-h2" id="ivh-reels-h">Reels</h2></div>' +
-      '<a class="ivh-btn ivh-btn-secondary ivh-btn-sm" href="/reels"><span>See all reels</span>' + ARROW + '</a></div>' +
+      '<div class="ivh-reels-ctl">' +
+        '<button type="button" class="ivh-reels-nav" data-dir="-1" aria-label="Earlier reels" disabled>' + CHEV_L + '</button>' +
+        '<button type="button" class="ivh-reels-nav" data-dir="1" aria-label="More reels">' + CHEV_R + '</button>' +
+        '<a class="ivh-btn ivh-btn-secondary ivh-btn-sm" href="/reels"><span>See all reels</span>' + ARROW + '</a></div></div>' +
       '<div class="ivh-reelrow" id="ivh-reelrow"></div>' +
+      '<div class="ivh-reels-foot"><a class="ivh-btn ivh-btn-secondary ivh-btn-sm" href="/reels"><span>See all reels</span>' + ARROW + '</a></div>' +
     '</div></section>' +
 
     /* Plus+ */
@@ -247,19 +253,39 @@
     '</div></section>';
   root.appendChild(rest);
 
-  /* Reels row: each tile opens that reel on /reels, where a swipe brings the next one. */
+  /* Reels row: each tile opens that reel on /reels, where a swipe brings the next one. The row shows whole reels
+     only and has no scrollbar: the two arrows page it on a computer, a swipe moves it on a phone (2026-12-07). */
   fetch(DATA + 'shorts.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     var xs = (j && j.shorts) || [];
     var row = document.getElementById('ivh-reelrow'), sec = document.getElementById('ivh-reels');
     if (!xs.length || !row || !sec) return;
-    var P = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg>';
+    function len(s) { s = Math.round(+s || 0); return s > 0 ? Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) : ''; }
     row.innerHTML = xs.slice(0, 12).map(function (x) {
+      var d = len(x.seconds);
       return '<a class="ivr-tile" href="/reels?v=' + encodeURIComponent(x.id) + '">' +
-        '<img src="https://i.ytimg.com/vi/' + esc(x.id) + '/oardefault.jpg" alt="" width="270" height="480" loading="lazy" decoding="async" ' +
+        '<span class="ivr-tile-pic"><img src="https://i.ytimg.com/vi/' + esc(x.id) + '/oardefault.jpg" alt="" width="270" height="480" loading="lazy" decoding="async" ' +
         'onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src=\'https://i.ytimg.com/vi/' + esc(x.id) + '/hqdefault.jpg\'}">' +
-        '<span class="ivr-tile-p">' + P + '</span><span class="ivr-tile-t">' + esc(clean(x.title)) + '</span></a>';
+        (d ? '<span class="ivr-tile-d">' + d + '</span>' : '') + '</span>' +
+        '<span class="ivr-tile-t">' + esc(clean(x.title)) + '</span></a>';
     }).join('');
     sec.hidden = false;
+    var navs = sec.querySelectorAll('.ivh-reels-nav');
+    function sync() {
+      var max = row.scrollWidth - row.clientWidth;
+      Array.prototype.forEach.call(navs, function (b) {
+        b.hidden = max <= 4;
+        b.disabled = +b.getAttribute('data-dir') < 0 ? row.scrollLeft <= 4 : row.scrollLeft >= max - 4;
+      });
+    }
+    Array.prototype.forEach.call(navs, function (b) {
+      b.addEventListener('click', function () {
+        var gap = parseFloat(getComputedStyle(row).columnGap) || 16;
+        row.scrollBy({ left: +b.getAttribute('data-dir') * (row.clientWidth + gap), behavior: 'smooth' });
+      });
+    });
+    row.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
   }).catch(function () {});
 
   /* ---------------- phone: the latest episode and the search on screen 1 ----------------
