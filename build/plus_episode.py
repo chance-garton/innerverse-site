@@ -193,12 +193,20 @@ def render(slug, file, post, entry, noindex=False):
 
     # The members' page script needs only which file to read.
     state = {"kind": "plus", "slug": slug, "dataSlug": r.get("Slug") or slug, "shareUrl": canonical}
+    # The episode notes (2026-12-08, Chance: the notes section never reached the
+    # members' page). The free half's notes are already public on the free page,
+    # so the same section rides here in a <template>: inert for a visitor, and
+    # moved into the members' page by assets/episode.js (ivPlusNotes) once it
+    # has drawn the page for a member.
+    notes = ep.build_notes(r.get("Slug") or slug)
+    notes_tpl = '<template id="iv-plus-notes-tpl">' + notes + "</template>" if notes else ""
     body = (
         nav("plus", vibe_rant=vr)
         + '<main class="iv-page"><div class="blog-item-wrapper"><article class="entry"><div class="blog-item-inner-wrapper">'
         + LOADING
         + '<div class="iv-plus-public" id="iv-plus-public">' + build_lock(f, canonical) + info + "</div>"
         + "</div></article></div></main>"
+        + notes_tpl
         + footer()
         + '<script type="application/json" id="iv-page-data">' + json_ld(state) + "</script>"
     )
@@ -212,4 +220,7 @@ def render(slug, file, post, entry, noindex=False):
         # What a search engine can read here (the join screen, the same description, chapter
         # titles) only repeats the free page and competes with it; its links are still followed.
         h = h.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"')
-    return page(h, body, html_class, scripts=("/assets/site.js", "/assets/episode.js", "/assets/promo.js", "/assets/my-library.js", "/assets/super-chat.js"))
+    scripts = ("/assets/site.js", "/assets/episode.js", "/assets/promo.js", "/assets/my-library.js", "/assets/super-chat.js")
+    if notes_tpl:
+        scripts += ("/assets/episode-reading.js",)
+    return page(h, body, html_class, scripts=scripts)

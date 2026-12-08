@@ -14,7 +14,7 @@
   /* ---------- slides ---------- */
   function wireSlides() {
     var imgs = Array.prototype.slice.call(document.querySelectorAll('.ivn-body img'));
-    if (!imgs.length) return;
+    if (!imgs.length || document.querySelector('.ivn-lightbox')) return;
     var box = document.createElement('div');
     box.className = 'ivn-lightbox';
     box.setAttribute('role', 'dialog');
@@ -81,7 +81,8 @@
   /* ---------- transcript search ---------- */
   function wireSearch() {
     var sec = document.getElementById('iv-transcript-acc');
-    if (!sec) return;
+    if (!sec || sec.__ivSearchWired) return;
+    sec.__ivSearchWired = true;
     var input = sec.querySelector('.ivt-search');
     var count = sec.querySelector('.ivt-count');
     var body = sec.querySelector('.ivt-body');
@@ -150,5 +151,8 @@
     });
   }
 
-  ready(function () { wireSlides(); wireSearch(); });
+  /* The members' page draws its sections after load (episode.js, ivPlusNotes)
+     and calls this again once the notes are in; each part wires only once. */
+  window.ivReadingWire = function () { wireSlides(); wireSearch(); };
+  ready(window.ivReadingWire);
 })();

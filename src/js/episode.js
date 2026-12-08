@@ -3006,6 +3006,15 @@
           backfillQuotePortraits(dualRoot, []);
         }
 
+        /* ---------------- episode notes (2026-12-08) ----------------
+           The free page's "Episode notes" section, carried in the page as a
+           <template> by build/plus_episode.py, goes under the dual
+           sections. */
+        ivPlusNotes(main);
+
+        /* ---------------- quick nav (2026-12-08) ---------------- */
+        layout.parentElement.insertBefore(ivQuickNavEl(), layout);
+
         /* ---------------- sidebar ----------------
            Built above as the layout's second column (the guest card and the
            affiliates card; Get Tuned sits in the main column since the
@@ -3017,7 +3026,7 @@
         wireSide();
         if (window.__ivSideRO) window.__ivSideRO.observe(side);
 
-        fillPlusRelated(wrap, plusSlug);
+        fillPlusRelated(wrap, plusSlug).then(ivQuickNavFill);
 
         /* ---------------- comments ----------------
            The prev/next pager below the comments walks the /plus
@@ -3091,7 +3100,7 @@
         /* The guest and affiliate cards are what make this column taller
            than the window, so the offset is recomputed once they are in,
            deterministically, rather than trusting the observer alone. */
-        function settle() { fitPlusSide(); setTimeout(fitPlusSide, 400); if (window.ivInnerWhirled) window.ivInnerWhirled(); done(); }
+        function settle() { fitPlusSide(); setTimeout(fitPlusSide, 400); if (window.ivInnerWhirled) window.ivInnerWhirled(); ivQuickNavFill(); done(); }
         return Promise.all(lookups).then(settle, settle);
       })
       .catch(function (err) {
@@ -3111,6 +3120,66 @@
       a.style.display = '';
     });
   }
+  /* ===== BEGIN iv-quick-nav (2026-12-08, Chance) =====
+     One row under the player that jumps to each part of the episode page:
+     chapters, themes, quotes, notes, transcript, more episodes and the
+     affiliates card. Same row on /episodes and /plus. A chip shows only
+     when its section is on the page; it opens a closed section and
+     scrolls to it. Sections that arrive later (the members' related
+     episodes, the affiliates card) join when ivQuickNavFill runs again. */
+  var IV_QUICK_NAV = [
+    ['Chapters', '#iv-plus-chapters-acc, #iv-chapters-acc'],
+    ['Themes', '#iv-plus-themes-acc, #iv-themes-acc'],
+    ['Quotes', '#iv-plus-quotes-acc, #iv-quotes-acc'],
+    ['Notes', '#iv-notes-acc'],
+    ['Transcript', '#iv-transcript-acc'],
+    ['More episodes', '#iv-plus-related, #iv-related'],
+    ['Support the show', '#iv-affiliates-card']
+  ];
+  function ivQuickNavEl() {
+    var nav = document.getElementById('iv-quick-nav');
+    if (nav) return nav;
+    nav = document.createElement('nav');
+    nav.id = 'iv-quick-nav';
+    nav.className = 'iv-quick-nav';
+    nav.setAttribute('aria-label', 'On this page');
+    nav.innerHTML = '<div class="iv-quick-nav-inner"><span class="iv-quick-nav-label">ON THIS PAGE</span><div class="iv-quick-nav-row"></div></div>';
+    nav.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a.iv-qn-chip');
+      if (!a) return;
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      e.preventDefault();
+      if (el.classList.contains('iv-accordion') && !el.classList.contains('iv-open')) el.classList.add('iv-open');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    setTimeout(ivQuickNavFill, 0);
+    return nav;
+  }
+  function ivQuickNavFill() {
+    var nav = document.getElementById('iv-quick-nav');
+    if (!nav) return;
+    var html = '';
+    IV_QUICK_NAV.forEach(function (it) {
+      var el = document.querySelector(it[1]);
+      if (!el || el.style.display === 'none') return;
+      html += '<a class="iv-qn-chip" href="#' + el.id + '">' + it[0] + '</a>';
+    });
+    nav.querySelector('.iv-quick-nav-row').innerHTML = html;
+    nav.hidden = !html;
+  }
+  /* The members' page: the notes section from its <template>. */
+  function ivPlusNotes(main) {
+    var tpl = document.getElementById('iv-plus-notes-tpl');
+    if (!tpl || !main || document.getElementById('iv-notes-acc')) return;
+    var box = document.createElement('div');
+    box.className = 'iv-plus-notes';
+    box.appendChild(tpl.content.cloneNode(true));
+    main.appendChild(box);
+    wireAccordions(box);
+    if (window.ivReadingWire) window.ivReadingWire();
+  }
+  /* ===== END iv-quick-nav ===== */
   /* ===== END iv-plus-episode ===== */
 
 
@@ -4044,6 +4113,8 @@
       if (locked) { var lt = document.createElement('div'); lt.innerHTML = buildLockedChapters(f, true); if (lt.firstChild) locked.parentNode.replaceChild(lt.firstChild, locked); }
     }
 
+    var qnAt = root.querySelector('.iv-sticky-layout');   /* iv-quick-nav */
+    if (qnAt) qnAt.parentNode.insertBefore(ivQuickNavEl(), qnAt);
     wireMediaToggle(root);
     wireAudioPlayer(root);
     ivListenWire(root, {   /* iv-listen */
