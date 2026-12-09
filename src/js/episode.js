@@ -3316,7 +3316,7 @@
     var src;
     if (platform === 'youtube') {
       src = 'https://www.youtube.com/embed/' + id +
-            '?autoplay=1&rel=0&enablejsapi=1' +
+            '?autoplay=1&playsinline=1&rel=0&enablejsapi=1' +
             '&origin=' + encodeURIComponent(window.location.origin) +
             (at ? '&start=' + at : '');
     } else if (platform === 'vimeo') {
@@ -3346,7 +3346,13 @@
     if (platform === 'youtube') {
       ivYtApi().then(function () {
         IV_VIDEO.player = new window.YT.Player(iframe, {
-          events: { onReady: function () { IV_VIDEO.ready = true; } }
+          /* One tap to play (Chance, 2026-12-09): a phone ignores autoplay=1 on an embed, which left
+             YouTube's own play button waiting for a second tap. Asking the player to play as soon
+             as it is ready starts it; where autoplay already worked this changes nothing. */
+          events: { onReady: function (ev) {
+            IV_VIDEO.ready = true;
+            try { if (ev && ev.target && ev.target.playVideo) ev.target.playVideo(); } catch (e) {}
+          } }
         });
       })['catch'](function (e) { console.warn('IV: YouTube API unavailable', e); });
     } else if (platform === 'vimeo') {
@@ -3580,6 +3586,13 @@
     var cover = container.querySelector('.iv-video-cover');
     var ratio = container.querySelector('.iv-ratio');
     if (cover && ratio) {
+      /* Fetch YouTube's player script the moment a finger or pointer lands on the cover, so it is
+         there when the tap completes and the play request goes out without a wait. */
+      var warm = function () {
+        if (ratio.getAttribute('data-video-platform') === 'youtube') ivYtApi()['catch'](function () {});
+      };
+      cover.addEventListener('pointerdown', warm, { passive: true });
+      cover.addEventListener('touchstart', warm, { passive: true });
       cover.addEventListener('click', function () {
         ivPauseAudio(container);
         ivMountVideo(ratio, ivCoverStart());   /* iv-intro-skip, iv-listen */
