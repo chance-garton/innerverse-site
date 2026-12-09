@@ -6,10 +6,10 @@ the way to book a session, Plus+, three small tiles (app, archive, short clips),
 to watch, listen and follow. No site nav or footer, so nothing competes with the buttons.
 Booking always goes to /biofield-tuning, never straight to the scheduler.
 
-The logo at the top moves: src/img/links-logo.mp4 (and .webm when there is one) plays muted in a
-loop over the still logo. The still is what shows first, what stays for a visitor who asks for
-reduced motion, and what stays if a phone refuses to play. With no video file the page is the
-still alone.
+The logo at the top is alive (Chance, 2026-12-09: subtle crackling electricity, energy flowing
+in the background, a gentle pulsing glow, made in code): src/js/links.js draws on a small canvas
+behind the still logo and CSS breathes the glow. A visitor who asks for reduced motion gets the
+still logo alone.
 
 The newest episode comes from episodes-index.json at build time (the hourly build keeps it
 current). For a signed-in Plus+ member (site.js marks html.iv-plus-member) the episode card
@@ -19,7 +19,6 @@ both versions are in the HTML and CSS shows the right one.
 Brand icons: Simple Icons (CC0), simple-icons.org.
 """
 import datetime
-import os
 
 from common import LIVE_ORIGIN, LOGO_URL, esc, head, iv_img, json_ld, page, plain, url
 
@@ -69,27 +68,12 @@ RINGS = ('<svg class="ivlk-rings" viewBox="0 0 400 400" fill="none" stroke="curr
          '<circle cx="349" cy="182" r="2" fill="currentColor" stroke="none" opacity=".6"></circle>'
          '<circle cx="94" cy="330" r="2.4" fill="currentColor" stroke="none" opacity=".5"></circle></svg>')
 
-IMG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "img")
-
-
 def logo_block():
-    """The logo: the still, and over it the looping film when its file is in src/img.
-    The film has no autoplay attribute; the few lines after it start it, so a visitor who asks
-    for reduced motion never downloads it."""
-    still = esc(iv_img(LOGO_URL, 300))
-    out = '<img class="ivlk-logo-still" src="' + still + '" alt="" width="160" height="160" fetchpriority="high">'
-    kinds = [(ext, mime) for ext, mime in (("webm", "video/webm"), ("mp4", "video/mp4"))
-             if os.path.exists(os.path.join(IMG_DIR, "links-logo." + ext))]
-    if kinds:
-        out += ('<video class="ivlk-logo-film" muted loop playsinline preload="none" width="160" height="160" aria-hidden="true" tabindex="-1">'
-                + "".join('<source data-src="' + esc(url("/assets/links-logo." + ext)) + '" type="' + mime + '">' for ext, mime in kinds)
-                + "</video>"
-                "<script>(function(){var v=document.currentScript.previousElementSibling;"
-                "if(!v||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;"
-                "[].forEach.call(v.querySelectorAll('source'),function(s){s.src=s.getAttribute('data-src');});"
-                "v.muted=true;v.addEventListener('playing',function(){v.classList.add('is-on');});"
-                "v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>")
-    return out
+    """The logo: a small canvas behind it (src/js/links.js draws the currents and sparks there)
+    and the still on its disc. With reduced motion the canvas stays empty."""
+    return ('<canvas class="ivlk-field" aria-hidden="true"></canvas>'
+            '<span class="ivlk-logo-disc"><img class="ivlk-logo-still" src="' + esc(iv_img(LOGO_URL, 500))
+            + '" alt="" width="160" height="160" fetchpriority="high"></span>')
 
 
 def brand(key, size=22):
@@ -179,7 +163,7 @@ def build(index, plus_eps):
     head_html = (
         '<header class="ivlk-head">'
         '<a class="ivlk-logo" href="' + esc(url("/")) + '" aria-label="InnerVerse home">' + RINGS
-        + '<span class="ivlk-logo-disc">' + logo_block() + "</span></a>"
+        + logo_block() + "</a>"
         "<h1>InnerVerse</h1>"
         '<p class="ivlk-hook">Conversations about consciousness, natural health, myth and the meaning hidden in symbols.</p>'
         '<p class="ivlk-by">Hosted by Chance Garton since 2015</p>'
@@ -215,4 +199,4 @@ def build(index, plus_eps):
     cls = "iv-links-page"
     h = head(title, desc, canonical, iv_img(LOGO_URL, 300), "website", cls,
              extra='<script type="application/ld+json">' + json_ld(ld) + "</script>")
-    return page(h, body, cls, scripts=("/assets/site.js",))
+    return page(h, body, cls, scripts=("/assets/site.js", "/assets/links.js"))

@@ -2,7 +2,7 @@
    The links page (/links), 2026-12-09: the link-in-bio page for every social profile.
    Built for a phone first: the moving logo, the newest episode, Chance and the way to book him, Plus+ in gold,
    three small tiles, then where to watch and where to follow. From 900px the episode and Chance sit side by side.
-   The logo is the only thing that glows. Booking is lapis, Plus+ is gold. No underlines anywhere. */
+   The logo is the only thing that glows: its glow breathes and links.js draws quiet currents and sparks behind it. Booking is lapis, Plus+ is gold. No underlines anywhere. */
 html.iv-links-page body{margin:0;background:var(--ground);}
 html.iv-links-page body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
@@ -16,16 +16,17 @@ html.iv-links-page body::before{content:"";position:fixed;inset:0;pointer-events
 
 /* head: the moving logo inside its rings, the name, one line about the show */
 .ivlk-head{display:flex;flex-direction:column;align-items:center;text-align:center;}
-.ivlk-logo{position:relative;display:flex;align-items:center;justify-content:center;width:220px;height:220px;margin-bottom:14px;}
+.ivlk-logo{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:220px;height:220px;margin-bottom:14px;}
 .ivlk-rings{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;color:var(--lapis-lit);pointer-events:none;
-  -webkit-mask-image:radial-gradient(circle,#000 36%,transparent 62%);mask-image:radial-gradient(circle,#000 36%,transparent 62%);
+  -webkit-mask-image:radial-gradient(circle,#000 34%,transparent 55%);mask-image:radial-gradient(circle,#000 34%,transparent 55%);
   animation:ivlk-turn 240s linear infinite;}
 @keyframes ivlk-turn{to{transform:rotate(360deg);}}
-.ivlk-logo-disc{position:relative;display:block;width:160px;height:160px;border-radius:50%;overflow:hidden;background:var(--ground);
-  box-shadow:0 0 0 1px rgba(143,181,240,0.30),0 0 60px var(--lapis-glow),0 0 140px rgba(59,116,204,0.30);}
-.ivlk-logo-still,.ivlk-logo-film{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;}
-.ivlk-logo-film{opacity:0;transition:opacity .6s ease;}
-.ivlk-logo-film.is-on{opacity:1;}
+.ivlk-field{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;pointer-events:none;}
+.ivlk-logo-disc{position:relative;display:block;width:160px;height:160px;border-radius:50%;background:var(--ground);box-shadow:0 0 0 1px rgba(143,181,240,0.30);}
+.ivlk-logo-disc::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
+  box-shadow:0 0 46px 4px var(--lapis-glow),0 0 130px 20px rgba(59,116,204,0.34);animation:ivlk-breathe 5.2s ease-in-out infinite;}
+@keyframes ivlk-breathe{0%,100%{opacity:.5;transform:scale(.97);}50%{opacity:1;transform:scale(1.03);}}
+.ivlk-logo-still{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;}
 .ivlk h1{font-family:var(--font-brand);font-weight:400;font-size:38px;line-height:1;letter-spacing:5px;text-indent:5px;text-transform:uppercase;color:var(--ink);}
 .ivlk-hook{margin-top:16px;font-family:var(--font-display);font-style:italic;font-weight:400;font-size:18px;line-height:1.42;color:var(--ink);max-width:400px;text-wrap:balance;}
 .ivlk-by{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--lapis-lit);}
@@ -142,7 +143,7 @@ html.iv-plus-member .ivlk .ivlk-m{display:flex;}
 }
 @media (prefers-reduced-motion:reduce){
   .ivlk-rings{animation:none;}
-  .ivlk-logo-film{display:none;}
+  .ivlk-logo-disc::before{animation:none;opacity:.8;}
   .ivlk-btn,.ivlk-tile,.ivlk-ep,.ivlk-host,.ivlk-fol-i,.ivlk-play{transition:none;}
   .ivlk-btn:hover,.ivlk-tile:hover,.ivlk-ep:hover,.ivlk-host:hover,.ivlk-fol:hover .ivlk-fol-i,.ivlk-ep:hover .ivlk-play{transform:none;}
 }
