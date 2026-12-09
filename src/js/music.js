@@ -41,7 +41,7 @@
   function monthYear(d) { var p = String(d || '').split('-'); return p.length >= 2 && MONTHS[+p[1] - 1] ? MONTHS[+p[1] - 1] + ' ' + p[0] : ''; }
   function byId(id) { for (var i = 0; i < songs.length; i++) if (songs[i].id === id) return songs[i]; return null; }
   /* a song's address carries its title alone (slug, 2026-11-29); links shared before that carry the id */
-  function bySlug(x) { if (!x) return null; for (var i = 0; i < songs.length; i++) if (songs[i].slug === x) return songs[i]; return byId(x); }
+  function bySlug(x) { if (!x) return null; for (var i = 0; i < songs.length; i++) if (songs[i].slug === x) return songs[i]; for (var j = 0; j < songs.length; j++) if ((songs[j].oldSlugs || []).indexOf(x) > -1) return songs[j]; return byId(x); } /* oldSlugs: addresses used before a title change */
   function slugOf(s) { return s.slug || s.id; }
   function rowOf(id) { return listEl.querySelector('.ivm-row[data-id="' + String(id).replace(/"/g, '') + '"]'); }
   function member() { return !!(lib && lib.member()); }

@@ -160,7 +160,7 @@ def featured_html(s, dates):
 
 
 def featured_song(songs, meta):
-    """The featured song. Several featured songs (2026-12-07, Chance: Saturnalia Crossing and Electric
+    """The featured song. Several featured songs (2026-12-07, Chance: Saturnalia Caroling and Electric
     Oceans take turns, Saturnalia first) rotate one per day in Central time from songs.json's
     featuredStart, in order of their "featured" number; the app does the same (featuredSong in
     inner-circle app/index.html). The hourly build keeps the page on the day's song."""
