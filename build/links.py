@@ -1,9 +1,9 @@
 """The links page (/links), added 2026-12-09 (Chance: our own version of Linktree for the socials).
 
 One page to put in every social profile's bio. It is built for a phone visitor who has just
-seen a clip: the logo and one line about the show, the newest episode, then Chance himself with
-the way to book a session, Plus+, three small tiles (app, archive, short clips), and every place
-to watch, listen and follow. No site nav or footer, so nothing competes with the buttons.
+seen a clip: the logo, a Spotify follow button and the socials, the newest episode, then Chance himself with
+the way to book a session, Plus+, three small tiles (app, archive, short clips), and the other places
+to watch and listen. No site nav or footer, so nothing competes with the buttons.
 Booking always goes to /biofield-tuning, never straight to the scheduler.
 
 The logo at the top is alive (Chance, 2026-12-09: subtle crackling electricity, energy flowing
@@ -35,9 +35,10 @@ ICON = {
 'youtube' : 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
 }
 
+SPOTIFY = "https://open.spotify.com/show/3PtsUrYFJiradha3biNf9Y"
+# Spotify has its own button at the top of the page, so it is not repeated here.
 WATCH = [
     ("YouTube", "youtube", "https://www.youtube.com/@InnerVersePodcast"),
-    ("Spotify", "spotify", "https://open.spotify.com/show/3PtsUrYFJiradha3biNf9Y"),
     ("Apple Podcasts", "applepodcasts", "https://podcasts.apple.com/us/podcast/innerverse/id1066918535"),
     ("Rumble", "rumble", "https://rumble.com/c/InnerVerse"),
     ("Odysee", "odysee", "https://odysee.com/@innerverse:6"),
@@ -166,8 +167,11 @@ def build(index, plus_eps):
         '<a class="ivlk-logo" href="' + esc(url("/")) + '" aria-label="InnerVerse home">' + RINGS
         + logo_block() + "</a>"
         "<h1>InnerVerse</h1>"
-        '<p class="ivlk-hook">Conversations about consciousness, natural health, myth and the meaning hidden in symbols.</p>'
         '<p class="ivlk-by">Hosted by Chance Garton since 2015</p>'
+        # Spotify leads (Chance, 2026-12-09): the newest episode card below already earns the YouTube view.
+        '<a class="ivlk-spot" href="' + esc(SPOTIFY) + '" target="_blank" rel="noopener">' + brand("spotify", 24)
+        + "<span>Follow the show on Spotify</span></a>"
+        '<nav class="ivlk-fols" aria-label="Follow InnerVerse">' + "".join(follow(*x) for x in FOLLOW) + "</nav>"
         "</header>"
     )
     plus_rows = (
@@ -188,8 +192,6 @@ def build(index, plus_eps):
         + '<div class="ivlk-tiles">' + tiles + "</div></section></div>"
         + '<section class="ivlk-sec"><h2 class="ivlk-h2"><span>Watch and listen</span></h2><div class="ivlk-chips">'
         + "".join(chip(*x) for x in WATCH) + "</div></section>"
-        + '<section class="ivlk-sec"><h2 class="ivlk-h2"><span>Follow and read</span></h2><div class="ivlk-fols">'
-        + "".join(follow(*x) for x in FOLLOW) + "</div></section>"
         + '<footer class="ivlk-foot"><a href="' + esc(url("/")) + '">innerversepodcast.com</a>'
         '<span aria-hidden="true">·</span><a href="' + esc(url("/contact")) + '">Contact</a></footer>'
         "</main>"
