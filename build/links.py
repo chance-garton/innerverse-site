@@ -142,11 +142,12 @@ def follow(label, key, href):
 
 
 def host_card():
-    """Chance, and the way to book him. The whole card is the link."""
+    """Chance, and the way to book him. The whole photo shows, uncropped (Chance, 2026-12-09), with the
+    words and the button over its lower edge. The whole card is the link."""
     return ('<a class="ivlk-host" href="' + esc(url("/biofield-tuning")) + '">'
             '<img class="ivlk-host-pic" src="' + esc(url("/assets/links-chance-600.webp")) + '" srcset="'
             + esc(url("/assets/links-chance-600.webp")) + " 600w, " + esc(url("/assets/links-chance-940.webp")) + ' 941w" '
-            'sizes="(min-width:900px) 440px, 100vw" alt="Chance Garton holding a tuning fork" width="941" height="920">'
+            'sizes="(min-width:900px) 400px, 100vw" alt="Chance Garton holding a tuning fork" width="941" height="1672">'
             '<span class="ivlk-host-text"><span class="ivlk-eyebrow">Biofield Tuning over Zoom</span>'
             '<span class="ivlk-host-title">Book a session with Chance</span>'
             '<span class="ivlk-host-sub">Sound healing with tuning forks, from anywhere in the world.</span>'
@@ -182,9 +183,9 @@ def build(index, plus_eps):
         '<main class="ivlk">' + head_html
         + '<div class="ivlk-top">'
         + ('<section class="ivlk-top-ep" aria-label="Newest episode">' + ep_card(e, plus) + "</section>" if e else "")
-        + '<section class="ivlk-top-host" aria-label="Book a session">' + host_card() + "</section></div>"
-        + '<section class="ivlk-sec ivlk-more" aria-label="More from InnerVerse">' + plus_rows
-        + '<div class="ivlk-tiles">' + tiles + "</div></section>"
+        + '<section class="ivlk-top-host" aria-label="Book a session">' + host_card() + "</section>"
+        + '<section class="ivlk-more" aria-label="More from InnerVerse">' + plus_rows
+        + '<div class="ivlk-tiles">' + tiles + "</div></section></div>"
         + '<section class="ivlk-sec"><h2 class="ivlk-h2"><span>Watch and listen</span></h2><div class="ivlk-chips">'
         + "".join(chip(*x) for x in WATCH) + "</div></section>"
         + '<section class="ivlk-sec"><h2 class="ivlk-h2"><span>Follow and read</span></h2><div class="ivlk-fols">'

@@ -1,7 +1,7 @@
 /* 49-links.css
    The links page (/links), 2026-12-09: the link-in-bio page for every social profile.
    Built for a phone first: the moving logo, the newest episode, Chance and the way to book him, Plus+ in gold,
-   three small tiles, then where to watch and where to follow. From 900px the episode and Chance sit side by side.
+   three small tiles, then where to watch and where to follow. From 900px Chance's photo stands on the right with the episode, Plus+ and the tiles beside it.
    The logo is the only thing that glows: its glow breathes and links.js draws quiet currents and sparks behind it. Booking is lapis, Plus+ is gold. No underlines anywhere. */
 html.iv-links-page body{margin:0;background:var(--ground);}
 html.iv-links-page body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -34,7 +34,7 @@ html.iv-links-page body::before{content:"";position:fixed;inset:0;pointer-events
 
 .ivlk-top{display:flex;flex-direction:column;gap:14px;margin-top:26px;}
 .ivlk-sec{margin-top:26px;}
-.ivlk-more{margin-top:14px;display:flex;flex-direction:column;gap:14px;}
+.ivlk-more{display:flex;flex-direction:column;gap:14px;}
 .ivlk-eyebrow,.ivlk-ep-meta{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--lapis-lit);}
 .ivlk-h2{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:14px;}
 .ivlk-h2::before,.ivlk-h2::after{content:"";flex:1;height:1px;background:var(--line);}
@@ -52,11 +52,12 @@ html.iv-links-page body::before{content:"";position:fixed;inset:0;pointer-events
 .ivlk-ep-guest{font-family:var(--font-display);font-style:italic;font-size:16px;color:var(--ink-muted);}
 html.iv-plus-member .ivlk-ep-meta{color:var(--gold-text);}
 
-/* Chance, and booking a session: his picture fills the card and the words sit on its lower edge */
-.ivlk-host{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:470px;border-radius:var(--radius-xl);overflow:hidden;background:#0B1120;border:1px solid var(--line);box-shadow:var(--shadow-card);transition:border-color .2s ease,transform .15s ease;}
+/* Chance, and booking a session: the whole photo, never cropped (the card takes the photo's own shape),
+   with the words and the button over its lower edge */
+.ivlk-host{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:941/1672;border-radius:var(--radius-xl);overflow:hidden;background:#0B1120;border:1px solid var(--line);box-shadow:var(--shadow-card);transition:border-color .2s ease,transform .15s ease;}
 .ivlk-host:hover{border-color:var(--lapis-lit);transform:translateY(-2px);}
-.ivlk-host-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 0%;display:block;}
-.ivlk-host::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,32,0) 44%,rgba(11,17,32,0.82) 63%,rgba(11,17,32,0.98) 80%);pointer-events:none;}
+.ivlk-host-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ivlk-host::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,32,0) 58%,rgba(11,17,32,0.70) 74%,rgba(11,17,32,0.94) 90%);pointer-events:none;}
 .ivlk-host-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;}
 .ivlk-host-title{font-size:23px;font-weight:800;line-height:1.2;color:#fff;}
 .ivlk-host-sub{font-size:15px;line-height:1.4;color:rgba(233,238,246,0.86);}
@@ -117,26 +118,25 @@ html.iv-plus-member .ivlk .ivlk-m{display:flex;}
 }
 /* wide screens: the episode and Chance side by side, the rest in one calm column under them */
 @media (min-width:900px){
-  .ivlk{max-width:940px;padding:40px 24px 56px;}
+  .ivlk{max-width:980px;padding:40px 24px 56px;}
   .ivlk-logo{width:250px;height:250px;}
   .ivlk-logo-disc{width:208px;height:208px;}
   .ivlk h1{font-size:46px;}
   .ivlk-hook{font-size:20px;max-width:520px;}
-  .ivlk-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px;}
-  .ivlk-top>section:only-child{grid-column:1/-1;max-width:520px;margin:0 auto;width:100%;}
-  .ivlk-ep-text{flex:1;justify-content:center;padding:20px 22px 22px;}
+  .ivlk-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:1fr auto;gap:20px;margin-top:36px;}
+  .ivlk-top-ep{grid-column:1;grid-row:1;}
+  .ivlk-top-host{grid-column:2;grid-row:1/span 2;}
+  .ivlk-more{grid-column:1;grid-row:2;gap:20px;}
+  .ivlk-top>.ivlk-top-host:first-child{grid-row:1/span 2;}
+  .ivlk-ep-pic{aspect-ratio:auto;flex:1;min-height:280px;}
+  .ivlk-ep-text{padding:20px 22px 22px;}
   .ivlk-ep-title{font-size:22px;}
-  .ivlk-host{min-height:440px;}
-  .ivlk-host-pic{object-position:50% 0%;}
   .ivlk-logo{margin-bottom:22px;}
   .ivlk-host-text{padding:22px;}
   .ivlk-host-title{font-size:26px;}
-  .ivlk-cta{align-self:flex-start;padding:12px 26px;}
-  .ivlk-more{margin-top:20px;gap:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
   .ivlk-btn{min-height:104px;padding:16px 22px;}
   .ivlk-tiles{gap:12px;}
   .ivlk-sec{margin-top:36px;}
-  .ivlk-more.ivlk-sec{margin-top:20px;}
   .ivlk-chips{grid-template-columns:repeat(5,minmax(0,1fr));}
   .ivlk-chip:first-child{grid-column:auto;}
   .ivlk-fols{justify-content:center;gap:34px;}
