@@ -11,6 +11,15 @@ html.iv-2026 .ivn-body a{color:var(--lapis-lit);text-decoration:none;font-weight
 html.iv-2026 .ivn-body a:hover{color:var(--ink);}
 html.iv-2026 .ivn-body em{color:var(--ink);}
 html.iv-2026 .ivn-fig{margin:26px 0;}
+/* Captions, lists and deeper headings from the styled notes (convert_notes_styled.py, 2026-12-09). */
+html.iv-2026 .ivn-fig figcaption,html.iv-2026 .ivn-body p.ivn-cap{font-size:14px;line-height:1.5;color:var(--ink-muted);margin:10px 0 0;text-align:center;}
+html.iv-2026 .ivn-body p.ivn-cap{margin:-10px 0 18px;}
+html.iv-2026 .ivn-body h6{font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.4;color:var(--ink);margin:24px 0 8px;}
+html.iv-2026 .ivn-body ul,html.iv-2026 .ivn-body ol{margin:0 0 18px;padding-left:1.3em;}
+html.iv-2026 .ivn-body li{margin:0 0 8px;}
+html.iv-2026 .ivn-body > h5{margin-top:28px;}
+html.iv-2026 .ivn-loading{font-size:14px;color:var(--ink-muted);margin:0 0 18px;}
+html.iv-2026 .ivn-body a{overflow-wrap:anywhere;}
 html.iv-2026 .ivn-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;transition:border-color .2s ease;}
 html.iv-2026 .ivn-fig img:hover,html.iv-2026 .ivn-fig img:focus-visible{border-color:var(--lapis-lit);outline:none;}
 html.iv-2026 .ivn-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:center;margin:26px 0;}

@@ -3010,7 +3010,7 @@
            The free page's "Episode notes" section, carried in the page as a
            <template> by build/plus_episode.py, goes under the dual
            sections. */
-        ivPlusNotes(main);
+        ivPlusNotes(main, r['Has Show Notes'] === true ? (r['Plus Slug'] || r['Slug'] || plusSlug) : '');
 
         /* ---------------- sidebar ----------------
            Built above as the layout's second column (the guest card and the
@@ -3118,8 +3118,13 @@
     });
   }
   /* ===== BEGIN iv-plus-notes (2026-12-08, Chance) =====
-  /* The members' page: the notes section from its <template>. */
-  function ivPlusNotes(main) {
+  /* The members' page: the notes section from its <template> (the free half's
+     notes, public already). An episode whose full notes sit in the members'
+     bucket (Has Show Notes) swaps in the whole document the first time the
+     section is opened, from the innerverse-plus Worker after its membership
+     check; the download card then goes. If the Worker has no copy or says no,
+     the free half and the download card stay, as before. */
+  function ivPlusNotes(main, notesSlug) {
     var tpl = document.getElementById('iv-plus-notes-tpl');
     if (!tpl || !main || document.getElementById('iv-notes-acc')) return;
     var box = document.createElement('div');
@@ -3128,6 +3133,48 @@
     main.appendChild(box);
     wireAccordions(box);
     if (window.ivReadingWire) window.ivReadingWire();
+    var acc = box.querySelector('#iv-notes-acc');
+    if (!notesSlug || !acc || !window.MutationObserver) return;
+    var asked = false;
+    var mo = new MutationObserver(function () {
+      if (asked || !acc.classList.contains('iv-open')) return;
+      asked = true;
+      mo.disconnect();
+      ivPlusFullNotes(acc, notesSlug);
+    });
+    mo.observe(acc, { attributes: true, attributeFilter: ['class'] });
+  }
+  function ivPlusFullNotes(acc, slug) {
+    var m = window.ivMembership;
+    var token = m && m.getToken ? m.getToken() : '';
+    var body = acc.querySelector('.ivn-body');
+    if (!token || !body) return;
+    var wait = document.createElement('p');
+    wait.className = 'ivn-loading';
+    wait.textContent = 'Loading the full members\u2019 notes';
+    body.insertBefore(wait, body.firstChild);
+    fetch(IV_NOTES_WORKER + '/notes-html/' + encodeURIComponent(slug), { headers: { Authorization: 'Bearer ' + token } })
+      .then(function (res) { if (!res.ok) throw new Error('notes ' + res.status); return res.text(); })
+      .then(function (html) {
+        if (!/<(p|h3|figure)\b/.test(html)) throw new Error('notes empty');
+        body.innerHTML = html;
+        body.querySelectorAll('img').forEach(function (im) {
+          im.setAttribute('loading', 'lazy'); im.setAttribute('decoding', 'async');
+          if (!im.getAttribute('data-full')) im.setAttribute('data-full', im.getAttribute('src'));
+        });
+        var words = (body.textContent || '').split(/\s+/).filter(Boolean).length;
+        var slides = body.querySelectorAll('img').length;
+        var count = acc.querySelector('.iv2-count');
+        if (count) count.textContent = Math.max(1, Math.round(words / 230)) + ' min read' + (slides ? ' \u00b7 ' + slides + ' slides' : '');
+        var card = document.getElementById('iv-notes-card');
+        if (card && card.parentNode) card.parentNode.removeChild(card);
+        var lb = document.querySelector('.ivn-lightbox');
+        if (lb) lb.parentNode.removeChild(lb);
+        if (window.ivReadingWire) window.ivReadingWire();
+      })['catch'](function (err) {
+        if (wait.parentNode) wait.parentNode.removeChild(wait);
+        console.info('[iv-plus-notes] full notes not served, free half kept:', err && err.message);
+      });
   }
   /* ===== END iv-plus-notes ===== */
   /* ===== END iv-plus-episode ===== */
