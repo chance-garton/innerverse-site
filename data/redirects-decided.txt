@@ -16,3 +16,6 @@
 /episodes/inner-whirled-1-herodotus-never-mentioned-rome  /episodes/inner-whirled-1  2026-11-17 Chance (old address of the Inner Whirled 1 free page)
 /episodes/inner-whirled-3-tarot-tower-taurus  /episodes/inner-whirled-3  2026-11-17 Chance (old address of the Inner Whirled 3 free page)
 /season-7/dylan-saccoccio-black-swan  /episodes/dylan-saccoccio-black-swan  2026-11-19 Chance (full episode replaces the preview)
+/link  /links  2026-12-09 link-in-bio page (short forms people type)
+/bio  /links  2026-12-09 link-in-bio page (short forms people type)
+/linktree  /links  2026-12-09 link-in-bio page (short forms people type)
