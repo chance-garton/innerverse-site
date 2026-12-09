@@ -1,0 +1,151 @@
+/* 49-links.css
+   The links page (/links), 2026-12-09: the link-in-bio page for every social profile.
+   Built for a phone first: the moving logo, a Spotify button and the socials, the newest episode, Chance and the way to book him, Plus+ in gold,
+   three small tiles, then the other places to watch and listen. From 900px Chance's photo stands on the right with the episode, Plus+ and the tiles beside it.
+   The logo is the only thing that glows: its glow breathes and links.js draws quiet currents and sparks behind it. Booking is lapis, Plus+ is gold. No underlines anywhere. */
+html.iv-links-page body{margin:0;background:var(--ground);}
+html.iv-links-page body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%,rgba(59,116,204,0.26),transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%,rgba(59,116,204,0.10),transparent 70%);}
+.ivlk{position:relative;z-index:1;box-sizing:border-box;max-width:520px;margin:0 auto;padding:28px 18px 36px;font-family:var(--font-sans);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;}
+.ivlk *,.ivlk *::before,.ivlk *::after{box-sizing:border-box;}
+.ivlk a{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;}
+.ivlk h1,.ivlk h2,.ivlk p{margin:0;}
+.ivlk a:focus-visible{outline:2px solid var(--lapis-lit);outline-offset:3px;}
+
+/* head: the moving logo inside its rings, the name, one line about the show */
+.ivlk-head{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.ivlk-logo{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:220px;height:220px;margin-bottom:14px;}
+.ivlk-rings{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;color:var(--lapis-lit);pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle,#000 34%,transparent 55%);mask-image:radial-gradient(circle,#000 34%,transparent 55%);
+  animation:ivlk-turn 240s linear infinite;}
+@keyframes ivlk-turn{to{transform:rotate(360deg);}}
+.ivlk-field{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;pointer-events:none;}
+/* the logo is the transparent cutout, sitting straight on the moving field: no disc, no edge */
+.ivlk-logo-disc{position:relative;display:block;width:184px;height:184px;}
+.ivlk-logo-disc::before{content:"";position:absolute;inset:-34%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(59,116,204,0.62) 0%,rgba(59,116,204,0.30) 34%,rgba(59,116,204,0.10) 55%,transparent 70%);animation:ivlk-breathe 5.2s ease-in-out infinite;}
+@keyframes ivlk-breathe{0%,100%{opacity:.5;transform:scale(.95);}50%{opacity:1;transform:scale(1.04);}}
+.ivlk-logo-still{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 14px rgba(59,116,204,0.55));}
+.ivlk h1{font-family:var(--font-brand);font-weight:400;font-size:38px;line-height:1;letter-spacing:5px;text-indent:5px;text-transform:uppercase;color:var(--ink);}
+.ivlk .ivlk-by{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--lapis-lit);}
+
+/* Spotify leads: the one light button on the page, so it is the first thing a thumb finds */
+.ivlk-spot{display:flex;align-items:center;justify-content:center;gap:10px;align-self:stretch;min-height:56px;margin-top:22px;padding:12px 20px;border-radius:var(--radius-pill);background:var(--ink);color:#0A0F1C !important;font-size:17px;font-weight:800;transition:background-color .2s ease,transform .15s ease;}
+.ivlk-spot svg{flex:none;color:#169C46;}
+.ivlk-spot:hover{background:#fff;transform:translateY(-1px);}
+.ivlk-head .ivlk-fols{align-self:stretch;margin-top:18px;}
+.ivlk-top{display:flex;flex-direction:column;gap:14px;margin-top:26px;}
+.ivlk-sec{margin-top:26px;}
+.ivlk-more{display:flex;flex-direction:column;gap:14px;}
+.ivlk-eyebrow,.ivlk-ep-meta{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--lapis-lit);}
+.ivlk-h2{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink-muted);margin-bottom:14px;}
+.ivlk-h2::before,.ivlk-h2::after{content:"";flex:1;height:1px;background:var(--line);}
+
+/* newest episode */
+.ivlk-ep{display:flex;flex-direction:column;height:100%;border-radius:var(--radius-xl);overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card);transition:border-color .2s ease,transform .15s ease;}
+.ivlk-ep:hover{border-color:var(--lapis-lit);transform:translateY(-2px);}
+.ivlk-ep-pic{position:relative;display:block;aspect-ratio:16/9;background:var(--surface);}
+.ivlk-ep-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ivlk-play{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(10,15,28,0.62);border:1.5px solid rgba(255,255,255,0.85);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease;}
+.ivlk-play svg{margin-left:2px;}
+.ivlk-ep:hover .ivlk-play{background:var(--lapis);transform:scale(1.06);}
+.ivlk-ep-text{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;}
+.ivlk-ep-title{font-size:19px;font-weight:800;line-height:1.28;color:var(--ink);text-wrap:balance;}
+.ivlk-ep-guest{font-family:var(--font-display);font-style:italic;font-size:16px;color:var(--ink-muted);}
+html.iv-plus-member .ivlk-ep-meta{color:var(--gold-text);}
+
+/* Chance, and booking a session: the whole photo, never cropped (the card takes the photo's own shape),
+   with the words and the button over its lower edge */
+.ivlk-host{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:941/1672;border-radius:var(--radius-xl);overflow:hidden;background:#0B1120;border:1px solid var(--line);box-shadow:var(--shadow-card);transition:border-color .2s ease,transform .15s ease;}
+.ivlk-host:hover{border-color:var(--lapis-lit);transform:translateY(-2px);}
+.ivlk-host-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ivlk-host::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,32,0) 58%,rgba(11,17,32,0.70) 74%,rgba(11,17,32,0.94) 90%);pointer-events:none;}
+.ivlk-host-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;}
+.ivlk-host-title{font-size:23px;font-weight:800;line-height:1.2;color:#fff;}
+.ivlk-host-sub{font-size:15px;line-height:1.4;color:rgba(233,238,246,0.86);}
+.ivlk-cta{display:flex;align-items:center;justify-content:center;gap:6px;align-self:stretch;min-height:50px;margin-top:10px;padding:12px 18px;border-radius:var(--radius-pill);background:var(--lapis);color:var(--on-lapis);font-size:16px;font-weight:800;transition:background-color .2s ease;}
+.ivlk-cta .ivlk-arrow{color:#fff;}
+.ivlk-host:hover .ivlk-cta{background:#4580D6;}
+
+/* Plus+ row */
+.ivlk-btn{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 16px;border-radius:var(--radius-lg);background:var(--card);border:1.5px solid rgba(143,181,240,0.28);color:var(--ink);transition:border-color .2s ease,background-color .2s ease,transform .15s ease;}
+.ivlk-btn-i{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(59,116,204,0.16);color:var(--lapis-lit);}
+.ivlk-btn-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.ivlk-btn-l{font-size:17px;font-weight:800;line-height:1.25;}
+.ivlk-btn-s{font-size:14px;line-height:1.35;color:var(--ink-muted);}
+.ivlk-arrow{flex:none;color:var(--ink-muted);}
+.ivlk-btn-gold{background:linear-gradient(100deg,rgba(216,170,60,0.13),rgba(216,170,60,0.03) 60%);border-color:rgba(216,170,60,0.7);}
+.ivlk-btn-gold:hover{border-color:var(--gold);background-color:rgba(216,170,60,0.08);transform:translateY(-1px);}
+.ivlk-btn-gold .ivlk-btn-i{background:rgba(216,170,60,0.16);color:var(--gold);}
+.ivlk-btn-gold .ivlk-btn-l{color:var(--gold-text);}
+.ivlk-btn-gold .ivlk-arrow{color:var(--gold);}
+
+/* three small tiles: the app, the archive, short clips */
+.ivlk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ivlk-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;min-height:104px;padding:14px 6px 12px;border-radius:var(--radius-lg);background:var(--card);border:1.5px solid rgba(143,181,240,0.22);transition:border-color .2s ease,background-color .2s ease,transform .15s ease;}
+.ivlk-tile:hover{border-color:var(--lapis-lit);background:#18233C;transform:translateY(-1px);}
+.ivlk-tile svg{color:var(--lapis-lit);margin-bottom:5px;}
+.ivlk-tile-l{font-size:14px;font-weight:800;line-height:1.2;color:var(--ink);}
+.ivlk-tile-s{font-size:12px;line-height:1.3;color:var(--ink-muted);}
+
+/* the other places to watch and listen, in pairs (Spotify has its own button at the top) */
+.ivlk-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.ivlk-chip{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;min-height:52px;padding:12px 14px;border-radius:var(--radius-pill);border:1.5px solid rgba(143,181,240,0.30);font-size:15px;font-weight:700;color:var(--ink);transition:border-color .2s ease,background-color .2s ease;}
+.ivlk-chip:hover{border-color:var(--lapis-lit);background:rgba(59,116,204,0.10);}
+.ivlk-chip svg{flex:none;color:var(--lapis-lit);}
+
+/* where to follow, under the Spotify button: five round marks with their names */
+.ivlk-fols{display:flex;justify-content:space-between;gap:4px;}
+.ivlk-fol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink-muted);transition:color .2s ease;}
+.ivlk-fol-i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;color:var(--ink);border:1.5px solid rgba(143,181,240,0.30);transition:border-color .2s ease,background-color .2s ease,transform .15s ease;}
+.ivlk-fol:hover{color:var(--ink);}
+.ivlk-fol:hover .ivlk-fol-i{border-color:var(--lapis-lit);background:rgba(59,116,204,0.12);transform:translateY(-1px);}
+
+.ivlk-foot{display:flex;justify-content:center;gap:10px;margin-top:34px;font-size:14px;color:var(--ink-muted);}
+.ivlk-foot a{color:var(--lapis-lit);font-weight:700;}
+
+/* member swap: both versions are in the page, CSS shows one */
+.ivlk .ivlk-m{display:none;}
+html.iv-plus-member .ivlk .ivlk-v{display:none;}
+html.iv-plus-member .ivlk .ivlk-m{display:flex;}
+
+@media (max-width:380px){
+  .ivlk{padding-left:14px;padding-right:14px;}
+  .ivlk h1{font-size:34px;}
+  .ivlk-host-title{font-size:21px;}
+  .ivlk-tile-l{font-size:13px;}
+  .ivlk-chip{font-size:14px;gap:8px;padding:12px;}
+}
+/* wide screens: the episode and Chance side by side, the rest in one calm column under them */
+@media (min-width:900px){
+  .ivlk{max-width:980px;padding:40px 24px 56px;}
+  .ivlk-logo{width:250px;height:250px;}
+  .ivlk-logo-disc{width:208px;height:208px;}
+  .ivlk h1{font-size:46px;}
+  .ivlk-spot{align-self:center;min-width:400px;}
+  .ivlk-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:1fr auto;gap:20px;margin-top:36px;}
+  .ivlk-top-ep{grid-column:1;grid-row:1;}
+  .ivlk-top-host{grid-column:2;grid-row:1/span 2;}
+  .ivlk-more{grid-column:1;grid-row:2;gap:20px;}
+  .ivlk-top>.ivlk-top-host:first-child{grid-row:1/span 2;}
+  .ivlk-ep-pic{aspect-ratio:auto;flex:1;min-height:280px;}
+  .ivlk-ep-text{padding:20px 22px 22px;}
+  .ivlk-ep-title{font-size:22px;}
+  .ivlk-logo{margin-bottom:22px;}
+  .ivlk-host-text{padding:22px;}
+  .ivlk-host-title{font-size:26px;}
+  .ivlk-btn{min-height:104px;padding:16px 22px;}
+  .ivlk-tiles{gap:12px;}
+  .ivlk-sec{margin-top:36px;}
+  .ivlk-chips{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .ivlk-fols{justify-content:center;gap:34px;}
+  .ivlk-fol{flex:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ivlk-rings{animation:none;}
+  .ivlk-logo-disc::before{animation:none;opacity:.8;}
+  .ivlk-btn,.ivlk-tile,.ivlk-ep,.ivlk-host,.ivlk-fol-i,.ivlk-play,.ivlk-spot{transition:none;}
+  .ivlk-btn:hover,.ivlk-tile:hover,.ivlk-ep:hover,.ivlk-host:hover,.ivlk-fol:hover .ivlk-fol-i,.ivlk-ep:hover .ivlk-play{transform:none;}
+}

@@ -103,6 +103,7 @@ import redirects  # noqa: E402
 import biofield_anatomy  # noqa: E402
 import music  # noqa: E402
 import reels  # noqa: E402
+import links  # noqa: E402
 import library  # noqa: E402
 import player  # noqa: E402
 
@@ -258,6 +259,10 @@ def main():
     rl, reels_report = reels.build(DATA, list(index.values()), plus_eps)
     write("reels.html", rl)
     write("reels/index.html", rl)
+    # Links (build/links.py, 2026-12-09): the link-in-bio page for every social profile.
+    lk = links.build(list(index.values()), plus_eps)
+    write("links.html", lk)
+    write("links/index.html", lk)
     # My library (build/library.py): a Plus+ member's own page. Never listed and not in the sitemap.
     lb = library.build(list(index.values()))
     write("library.html", lb)
@@ -276,7 +281,7 @@ def main():
     newest_date = max([d for d in [s[1] for s in sitemap] if d] or [today])
     sitemap[:0] = [(common.LIVE_ORIGIN + "/", newest_date), (common.LIVE_ORIGIN + "/episodes", newest_date),
                    (common.LIVE_ORIGIN + "/plus", newest_date),
-                   (common.LIVE_ORIGIN + "/music", ""), (common.LIVE_ORIGIN + "/reels", ""),
+                   (common.LIVE_ORIGIN + "/music", ""), (common.LIVE_ORIGIN + "/reels", ""), (common.LIVE_ORIGIN + "/links", ""),
                    (common.LIVE_ORIGIN + "/about", ""), (common.LIVE_ORIGIN + "/biofield-tuning", ""),
                    (common.LIVE_ORIGIN + "/contact", ""), (common.LIVE_ORIGIN + "/support", "")]
     write("llms.txt", llms_txt(newest))
