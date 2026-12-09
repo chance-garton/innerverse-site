@@ -1,7 +1,7 @@
 /* links.js
    The living field behind the logo on /links (2026-12-09, Chance: subtle crackling electricity, energy
    flowing in the background, a gentle pulsing glow; drawn in code, no film).
-   One small canvas behind the logo disc. Three quiet things happen on it:
+   One small canvas behind the logo, which is the transparent cutout with nothing around it. Three quiet things happen on it:
      currents  thin arcs of light that drift around the logo at different speeds,
      motes     a few specks that rise off the logo's edge and fade,
      crackle   now and then a fine branching spark jumps from the edge, flickers and is gone.
@@ -18,7 +18,7 @@
   var TAU = Math.PI * 2;
   function size() {
     var disc = document.querySelector('.ivlk-logo-disc');
-    S = c.clientWidth; R = disc ? disc.offsetWidth / 2 : S * 0.3;
+    S = c.clientWidth; R = (disc ? disc.offsetWidth / 2 : S * 0.3) * 0.9;   // just inside the flame tips of the cutout
     c.width = c.height = Math.round(S * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
   }

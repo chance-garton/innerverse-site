@@ -70,7 +70,7 @@ RINGS = ('<svg class="ivlk-rings" viewBox="0 0 400 400" fill="none" stroke="curr
 
 def logo_block():
     """The logo: a small canvas behind it (src/js/links.js draws the currents and sparks there)
-    and the still on its disc. With reduced motion the canvas stays empty."""
+    and the still on top: the transparent cutout, no disc around it. With reduced motion the canvas stays empty."""
     return ('<canvas class="ivlk-field" aria-hidden="true"></canvas>'
             '<span class="ivlk-logo-disc"><img class="ivlk-logo-still" src="' + esc(iv_img(LOGO_URL, 500))
             + '" alt="" width="160" height="160" fetchpriority="high"></span>')
