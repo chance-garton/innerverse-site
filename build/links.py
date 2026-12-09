@@ -1,9 +1,15 @@
 """The links page (/links), added 2026-12-09 (Chance: our own version of Linktree for the socials).
 
 One page to put in every social profile's bio. It is built for a phone visitor who has just
-seen a clip: the newest episode first, then booking a session, Plus+, the app and the archive,
-then every place to watch, listen and follow. No site nav or footer, so nothing competes with
-the buttons. Booking always goes to /biofield-tuning, never straight to the scheduler.
+seen a clip: the logo and one line about the show, the newest episode, then Chance himself with
+the way to book a session, Plus+, three small tiles (app, archive, short clips), and every place
+to watch, listen and follow. No site nav or footer, so nothing competes with the buttons.
+Booking always goes to /biofield-tuning, never straight to the scheduler.
+
+The logo at the top moves: src/img/links-logo.mp4 (and .webm when there is one) plays muted in a
+loop over the still logo. The still is what shows first, what stays for a visitor who asks for
+reduced motion, and what stays if a phone refuses to play. With no video file the page is the
+still alone.
 
 The newest episode comes from episodes-index.json at build time (the hourly build keeps it
 current). For a signed-in Plus+ member (site.js marks html.iv-plus-member) the episode card
@@ -13,6 +19,7 @@ both versions are in the HTML and CSS shows the right one.
 Brand icons: Simple Icons (CC0), simple-icons.org.
 """
 import datetime
+import os
 
 from common import LIVE_ORIGIN, LOGO_URL, esc, head, iv_img, json_ld, page, plain, url
 
@@ -46,11 +53,43 @@ FOLLOW = [
 APP = "https://circle.innerversepodcast.com/app/"
 
 I_ARROW = '<svg class="ivlk-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>'
-I_FORK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v8a3 3 0 0 0 6 0V2"></path><path d="M12 13v9"></path><path d="M5 7c1.5-1 1.5-3 0-4M19 7c-1.5-1-1.5-3 0-4"></path></svg>'
+I_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>'
 I_STAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg>'
-I_PHONE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M11 18.5h2"></path></svg>'
-I_SEARCH = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>'
-I_REELS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"></path></svg>'
+I_PHONE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M11 18.5h2"></path></svg>'
+I_SEARCH = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>'
+I_REELS = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"></path></svg>'
+
+# The fine rings behind the logo: three orbits and a ring of ticks, drawn once.
+RINGS = ('<svg class="ivlk-rings" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">'
+         '<circle cx="200" cy="200" r="118" stroke-width="1" opacity=".55"></circle>'
+         '<circle cx="200" cy="200" r="150" stroke-width="6" stroke-dasharray="1 12.09" opacity=".5"></circle>'
+         '<circle cx="200" cy="200" r="168" stroke-width="1" opacity=".3"></circle>'
+         '<circle cx="200" cy="200" r="197" stroke-width="1" stroke-dasharray="2 9" opacity=".22"></circle>'
+         '<circle cx="200" cy="50" r="3" fill="currentColor" stroke="none" opacity=".8"></circle>'
+         '<circle cx="349" cy="182" r="2" fill="currentColor" stroke="none" opacity=".6"></circle>'
+         '<circle cx="94" cy="330" r="2.4" fill="currentColor" stroke="none" opacity=".5"></circle></svg>')
+
+IMG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "img")
+
+
+def logo_block():
+    """The logo: the still, and over it the looping film when its file is in src/img.
+    The film has no autoplay attribute; the few lines after it start it, so a visitor who asks
+    for reduced motion never downloads it."""
+    still = esc(iv_img(LOGO_URL, 300))
+    out = '<img class="ivlk-logo-still" src="' + still + '" alt="" width="160" height="160" fetchpriority="high">'
+    kinds = [(ext, mime) for ext, mime in (("webm", "video/webm"), ("mp4", "video/mp4"))
+             if os.path.exists(os.path.join(IMG_DIR, "links-logo." + ext))]
+    if kinds:
+        out += ('<video class="ivlk-logo-film" muted loop playsinline preload="none" width="160" height="160" aria-hidden="true" tabindex="-1">'
+                + "".join('<source data-src="' + esc(url("/assets/links-logo." + ext)) + '" type="' + mime + '">' for ext, mime in kinds)
+                + "</video>"
+                "<script>(function(){var v=document.currentScript.previousElementSibling;"
+                "if(!v||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;"
+                "[].forEach.call(v.querySelectorAll('source'),function(s){s.src=s.getAttribute('data-src');});"
+                "v.muted=true;v.addEventListener('playing',function(){v.classList.add('is-on');});"
+                "v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>")
+    return out
 
 
 def brand(key, size=22):
@@ -84,8 +123,8 @@ def ep_card(e, plus):
     guest = ", ".join(e.get("guests") or [])
     meta = "New episode" + (" · " + e["duration"] if e.get("duration") else "")
     inner = lambda: (
-        '<span class="ivlk-ep-pic"><img src="' + esc(iv_img(e.get("thumb") or "", 750)) + '" alt="" width="750" height="422" fetchpriority="high">'
-        "</span>"
+        '<span class="ivlk-ep-pic"><img src="' + esc(iv_img(e.get("thumb") or "", 750)) + '" alt="" width="750" height="422">'
+        '<span class="ivlk-play">' + I_PLAY + "</span></span>"
         '<span class="ivlk-ep-text"><span class="ivlk-ep-meta">' + esc(meta) + "</span>"
         '<span class="ivlk-ep-title">' + esc(_title(plain(e.get("title") or ""), e.get("guests") or [])) + "</span>"
         + ('<span class="ivlk-ep-guest">with ' + esc(guest) + "</span>" if guest else "") + "</span>"
@@ -96,17 +135,38 @@ def ep_card(e, plus):
     return free + '<a class="ivlk-ep ivlk-m" href="' + esc(url("/plus/" + plus)) + '">' + inner() + "</a>"
 
 
-def big(href, icon, label, sub, cls="", who="", ext=False):
-    return ('<a class="ivlk-btn' + (" " + cls if cls else "") + (" " + who if who else "") + '" href="' + esc(href) + '"'
-            + (' target="_blank" rel="noopener"' if ext else "") + ">"
+def row(href, icon, label, sub, cls="", who=""):
+    return ('<a class="ivlk-btn' + (" " + cls if cls else "") + (" " + who if who else "") + '" href="' + esc(href) + '">'
             '<span class="ivlk-btn-i">' + icon + "</span>"
             '<span class="ivlk-btn-t"><span class="ivlk-btn-l">' + label + "</span>"
             '<span class="ivlk-btn-s">' + sub + "</span></span>" + I_ARROW + "</a>")
 
 
+def tile(href, icon, label, sub):
+    return ('<a class="ivlk-tile" href="' + esc(href) + '">' + icon
+            + '<span class="ivlk-tile-l">' + label + '</span><span class="ivlk-tile-s">' + sub + "</span></a>")
+
+
 def chip(label, key, href):
-    return ('<a class="ivlk-chip ivlk-chip-' + key + '" href="' + esc(href) + '" target="_blank" rel="noopener">'
+    return ('<a class="ivlk-chip" href="' + esc(href) + '" target="_blank" rel="noopener">'
             + brand(key, 20) + "<span>" + label + "</span></a>")
+
+
+def follow(label, key, href):
+    return ('<a class="ivlk-fol" href="' + esc(href) + '" target="_blank" rel="noopener">'
+            '<span class="ivlk-fol-i">' + brand(key, 22) + "</span><span>" + label + "</span></a>")
+
+
+def host_card():
+    """Chance, and the way to book him. The whole card is the link."""
+    return ('<a class="ivlk-host" href="' + esc(url("/biofield-tuning")) + '">'
+            '<img class="ivlk-host-pic" src="' + esc(url("/assets/links-chance-600.webp")) + '" srcset="'
+            + esc(url("/assets/links-chance-600.webp")) + " 600w, " + esc(url("/assets/links-chance-940.webp")) + ' 941w" '
+            'sizes="(min-width:900px) 440px, 100vw" alt="Chance Garton holding a tuning fork" width="941" height="920">'
+            '<span class="ivlk-host-text"><span class="ivlk-eyebrow">Biofield Tuning over Zoom</span>'
+            '<span class="ivlk-host-title">Book a session with Chance</span>'
+            '<span class="ivlk-host-sub">Sound healing with tuning forks, from anywhere in the world.</span>'
+            '<span class="ivlk-cta">See sessions and times' + I_ARROW + "</span></span></a>")
 
 
 def build(index, plus_eps):
@@ -116,36 +176,35 @@ def build(index, plus_eps):
     canonical = LIVE_ORIGIN + "/links"
     e, plus = latest(index, plus_eps)
 
-    socials = "".join(
-        '<a class="ivlk-soc" href="' + esc(h) + '" target="_blank" rel="noopener" aria-label="' + l + '">' + brand(k, 22) + "</a>"
-        for l, k, h in [WATCH[0], FOLLOW[0], FOLLOW[1], FOLLOW[2], FOLLOW[3], FOLLOW[4]]
-    )
     head_html = (
         '<header class="ivlk-head">'
-        '<a class="ivlk-logo" href="' + esc(url("/")) + '" aria-label="InnerVerse home">'
-        '<img src="' + esc(iv_img(LOGO_URL, 300)) + '" alt="" width="112" height="112"></a>'
+        '<a class="ivlk-logo" href="' + esc(url("/")) + '" aria-label="InnerVerse home">' + RINGS
+        + '<span class="ivlk-logo-disc">' + logo_block() + "</span></a>"
         "<h1>InnerVerse</h1>"
         '<p class="ivlk-hook">Conversations about consciousness, natural health, myth and the meaning hidden in symbols.</p>'
         '<p class="ivlk-by">Hosted by Chance Garton since 2015</p>'
-        '<nav class="ivlk-socs" aria-label="Follow InnerVerse">' + socials + "</nav>"
         "</header>"
     )
-    buttons = (
-        big(url("/biofield-tuning"), I_FORK, "Book a session with Chance", "Biofield Tuning sound healing over Zoom", "ivlk-btn-lapis")
-        + big(url("/plus"), I_STAR, "Get the full episodes", "Join InnerVerse Plus+. Try it free for 7 days", "ivlk-btn-gold", "ivlk-v")
-        + big(url("/plus"), I_STAR, "Your Plus+ episodes", "Every full episode, newest first", "ivlk-btn-gold", "ivlk-m")
-        + big(APP, I_PHONE, "Get the InnerVerse app", "Episodes, music and short clips on your phone")
-        + big(url("/episodes"), I_SEARCH, "Find an episode", "Search by topic, guest or feeling")
-        + big(url("/reels"), I_REELS, "Watch short clips", "Quick moments from the show")
+    plus_rows = (
+        row(url("/plus"), I_STAR, "Get the full episodes", "Join InnerVerse Plus+. Try it free for 7 days", "ivlk-btn-gold", "ivlk-v")
+        + row(url("/plus"), I_STAR, "Your Plus+ episodes", "Every full episode, newest first", "ivlk-btn-gold", "ivlk-m")
+    )
+    tiles = (
+        tile(APP, I_PHONE, "Get the app", "Episodes and music")
+        + tile(url("/episodes"), I_SEARCH, "Find an episode", "By topic or guest")
+        + tile(url("/reels"), I_REELS, "Short clips", "Quick moments")
     )
     body = (
         '<main class="ivlk">' + head_html
-        + ('<section class="ivlk-sec" aria-label="Newest episode">' + ep_card(e, plus) + "</section>" if e else "")
-        + '<section class="ivlk-sec ivlk-btns" aria-label="Start here">' + buttons + "</section>"
-        + '<section class="ivlk-sec"><h2 class="ivlk-h2">Watch and listen</h2><div class="ivlk-chips">'
+        + '<div class="ivlk-top">'
+        + ('<section class="ivlk-top-ep" aria-label="Newest episode">' + ep_card(e, plus) + "</section>" if e else "")
+        + '<section class="ivlk-top-host" aria-label="Book a session">' + host_card() + "</section></div>"
+        + '<section class="ivlk-sec ivlk-more" aria-label="More from InnerVerse">' + plus_rows
+        + '<div class="ivlk-tiles">' + tiles + "</div></section>"
+        + '<section class="ivlk-sec"><h2 class="ivlk-h2"><span>Watch and listen</span></h2><div class="ivlk-chips">'
         + "".join(chip(*x) for x in WATCH) + "</div></section>"
-        + '<section class="ivlk-sec"><h2 class="ivlk-h2">Follow and read</h2><div class="ivlk-chips">'
-        + "".join(chip(*x) for x in FOLLOW) + "</div></section>"
+        + '<section class="ivlk-sec"><h2 class="ivlk-h2"><span>Follow and read</span></h2><div class="ivlk-fols">'
+        + "".join(follow(*x) for x in FOLLOW) + "</div></section>"
         + '<footer class="ivlk-foot"><a href="' + esc(url("/")) + '">innerversepodcast.com</a>'
         '<span aria-hidden="true">·</span><a href="' + esc(url("/contact")) + '">Contact</a></footer>'
         "</main>"
