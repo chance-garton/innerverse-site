@@ -125,3 +125,86 @@
   }
   sync();
 })();
+
+/* The newest episodes slider (2026-12-10, Chance: let the newest video be swiped to the next newest,
+   several of them, with an auto slider).
+   The row is a native sideways scroller that snaps to each card, so swiping needs none of this. This adds:
+     the dots and arrows, which follow the scroll and jump to a card when pressed,
+     a slow auto-advance (every 6 seconds, back to the first after the last),
+   and it holds still while a finger or pointer is on it, while a keyboard user is on it, while the tab
+   is hidden or the row is scrolled off screen, and for 10 seconds after any swipe or press, so it never
+   moves under a thumb. A visitor who asks for reduced motion gets no auto-advance and no glide. */
+(function () {
+  var root = document.querySelector('.ivlk-slider');
+  if (!root) return;
+  var track = root.querySelector('.ivlk-slides');
+  var slides = [].slice.call(root.querySelectorAll('.ivlk-slide'));
+  var dots = [].slice.call(root.querySelectorAll('.ivlk-dot'));
+  if (!track || slides.length < 2) return;
+  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var EVERY = 6000, REST = 10000;
+
+  function current() {
+    var best = 0, gap = Infinity, x = track.scrollLeft;
+    for (var i = 0; i < slides.length; i++) {
+      var d = Math.abs(slides[i].offsetLeft - track.offsetLeft - x);
+      if (d < gap) { gap = d; best = i; }
+    }
+    return best;
+  }
+  function mark() {
+    var c = current();
+    for (var i = 0; i < dots.length; i++) {
+      var on = i === c;
+      dots[i].classList.toggle('is-on', on);
+      if (on) dots[i].setAttribute('aria-current', 'true'); else dots[i].removeAttribute('aria-current');
+    }
+  }
+  function go(i, quick) {
+    i = (i + slides.length) % slides.length;
+    var left = slides[i].offsetLeft - track.offsetLeft;
+    try { track.scrollTo({ left: left, behavior: (still || quick) ? 'auto' : 'smooth' }); }
+    catch (e) { track.scrollLeft = left; }
+  }
+
+  var ticking = false;
+  track.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; mark(); });
+  }, { passive: true });
+
+  // auto-advance, and everything that holds it
+  var held = false, onScreen = true, restUntil = 0, timer = 0;
+  function rest() { restUntil = Date.now() + REST; }
+  // keyboard focus only: a tapped or clicked dot keeps plain focus, and that must not freeze the row for good
+  function keyed() { try { return !!root.querySelector(':focus-visible'); } catch (e) { return false; } }
+  function tick() {
+    if (still || held || keyed() || !onScreen || document.hidden || Date.now() < restUntil) return;
+    go(current() + 1);
+  }
+  if (!still) timer = setInterval(tick, EVERY);
+
+  function hold() { held = true; }
+  function release() { held = false; rest(); }
+  track.addEventListener('touchstart', hold, { passive: true });
+  track.addEventListener('touchend', release, { passive: true });
+  track.addEventListener('touchcancel', release, { passive: true });
+  root.addEventListener('mouseenter', hold);
+  root.addEventListener('mouseleave', function () { held = false; });
+  track.addEventListener('wheel', rest, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; }, { threshold: 0.4 }).observe(root);
+  }
+
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { rest(); go(i); }); });
+  var prev = root.querySelector('.ivlk-sl-prev'), next = root.querySelector('.ivlk-sl-next');
+  if (prev) prev.addEventListener('click', function () { rest(); go(current() - 1); });
+  if (next) next.addEventListener('click', function () { rest(); go(current() + 1); });
+  track.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); rest(); go(current() + 1); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); rest(); go(current() - 1); }
+  });
+  window.addEventListener('resize', function () { go(current(), true); });
+  mark();
+})();

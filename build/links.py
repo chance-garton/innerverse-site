@@ -1,7 +1,8 @@
 """The links page (/links), added 2026-12-09 (Chance: our own version of Linktree for the socials).
 
 One page to put in every social profile's bio. It is built for a phone visitor who has just
-seen a clip: the logo, a Spotify follow button and the socials, the newest episode, then Chance himself with
+seen a clip: the logo, a Spotify follow button and the socials, the newest episodes in a
+swipeable row that moves on by itself, then Chance himself with
 the way to book a session, Plus+, three small tiles (app, archive, short clips), and the other places
 to watch and listen. No site nav or footer, so nothing competes with the buttons.
 Booking always goes to /biofield-tuning, never straight to the scheduler.
@@ -11,8 +12,8 @@ in the background, a gentle pulsing glow, made in code): src/js/links.js draws o
 behind the still logo and CSS breathes the glow. A visitor who asks for reduced motion gets the
 still logo alone.
 
-The newest episode comes from episodes-index.json at build time (the hourly build keeps it
-current). For a signed-in Plus+ member (site.js marks html.iv-plus-member) the episode card
+The newest episodes come from episodes-index.json at build time (the hourly build keeps it
+current). For a signed-in Plus+ member (site.js marks html.iv-plus-member) each episode card
 opens its /plus page when there is one and the Plus+ button reads "Your Plus+ episodes";
 both versions are in the HTML and CSS shows the right one.
 
@@ -82,16 +83,20 @@ def brand(key, size=22):
             '<path d="' + ICON[key] + '"></path></svg>')
 
 
-def latest(index, plus_eps):
-    """The newest free episode that is already out (a page that goes up before its premiere waits)."""
+SLIDES = 5   # how many of the newest episodes the slider at the top shows
+
+
+def latest(index, plus_eps, n=SLIDES):
+    """The newest free episodes that are already out, newest first (a page that goes up before its
+    premiere waits). Each comes with its /plus page's slug when it has one."""
     today = datetime.date.today().isoformat()
     free = [e for e in index if "/episodes/" in (e.get("url") or "") and (e.get("date") or "") <= today]
-    if not free:
-        return None, ""
-    e = max(free, key=lambda x: x.get("date") or "")
-    slug = (e.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
-    plus = next((p["slug"] for p in plus_eps if p.get("freeSlug") in (slug, e["slug"]) and "/plus/" in (p.get("url") or "")), "")
-    return dict(e, page=slug), plus
+    out = []
+    for e in sorted(free, key=lambda x: x.get("date") or "", reverse=True)[:n]:
+        slug = (e.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
+        plus = next((p["slug"] for p in plus_eps if p.get("freeSlug") in (slug, e["slug"]) and "/plus/" in (p.get("url") or "")), "")
+        out.append((dict(e, page=slug), plus))
+    return out
 
 
 def _title(t, guests):
@@ -104,20 +109,46 @@ def _title(t, guests):
     return t
 
 
-def ep_card(e, plus):
-    guest = ", ".join(e.get("guests") or [])
-    meta = "New episode" + (" · " + e["duration"] if e.get("duration") else "")
+def ep_card(e, plus, first=True):
+    guests = e.get("guests") or []
+    guest = ", ".join(guests[:2]) + (" and more" if len(guests) > 2 else "")
+    meta = ("New episode" if first else "Recent episode") + (" · " + e["duration"] if e.get("duration") else "")
     inner = lambda: (
-        '<span class="ivlk-ep-pic"><img src="' + esc(iv_img(e.get("thumb") or "", 750)) + '" alt="" width="750" height="422">'
+        '<span class="ivlk-ep-pic"><img src="' + esc(iv_img(e.get("thumb") or "", 750)) + '" alt="" width="750" height="422"'
+        + ("" if first else ' loading="lazy"') + ">"
         '<span class="ivlk-play">' + I_PLAY + "</span></span>"
         '<span class="ivlk-ep-text"><span class="ivlk-ep-meta">' + esc(meta) + "</span>"
-        '<span class="ivlk-ep-title">' + esc(_title(plain(e.get("title") or ""), e.get("guests") or [])) + "</span>"
+        '<span class="ivlk-ep-title">' + esc(_title(plain(e.get("title") or ""), guests)) + "</span>"
         + ('<span class="ivlk-ep-guest">with ' + esc(guest) + "</span>" if guest else "") + "</span>"
     )
     free = '<a class="ivlk-ep ivlk-v" href="' + esc(url("/episodes/" + e["page"])) + '">' + inner() + "</a>"
     if not plus:
         return free.replace("ivlk-ep ivlk-v", "ivlk-ep")
     return free + '<a class="ivlk-ep ivlk-m" href="' + esc(url("/plus/" + plus)) + '">' + inner() + "</a>"
+
+
+I_PREV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>'
+I_NEXT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>'
+
+
+def ep_slider(eps):
+    """The newest episodes as one row that is swiped sideways (Chance, 2026-12-10). It is a plain
+    sideways scroller that snaps to each card, so it works with a finger, a trackpad or the keyboard
+    with no script at all; src/js/links.js adds the slow auto-advance, the dots and the arrows.
+    One episode alone is just its card."""
+    if len(eps) == 1:
+        return ep_card(eps[0][0], eps[0][1])
+    n = len(eps)
+    slides = "".join('<div class="ivlk-slide" role="group" aria-label="Episode ' + str(i + 1) + " of " + str(n) + '">'
+                     + ep_card(e, plus, first=(i == 0)) + "</div>" for i, (e, plus) in enumerate(eps))
+    dots = "".join('<button type="button" class="ivlk-dot' + (" is-on" if i == 0 else "") + '" aria-label="Show episode '
+                   + str(i + 1) + " of " + str(n) + '"><span></span></button>' for i in range(n))
+    return ('<div class="ivlk-slider"><div class="ivlk-slides" tabindex="0">' + slides + "</div>"
+            '<div class="ivlk-slider-nav">'
+            '<button type="button" class="ivlk-sl-btn ivlk-sl-prev" aria-label="Previous episode">' + I_PREV + "</button>"
+            '<div class="ivlk-dots">' + dots + "</div>"
+            '<button type="button" class="ivlk-sl-btn ivlk-sl-next" aria-label="Next episode">' + I_NEXT + "</button>"
+            "</div></div>")
 
 
 def row(href, icon, label, sub, cls="", who=""):
@@ -160,7 +191,7 @@ def build(index, plus_eps):
     desc = ("Every InnerVerse link in one place: the newest episode, Biofield Tuning sessions with Chance Garton, "
             "InnerVerse Plus+, the app, and where to watch, listen and follow.")
     canonical = LIVE_ORIGIN + "/links"
-    e, plus = latest(index, plus_eps)
+    eps = latest(index, plus_eps)
 
     head_html = (
         '<header class="ivlk-head">'
@@ -186,7 +217,7 @@ def build(index, plus_eps):
     body = (
         '<main class="ivlk">' + head_html
         + '<div class="ivlk-top">'
-        + ('<section class="ivlk-top-ep" aria-label="Newest episode">' + ep_card(e, plus) + "</section>" if e else "")
+        + ('<section class="ivlk-top-ep" aria-label="Newest episodes">' + ep_slider(eps) + "</section>" if eps else "")
         + '<section class="ivlk-top-host" aria-label="Book a session">' + host_card() + "</section>"
         + '<section class="ivlk-more" aria-label="More from InnerVerse">' + plus_rows
         + '<div class="ivlk-tiles">' + tiles + "</div></section></div>"
