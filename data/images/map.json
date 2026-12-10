@@ -27165,6 +27165,1950 @@
    1500
   ]
  },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-01.jpg": {
+  "bytes": {
+   "orig.jpg": 110481,
+   "w1000.webp": 85302,
+   "w300.webp": 8456,
+   "w500.webp": 22612,
+   "w750.webp": 50560
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 716,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-01",
+  "w": 1024,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-02.jpg": {
+  "bytes": {
+   "orig.jpg": 124742,
+   "w300.webp": 16140,
+   "w500.webp": 39414,
+   "w750.webp": 75212
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 590,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-02",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-03.jpg": {
+  "bytes": {
+   "orig.jpg": 28479,
+   "w300.webp": 8230
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp"
+  ],
+  "h": 793,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-03",
+  "w": 482,
+  "widths": [
+   300
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-04.jpg": {
+  "bytes": {
+   "orig.jpg": 97647,
+   "w1000.webp": 71908,
+   "w300.webp": 7024,
+   "w500.webp": 18736,
+   "w750.webp": 42594
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 742,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-04",
+  "w": 1024,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-05.jpg": {
+  "bytes": {
+   "orig.jpg": 167185,
+   "w1000.webp": 59342,
+   "w300.webp": 10884,
+   "w500.webp": 22740,
+   "w750.webp": 39644
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-05",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-06-mortise-amp-tenon-a-primer-for-joinery-educational.jpg": {
+  "bytes": {
+   "orig.jpg": 134015,
+   "w1000.webp": 105858,
+   "w300.webp": 11852,
+   "w500.webp": 27028,
+   "w750.webp": 56536
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 825,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-06-mortise-amp-tenon-a-primer-for-joinery-educational",
+  "w": 1024,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-07-chicago-history-museum-images-st-mary-s-catholic-c.jpg": {
+  "bytes": {
+   "orig.jpg": 207157,
+   "w1000.webp": 82470,
+   "w300.webp": 6246,
+   "w500.webp": 17884,
+   "w750.webp": 44702
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 961,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-07-chicago-history-museum-images-st-mary-s-catholic-c",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-08-what-is-balloon-framing-a-pro-explains-fine-homebu.jpg": {
+  "bytes": {
+   "orig.jpg": 78115,
+   "w300.webp": 17694,
+   "w500.webp": 40074
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 1009,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-08-what-is-balloon-framing-a-pro-explains-fine-homebu",
+  "w": 556,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-09.jpg": {
+  "bytes": {
+   "orig.jpg": 283361,
+   "w1000.webp": 164064,
+   "w300.webp": 17470,
+   "w500.webp": 45336,
+   "w750.webp": 98400
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 927,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-09",
+  "w": 1296,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-10.jpg": {
+  "bytes": {
+   "orig.jpg": 9638
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg"
+  ],
+  "h": 356,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-10",
+  "w": 250,
+  "widths": []
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-11.jpg": {
+  "bytes": {
+   "orig.jpg": 232283,
+   "w300.webp": 35436,
+   "w500.webp": 95430,
+   "w750.webp": 199856
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 1200,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-11",
+  "w": 803,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-12.jpg": {
+  "bytes": {
+   "orig.jpg": 101073,
+   "w300.webp": 21160,
+   "w500.webp": 55462
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 900,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-12",
+  "w": 599,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-13.jpg": {
+  "bytes": {
+   "orig.jpg": 50744,
+   "w300.webp": 8818,
+   "w500.webp": 15106,
+   "w750.webp": 24244
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 596,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-13",
+  "w": 880,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-14.jpg": {
+  "bytes": {
+   "orig.jpg": 65251,
+   "w300.webp": 13614,
+   "w500.webp": 21928,
+   "w750.webp": 35358
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 534,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-14",
+  "w": 878,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-15.jpg": {
+  "bytes": {
+   "orig.jpg": 109942,
+   "w300.webp": 21166,
+   "w500.webp": 52268,
+   "w750.webp": 95788
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 629,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-15",
+  "w": 752,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-16.jpg": {
+  "bytes": {
+   "orig.jpg": 164034,
+   "w300.webp": 39530,
+   "w500.webp": 88788
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 1024,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-16",
+  "w": 710,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-17.jpg": {
+  "bytes": {
+   "orig.jpg": 380477,
+   "w1000.webp": 247680,
+   "w300.webp": 28316,
+   "w500.webp": 75948,
+   "w750.webp": 157770
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1124,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-17",
+  "w": 1280,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-18.jpg": {
+  "bytes": {
+   "orig.jpg": 300383,
+   "w300.webp": 25216,
+   "w500.webp": 73112,
+   "w750.webp": 172854
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 767,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-18",
+  "w": 995,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-19.jpg": {
+  "bytes": {
+   "orig.jpg": 535451,
+   "w1000.webp": 284618,
+   "w300.webp": 24694,
+   "w500.webp": 68082,
+   "w750.webp": 158160
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1527,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-19",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-20-so-water.jpg": {
+  "bytes": {
+   "orig.jpg": 103318,
+   "w300.webp": 19464,
+   "w500.webp": 35818,
+   "w750.webp": 56886
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 935,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-20-so-water",
+  "w": 900,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-21-grand-pacific-hotel-copelin-amp-hine.jpg": {
+  "bytes": {
+   "orig.jpg": 154656,
+   "w300.webp": 19324,
+   "w500.webp": 53332,
+   "w750.webp": 120894
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 807,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-21-grand-pacific-hotel-copelin-amp-hine",
+  "w": 834,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-22-ruins-of-the-grand-pacific-hotel-after-the-chicago.jpg": {
+  "bytes": {
+   "orig.jpg": 95486,
+   "w300.webp": 10884,
+   "w500.webp": 27570,
+   "w750.webp": 58614
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 663,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-22-ruins-of-the-grand-pacific-hotel-after-the-chicago",
+  "w": 852,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-23-grand-pacific-hotel.jpg": {
+  "bytes": {
+   "orig.jpg": 193677,
+   "w1000.webp": 74666,
+   "w300.webp": 9700,
+   "w500.webp": 22644,
+   "w750.webp": 46078
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1187,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-23-grand-pacific-hotel",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-24.jpg": {
+  "bytes": {
+   "orig.jpg": 21857
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg"
+  ],
+  "h": 298,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-24",
+  "w": 250,
+  "widths": []
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-25-the-church-of-the-holy-family.jpg": {
+  "bytes": {
+   "orig.jpg": 100218,
+   "w300.webp": 14676,
+   "w500.webp": 35806,
+   "w750.webp": 64606
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 627,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-25-the-church-of-the-holy-family",
+  "w": 900,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-26.jpg": {
+  "bytes": {
+   "orig.jpg": 100110,
+   "w300.webp": 22228,
+   "w500.webp": 54130
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 985,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-26",
+  "w": 623,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-27-in-a-historic-chicago-church-the-story-of-the-city.jpg": {
+  "bytes": {
+   "orig.jpg": 57054,
+   "w300.webp": 13624,
+   "w500.webp": 30558
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 415,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-27-in-a-historic-chicago-church-the-story-of-the-city",
+  "w": 739,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-28-old-st-patrick-s-chicago-s-first-irish-catholic-ch.jpg": {
+  "bytes": {
+   "orig.jpg": 129136,
+   "w300.webp": 27644,
+   "w500.webp": 77426
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 804,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-28-old-st-patrick-s-chicago-s-first-irish-catholic-ch",
+  "w": 606,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-29.jpg": {
+  "bytes": {
+   "orig.jpg": 85664,
+   "w300.webp": 11452,
+   "w500.webp": 28526,
+   "w750.webp": 54644
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 472,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-29",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-30.jpg": {
+  "bytes": {
+   "orig.jpg": 109467,
+   "w300.webp": 15504,
+   "w500.webp": 35856,
+   "w750.webp": 66764
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 736,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-30",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-31.jpg": {
+  "bytes": {
+   "orig.jpg": 363309,
+   "w1000.webp": 169726,
+   "w300.webp": 13486,
+   "w500.webp": 37524,
+   "w750.webp": 91020
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-31",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-32-unity-church-north-dearborn-pre-fire-carbutt.jpg": {
+  "bytes": {
+   "orig.jpg": 162149,
+   "w1000.webp": 66946,
+   "w300.webp": 6676,
+   "w500.webp": 17150,
+   "w750.webp": 38254
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 707,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-32-unity-church-north-dearborn-pre-fire-carbutt",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-33.jpg": {
+  "bytes": {
+   "orig.jpg": 42330,
+   "w300.webp": 18410
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp"
+  ],
+  "h": 427,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-33",
+  "w": 468,
+  "widths": [
+   300
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-34.jpg": {
+  "bytes": {
+   "orig.jpg": 540224,
+   "w300.webp": 48606,
+   "w500.webp": 140900,
+   "w750.webp": 363036
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 1355,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-34",
+  "w": 907,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-35.jpg": {
+  "bytes": {
+   "orig.jpg": 367666,
+   "w1000.webp": 170888,
+   "w300.webp": 17324,
+   "w500.webp": 44110,
+   "w750.webp": 95074
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-35",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-36-photo-of-architecture.jpg": {
+  "bytes": {
+   "orig.jpg": 365477,
+   "w1000.webp": 210712,
+   "w300.webp": 21754,
+   "w500.webp": 58928,
+   "w750.webp": 125278
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1020,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-36-photo-of-architecture",
+  "w": 1354,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-37.jpg": {
+  "bytes": {
+   "orig.jpg": 305591,
+   "w1000.webp": 186208,
+   "w300.webp": 20836,
+   "w500.webp": 51188,
+   "w750.webp": 106972
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 853,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-37",
+  "w": 1280,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-38.jpg": {
+  "bytes": {
+   "orig.jpg": 311324,
+   "w1000.webp": 147608,
+   "w300.webp": 16628,
+   "w500.webp": 41408,
+   "w750.webp": 85242
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 972,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-38",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-39-farwell-building-after-the-fire-jex-bardwell-photo.jpg": {
+  "bytes": {
+   "orig.jpg": 225804,
+   "w300.webp": 30558,
+   "w500.webp": 72534,
+   "w750.webp": 133456
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 1391,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-39-farwell-building-after-the-fire-jex-bardwell-photo",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-40-ruins-of-the-court-house-after-the-fire-of-1871-je.jpg": {
+  "bytes": {
+   "orig.jpg": 199314,
+   "w300.webp": 27214,
+   "w500.webp": 64126,
+   "w750.webp": 118124
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 1371,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-40-ruins-of-the-court-house-after-the-fire-of-1871-je",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-41-view-of-the-courthouse-bell-after-the-fire-shaw-ph.jpg": {
+  "bytes": {
+   "orig.jpg": 62363,
+   "w300.webp": 7914,
+   "w500.webp": 18272,
+   "w750.webp": 32676
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 472,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-41-view-of-the-courthouse-bell-after-the-fire-shaw-ph",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-42-view-of-the-union-depot-after-the-fire-of-1871-jex.jpg": {
+  "bytes": {
+   "orig.jpg": 239442,
+   "w300.webp": 36456,
+   "w500.webp": 85682,
+   "w750.webp": 157080
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 1373,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-42-view-of-the-union-depot-after-the-fire-of-1871-jex",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-43-view-of-trinity-church-after-fire-of-1871-jex-bard.jpg": {
+  "bytes": {
+   "orig.jpg": 201021,
+   "w300.webp": 27180,
+   "w500.webp": 66096,
+   "w750.webp": 124360
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 1386,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-43-view-of-trinity-church-after-fire-of-1871-jex-bard",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-44-cooling-a-safe-amid-the-ruins-lovejoy-amp-foster-s.jpg": {
+  "bytes": {
+   "orig.jpg": 71494,
+   "w300.webp": 9204,
+   "w500.webp": 20866,
+   "w750.webp": 37894
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 529,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-44-cooling-a-safe-amid-the-ruins-lovejoy-amp-foster-s",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-45.jpg": {
+  "bytes": {
+   "orig.jpg": 80636,
+   "w300.webp": 10578,
+   "w500.webp": 24064,
+   "w750.webp": 44078
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 535,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-45",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-46-among-the-ruins-in-chicago-bigelow-house-g-n-barna.jpg": {
+  "bytes": {
+   "orig.jpg": 79268,
+   "w300.webp": 10578,
+   "w500.webp": 24062,
+   "w750.webp": 43576
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 535,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-46-among-the-ruins-in-chicago-bigelow-house-g-n-barna",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-47.jpg": {
+  "bytes": {
+   "orig.jpg": 83316,
+   "w300.webp": 11304,
+   "w500.webp": 26044,
+   "w750.webp": 47140
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 531,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-47",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-48-photo-of-painted-cyclorama-copyrighted-by-g-m-wats.jpg": {
+  "bytes": {
+   "orig.jpg": 132630,
+   "w1000.webp": 108756,
+   "w300.webp": 11320,
+   "w500.webp": 29612,
+   "w750.webp": 65074
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 707,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-48-photo-of-painted-cyclorama-copyrighted-by-g-m-wats",
+  "w": 1024,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-49-dresden-in-ruins-after-allied-bombings-february-19.jpg": {
+  "bytes": {
+   "orig.jpg": 410804,
+   "w1000.webp": 202748,
+   "w300.webp": 26818,
+   "w500.webp": 69006,
+   "w750.webp": 141922
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1451,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-49-dresden-in-ruins-after-allied-bombings-february-19",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-50-beginning-on-the-night-of-february-13-1945-more-th.jpg": {
+  "bytes": {
+   "orig.jpg": 266998,
+   "w1000.webp": 159780,
+   "w300.webp": 19490,
+   "w500.webp": 50368,
+   "w750.webp": 102484
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 728,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-50-beginning-on-the-night-of-february-13-1945-more-th",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-51-the-destruction-of-the-city-provoked-unease-in-int.jpg": {
+  "bytes": {
+   "orig.jpg": 230281,
+   "w1000.webp": 121516,
+   "w300.webp": 15200,
+   "w500.webp": 37804,
+   "w750.webp": 75818
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 874,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-51-the-destruction-of-the-city-provoked-unease-in-int",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-52-the-attack-had-been-prompted-by-dresden-s-position.jpg": {
+  "bytes": {
+   "orig.jpg": 193581,
+   "w1000.webp": 96384,
+   "w300.webp": 12932,
+   "w500.webp": 33216,
+   "w750.webp": 64710
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 976,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-52-the-attack-had-been-prompted-by-dresden-s-position",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-53-the-demolished-city-of-dresden.jpg": {
+  "bytes": {
+   "orig.jpg": 342060,
+   "w1000.webp": 196536,
+   "w300.webp": 28334,
+   "w500.webp": 69928,
+   "w750.webp": 130880
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1095,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-53-the-demolished-city-of-dresden",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-54-illustration-comparing-construction-types-i-throug.jpg": {
+  "bytes": {
+   "orig.jpg": 235490,
+   "w1000.webp": 148802,
+   "w300.webp": 14512,
+   "w500.webp": 35774,
+   "w750.webp": 88540
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 720,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-54-illustration-comparing-construction-types-i-throug",
+  "w": 1280,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-55.jpg": {
+  "bytes": {
+   "orig.jpg": 83635,
+   "w300.webp": 18260,
+   "w500.webp": 47790
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 506,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-55",
+  "w": 640,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-56.jpg": {
+  "bytes": {
+   "orig.jpg": 104770,
+   "w1000.webp": 44014,
+   "w300.webp": 8484,
+   "w500.webp": 17350,
+   "w750.webp": 29504
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1042,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-56",
+  "w": 1300,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-57.jpg": {
+  "bytes": {
+   "orig.jpg": 105276,
+   "w300.webp": 11514,
+   "w500.webp": 29322,
+   "w750.webp": 62520
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 620,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-57",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-58-fire-alarm-box-from-the-era.jpg": {
+  "bytes": {
+   "orig.jpg": 10529
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg"
+  ],
+  "h": 495,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-58-fire-alarm-box-from-the-era",
+  "w": 110,
+  "widths": []
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-59.jpg": {
+  "bytes": {
+   "orig.jpg": 172914,
+   "w300.webp": 20502,
+   "w500.webp": 58752,
+   "w750.webp": 133850
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 681,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-59",
+  "w": 865,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-60-fire.jpg": {
+  "bytes": {
+   "orig.jpg": 289139,
+   "w1000.webp": 196118,
+   "w300.webp": 28346,
+   "w500.webp": 69238,
+   "w750.webp": 131826
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1418,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-60-fire",
+  "w": 1182,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-61.jpg": {
+  "bytes": {
+   "orig.jpg": 53616,
+   "w300.webp": 27730
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp"
+  ],
+  "h": 425,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-61",
+  "w": 428,
+  "widths": [
+   300
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-62.jpg": {
+  "bytes": {
+   "orig.jpg": 411499,
+   "w1000.webp": 196592,
+   "w300.webp": 22048,
+   "w500.webp": 57362,
+   "w750.webp": 120128
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1463,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-62",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-63-tribune-building-corner-of-dearborn-and-madison-af.jpg": {
+  "bytes": {
+   "orig.jpg": 266319,
+   "w1000.webp": 134850,
+   "w300.webp": 18980,
+   "w500.webp": 46388,
+   "w750.webp": 87478
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1553,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-63-tribune-building-corner-of-dearborn-and-madison-af",
+  "w": 1280,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-64-the-original-chicago-tribune-bldg-dearborn-and-mad.jpg": {
+  "bytes": {
+   "orig.jpg": 82093,
+   "w300.webp": 11312,
+   "w500.webp": 31914
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 746,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-64-the-original-chicago-tribune-bldg-dearborn-and-mad",
+  "w": 736,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-65.jpg": {
+  "bytes": {
+   "orig.jpg": 287204,
+   "w300.webp": 36720,
+   "w500.webp": 100040,
+   "w750.webp": 219062
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 1248,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-65",
+  "w": 850,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-66-nicolson-pavement.jpg": {
+  "bytes": {
+   "orig.jpg": 520827,
+   "w1000.webp": 235522,
+   "w300.webp": 20206,
+   "w500.webp": 57428,
+   "w750.webp": 132952
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 813,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-66-nicolson-pavement",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-67-wooden-block-alley-chicago.jpg": {
+  "bytes": {
+   "orig.jpg": 156421,
+   "w300.webp": 26656,
+   "w500.webp": 70428
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 1079,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-67-wooden-block-alley-chicago",
+  "w": 719,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-68.jpg": {
+  "bytes": {
+   "orig.jpg": 245814,
+   "w1000.webp": 183812,
+   "w300.webp": 16058,
+   "w500.webp": 49020,
+   "w750.webp": 110006
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 835,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-68",
+  "w": 1200,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-69.jpg": {
+  "bytes": {
+   "orig.jpg": 172031,
+   "w1000.webp": 102206,
+   "w300.webp": 14562,
+   "w500.webp": 36536,
+   "w750.webp": 70454
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 714,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-69",
+  "w": 1280,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-70-street-view-in-front-of-the-dearborn-theater-origi.jpg": {
+  "bytes": {
+   "orig.jpg": 383969,
+   "w1000.webp": 177060,
+   "w300.webp": 20340,
+   "w500.webp": 54254,
+   "w750.webp": 109314
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1587,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-70-street-view-in-front-of-the-dearborn-theater-origi",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-71-roslyn-place-pittsburgh-s-last-wooden-street.jpg": {
+  "bytes": {
+   "orig.jpg": 68413,
+   "w300.webp": 43414
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp"
+  ],
+  "h": 533,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-71-roslyn-place-pittsburgh-s-last-wooden-street",
+  "w": 400,
+  "widths": [
+   300
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-72-10-14-1883-chicago-tribune.jpg": {
+  "bytes": {
+   "orig.jpg": 62267,
+   "w300.webp": 30624
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp"
+  ],
+  "h": 713,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-72-10-14-1883-chicago-tribune",
+  "w": 432,
+  "widths": [
+   300
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-73-laying-nicholson-pavement-genesee-st-east-from-was.jpg": {
+  "bytes": {
+   "orig.jpg": 200641,
+   "w1000.webp": 88134,
+   "w300.webp": 7734,
+   "w500.webp": 20450,
+   "w750.webp": 48350
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 778,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-73-laying-nicholson-pavement-genesee-st-east-from-was",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-74.jpg": {
+  "bytes": {
+   "orig.jpg": 218995,
+   "w1000.webp": 88766,
+   "w300.webp": 12302,
+   "w500.webp": 28678,
+   "w750.webp": 56854
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-74",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-75.jpg": {
+  "bytes": {
+   "orig.jpg": 239316,
+   "w1000.webp": 100708,
+   "w300.webp": 13274,
+   "w500.webp": 31850,
+   "w750.webp": 62280
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-75",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-76-1857-panoramic-map-of-chicago.jpg": {
+  "bytes": {
+   "orig.jpg": 95083,
+   "w300.webp": 10450,
+   "w500.webp": 29146,
+   "w750.webp": 60676
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 530,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-76-1857-panoramic-map-of-chicago",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-77-wooden-sidewalks-in-old-nyc-construction-sites.jpg": {
+  "bytes": {
+   "orig.jpg": 40804,
+   "w300.webp": 14636,
+   "w500.webp": 34794
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 385,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-77-wooden-sidewalks-in-old-nyc-construction-sites",
+  "w": 519,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-78.jpg": {
+  "bytes": {
+   "orig.jpg": 144200,
+   "w300.webp": 20730,
+   "w500.webp": 51228,
+   "w750.webp": 96618
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp"
+  ],
+  "h": 690,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-78",
+  "w": 920,
+  "widths": [
+   300,
+   500,
+   750
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-79.jpg": {
+  "bytes": {
+   "orig.jpg": 136072,
+   "w300.webp": 45564,
+   "w500.webp": 151168
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 800,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-79",
+  "w": 500,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-80-gas-lamps-from-circa-1900-brighten-spirits-in-boye.jpg": {
+  "bytes": {
+   "orig.jpg": 33640,
+   "w300.webp": 8276
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp"
+  ],
+  "h": 785,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-80-gas-lamps-from-circa-1900-brighten-spirits-in-boye",
+  "w": 497,
+  "widths": [
+   300
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-81.jpg": {
+  "bytes": {
+   "orig.jpg": 227886,
+   "w1000.webp": 98676,
+   "w300.webp": 11358,
+   "w500.webp": 26120,
+   "w750.webp": 56798
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-81",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-82.jpg": {
+  "bytes": {
+   "orig.jpg": 228197,
+   "w1000.webp": 98270,
+   "w300.webp": 10594,
+   "w500.webp": 25174,
+   "w750.webp": 55106
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-82",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-83.jpg": {
+  "bytes": {
+   "orig.jpg": 211416,
+   "w1000.webp": 90204,
+   "w300.webp": 9382,
+   "w500.webp": 22098,
+   "w750.webp": 49426
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-83",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/great-chicago-fire/notes/note-84.jpg": {
+  "bytes": {
+   "orig.jpg": 234342,
+   "w1000.webp": 104592,
+   "w300.webp": 11514,
+   "w500.webp": 28092,
+   "w750.webp": 60186
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 819,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-great-chicago-fire-notes/note-84",
+  "w": 1456,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-circle-1/inner-circle-1-square.png": {
   "bytes": {
    "orig.png": 1829821,
