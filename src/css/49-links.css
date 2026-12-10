@@ -1,6 +1,6 @@
 /* 49-links.css
    The links page (/links), 2026-12-09: the link-in-bio page for every social profile.
-   Built for a phone first: the moving logo, a Spotify button and the socials, the newest episode, Chance and the way to book him, Plus+ in gold,
+   Built for a phone first: the moving logo, a Spotify button and the socials, the newest episodes in a swipeable row, Chance and the way to book him, Plus+ in gold,
    three small tiles, then the other places to watch and listen. From 900px Chance's photo stands on the right with the episode, Plus+ and the tiles beside it.
    The logo is the only thing that glows: its glow breathes and links.js draws quiet currents and sparks behind it. Booking is lapis, Plus+ is gold. No underlines anywhere. */
 /* The site leaves room at the top of every page for the nav; this page has no nav, so that room is taken back. */
@@ -56,6 +56,29 @@ html.iv-links-page body::before{content:"";position:fixed;inset:0;pointer-events
 .ivlk-ep-title{font-size:19px;font-weight:800;line-height:1.28;color:var(--ink);text-wrap:balance;}
 .ivlk-ep-guest{font-family:var(--font-display);font-style:italic;font-size:16px;color:var(--ink-muted);}
 html.iv-plus-member .ivlk-ep-meta{color:var(--gold-text);}
+
+/* the newest episodes as one row: a sideways scroller that snaps to each card (works by finger, trackpad or
+   keys with no script). links.js moves it on every few seconds and fills in the dots and arrows. */
+.ivlk-top-ep{min-width:0;}
+.ivlk-slider{display:flex;flex-direction:column;gap:10px;height:100%;min-width:0;}
+.ivlk-slides{flex:1;display:flex;gap:12px;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:var(--radius-xl);}
+.ivlk-slides::-webkit-scrollbar{display:none;}
+.ivlk-slides:focus-visible{outline:2px solid var(--lapis-lit);outline-offset:3px;}
+.ivlk-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;}
+/* inside the scroller a card cannot lift or cast its shadow (the scroller would cut both off) */
+.ivlk-slide .ivlk-ep{box-shadow:none;}
+.ivlk-slide .ivlk-ep:hover{transform:none;}
+.ivlk-slide .ivlk-ep-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.56em;}
+.ivlk-slide .ivlk-ep-guest{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ivlk-slider-nav{display:flex;align-items:center;justify-content:center;gap:6px;min-height:28px;}
+.ivlk-dots{display:flex;align-items:center;}
+.ivlk-dot{display:flex;align-items:center;justify-content:center;width:26px;height:28px;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ivlk-dot span{display:block;width:8px;height:8px;border-radius:999px;background:rgba(143,181,240,0.32);transition:width .3s ease,background-color .3s ease;}
+.ivlk-dot.is-on span{width:22px;background:var(--lapis-lit);}
+.ivlk-dot:focus-visible,.ivlk-sl-btn:focus-visible{outline:2px solid var(--lapis-lit);outline-offset:2px;border-radius:999px;}
+.ivlk-sl-btn{display:none;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid rgba(143,181,240,0.30);background:none;color:var(--ink);cursor:pointer;transition:border-color .2s ease,background-color .2s ease;}
+.ivlk-sl-btn:hover{border-color:var(--lapis-lit);background:rgba(59,116,204,0.12);}
 
 /* Chance, and booking a session: the whole photo, never cropped (the card takes the photo's own shape),
    with the words and the button over its lower edge */
@@ -131,9 +154,11 @@ html.iv-plus-member .ivlk .ivlk-m{display:flex;}
   .ivlk-top-host{grid-column:2;grid-row:1/span 2;}
   .ivlk-more{grid-column:1;grid-row:2;gap:20px;}
   .ivlk-top>.ivlk-top-host:first-child{grid-row:1/span 2;}
-  .ivlk-ep-pic{aspect-ratio:auto;flex:1;min-height:280px;}
+  .ivlk-ep-pic{aspect-ratio:auto;flex:1;min-height:230px;}
   .ivlk-ep-text{padding:20px 22px 22px;}
   .ivlk-ep-title{font-size:22px;}
+  .ivlk-sl-btn{display:flex;}
+  .ivlk-slider-nav{gap:10px;}
   .ivlk-logo{margin-bottom:12px;}
   .ivlk-host-text{padding:22px;}
   .ivlk-host-title{font-size:26px;}
@@ -147,6 +172,6 @@ html.iv-plus-member .ivlk .ivlk-m{display:flex;}
 @media (prefers-reduced-motion:reduce){
   .ivlk-rings{animation:none;}
   .ivlk-logo-disc::before{animation:none;opacity:.8;}
-  .ivlk-btn,.ivlk-tile,.ivlk-ep,.ivlk-host,.ivlk-fol-i,.ivlk-play,.ivlk-spot{transition:none;}
+  .ivlk-btn,.ivlk-tile,.ivlk-ep,.ivlk-host,.ivlk-fol-i,.ivlk-play,.ivlk-spot,.ivlk-dot span,.ivlk-sl-btn{transition:none;}
   .ivlk-btn:hover,.ivlk-tile:hover,.ivlk-ep:hover,.ivlk-host:hover,.ivlk-fol:hover .ivlk-fol-i,.ivlk-ep:hover .ivlk-play{transform:none;}
 }
