@@ -1,0 +1,488 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-inner-whirled-26-notes",
+ "bytes_added": 10323974,
+ "copied": [
+  {
+   "bytes_added": 295633,
+   "h": 774,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-01",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-01.jpg",
+   "w": 1160,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 468207,
+   "h": 778,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-02",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-02.jpg",
+   "w": 1145,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 345680,
+   "h": 845,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-03",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-03.jpg",
+   "w": 1116,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 361188,
+   "h": 771,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-04",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-04.jpg",
+   "w": 1236,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 511333,
+   "h": 565,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-05",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-05.jpg",
+   "w": 1164,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 558825,
+   "h": 757,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-06",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-06.jpg",
+   "w": 1124,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 497270,
+   "h": 838,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-07",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-07.jpg",
+   "w": 1134,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 268651,
+   "h": 795,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-08",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-08.jpg",
+   "w": 698,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 663204,
+   "h": 693,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-09",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-09.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 507649,
+   "h": 772,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-10",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-10.jpg",
+   "w": 1193,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 484681,
+   "h": 672,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-11",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-11.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 26450,
+   "h": 480,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-12",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-12.jpg",
+   "w": 398,
+   "widths": [
+    300
+   ]
+  },
+  {
+   "bytes_added": 244428,
+   "h": 473,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-13",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-13.jpg",
+   "w": 1024,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 245568,
+   "h": 1100,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-14",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-14.jpg",
+   "w": 1430,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 117565,
+   "h": 443,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-15",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-15.jpg",
+   "w": 590,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 76938,
+   "h": 445,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-16-plan-of-the-principal-story-provincial-lunatic-asy",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-16-plan-of-the-principal-story-provincial-lunatic-asy.jpg",
+   "w": 696,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 248569,
+   "h": 780,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-17",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-17.jpg",
+   "w": 1045,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 380820,
+   "h": 819,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-18",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-18.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 37193,
+   "h": 414,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-19",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-19.jpg",
+   "w": 431,
+   "widths": [
+    300
+   ]
+  },
+  {
+   "bytes_added": 72658,
+   "h": 409,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-20-plan-of-the-principal-story-provincial-lunatic-asy",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-20-plan-of-the-principal-story-provincial-lunatic-asy.jpg",
+   "w": 640,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 43700,
+   "h": 335,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-21",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-21.jpg",
+   "w": 408,
+   "widths": [
+    300
+   ]
+  },
+  {
+   "bytes_added": 42379,
+   "h": 283,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-22",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-22.jpg",
+   "w": 410,
+   "widths": [
+    300
+   ]
+  },
+  {
+   "bytes_added": 43125,
+   "h": 274,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-23",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-23.jpg",
+   "w": 414,
+   "widths": [
+    300
+   ]
+  },
+  {
+   "bytes_added": 27726,
+   "h": 93,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-24",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-24.jpg",
+   "w": 730,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 169098,
+   "h": 715,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-25",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-25.jpg",
+   "w": 698,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 63910,
+   "h": 497,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-26-what-s-the-history-of-the-bathurst-courthouse",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-26-what-s-the-history-of-the-bathurst-courthouse.jpg",
+   "w": 402,
+   "widths": [
+    300
+   ]
+  },
+  {
+   "bytes_added": 107522,
+   "h": 356,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-27",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-27.jpg",
+   "w": 561,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 66250,
+   "h": 400,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-28",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-28.jpg",
+   "w": 500,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 300509,
+   "h": 678,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-29",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-29.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 156637,
+   "h": 654,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-30",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-30.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 244684,
+   "h": 617,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-31",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-31.jpg",
+   "w": 905,
+   "widths": [
+    300,
+    500,
+    750
+   ]
+  },
+  {
+   "bytes_added": 194963,
+   "h": 480,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-32-provincial-lunatic-asylum-hiking-the-gta",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-32-provincial-lunatic-asylum-hiking-the-gta.jpg",
+   "w": 640,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 135486,
+   "h": 336,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-33-history-of-queen-street-site-camh",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-33-history-of-queen-street-site-camh.jpg",
+   "w": 594,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 640356,
+   "h": 687,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-34",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-34.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 699215,
+   "h": 980,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-35",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-35.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 199258,
+   "h": 951,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-36",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-36.jpg",
+   "w": 715,
+   "widths": [
+    300,
+    500
+   ]
+  },
+  {
+   "bytes_added": 37361,
+   "h": 449,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-37",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-37.jpg",
+   "w": 272,
+   "widths": []
+  },
+  {
+   "bytes_added": 42915,
+   "h": 484,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-38",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-38.jpg",
+   "w": 277,
+   "widths": []
+  },
+  {
+   "bytes_added": 23240,
+   "h": 281,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-39",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-39.jpg",
+   "w": 273,
+   "widths": []
+  },
+  {
+   "bytes_added": 311014,
+   "h": 684,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-40",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-40.jpg",
+   "w": 1456,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 362116,
+   "h": 782,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-inner-whirled-26-notes/note-41-utah-state-hospital-castle",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/inner-whirled-26/notes/note-41-utah-state-hospital-castle.jpg",
+   "w": 963,
+   "widths": [
+    300,
+    500,
+    750
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-12-10T16:30:21+00:00",
+ "skipped": [],
+ "started": "2026-12-10T16:28:13+00:00"
+}
