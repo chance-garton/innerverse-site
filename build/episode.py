@@ -939,9 +939,11 @@ def build_notes(slug):
         src = re.search(r'src="([^"]+)"', tag).group(1)
         alt = re.search(r'alt="([^"]*)"', tag)
         alt = alt.group(1) if alt else ""
+        wh = re.search(r'width="(\d+)" height="(\d+)"', tag)
+        iw, ih = wh.groups() if wh else ("1456", "819")
         sizes = " ".join(iv_img(src, w) + " " + str(w) + "w" for w in (500, 750, 1000))
         return ('<img src="' + esc(iv_img(src, 1000)) + '" srcset="' + esc(sizes) + '" sizes="(max-width: 760px) 100vw, 720px"'
-                ' alt="' + alt + '" data-full="' + esc(src) + '" width="1456" height="819" loading="lazy" decoding="async">')
+                ' alt="' + alt + '" data-full="' + esc(src) + '" width="' + iw + '" height="' + ih + '" loading="lazy" decoding="async">')
     body = re.sub(r"<img [^>]*/?>", img, body)
     slides = body.count("<img ")
     words = len(re.sub(r"<[^>]+>", " ", body).split())
