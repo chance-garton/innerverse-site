@@ -26945,6 +26945,61 @@
    300
   ]
  },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-sagittarius/sagittarius-herbs-thumbnail.jpg": {
+  "bytes": {
+   "orig.jpg": 1806570,
+   "w1000.webp": 166608,
+   "w1500.webp": 308660,
+   "w300.webp": 21818,
+   "w500.webp": 50964,
+   "w750.webp": 101878
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp",
+   "w1500.webp"
+  ],
+  "h": 941,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-astroherbalism-sagittarius/sagittarius-herbs-thumbnail",
+  "w": 1671,
+  "widths": [
+   300,
+   500,
+   750,
+   1000,
+   1500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-sagittarius/the-singing-bow-cover.jpg": {
+  "bytes": {
+   "orig.jpg": 626912,
+   "w1000.webp": 261000,
+   "w300.webp": 33462,
+   "w500.webp": 81684,
+   "w750.webp": 164510
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1254,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-astroherbalism-sagittarius/the-singing-bow-cover",
+  "w": 1254,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-scorpio/scorpio-herbs-music-cover.jpg": {
   "bytes": {
    "orig.jpg": 1497052,

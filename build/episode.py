@@ -1020,9 +1020,14 @@ def build_premiere_early(f):
     label = "Watch it now in Plus+" if f.get("directPlusUrl") else "See InnerVerse Plus+"
     return ('<div class="iv-premiere-early">'
             '<div class="iv-premiere-early-kicker">Before the premiere</div>'
-            '<h2 class="iv-premiere-early-title">Get this episode early with InnerVerse Plus+</h2>'
-            '<p class="iv-premiere-early-text">Members have the full, extended episode right now, with its chapters, '
-            "notes and transcript. Everything for the free episode opens here when it premieres.</p>"
+            '<h2 class="iv-premiere-early-title">' + ("Get this episode early with InnerVerse Plus+" if f.get("directPlusUrl") else "Explore InnerVerse Plus+ while you wait") + '</h2>'
+            '<p class="iv-premiere-early-text">' + (
+                "Members have the full, extended episode right now, with its chapters, "
+                "notes and transcript. Everything for the free episode opens here when it premieres."
+                if f.get("directPlusUrl") else
+                "Chapters, themes, quotes and the transcript open here when the episode premieres. "
+                "Until then, members have the complete archive of extended episodes and a private podcast feed."
+            ) + "</p>"
             '<a class="iv-premiere-early-btn" href="' + esc(href) + '">' + label + "</a></div>")
 
 
