@@ -99,14 +99,22 @@
     });
   }
 
+  function lockPage(on) {
+    /* no jump when the page's scrollbar goes away under the open cart */
+    var root = document.documentElement, nav = document.getElementById('iv-nav');
+    var gap = on ? Math.max(0, window.innerWidth - root.clientWidth) : 0;
+    root.classList.toggle('ivs-locked', on);
+    document.body.style.paddingRight = gap ? gap + 'px' : '';
+    if (nav) nav.style.paddingRight = gap ? gap + 'px' : '';
+  }
   function openCart(note) {
     if (!drawer) return;
     if (added) added.textContent = note || '';
     if (err) err.textContent = '';
     paintCart();
     lastFocus = document.activeElement;
+    if (drawer.hidden) lockPage(true);
     drawer.hidden = false;
-    document.documentElement.classList.add('ivs-locked');
     requestAnimationFrame(function () { requestAnimationFrame(function () { drawer.classList.add('is-open'); }); });
     var panel = drawer.querySelector('.ivs-panel');
     if (panel) panel.focus({ preventScroll: true });
@@ -114,7 +122,7 @@
   function closeCart() {
     if (!drawer || drawer.hidden) return;
     drawer.classList.remove('is-open');
-    document.documentElement.classList.remove('ivs-locked');
+    lockPage(false);
     setTimeout(function () { if (!drawer.classList.contains('is-open')) drawer.hidden = true; }, 320);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
@@ -363,7 +371,7 @@
 
   if (addBtn) addBtn.addEventListener('click', function () {
     if (sizes.length > 1 && !state.size) {
-      if (hint) hint.textContent = 'Pick a size first.';
+      if (hint) hint.textContent = 'Pick a size first';
       if (sizesBox) {
         sizesBox.classList.remove('ivs-nudge'); void sizesBox.offsetWidth; sizesBox.classList.add('ivs-nudge');
         var firstOk = sizesBox.querySelector('.ivs-size[aria-disabled="false"]'); if (firstOk) firstOk.focus();
@@ -380,7 +388,7 @@
     else cart.items.push({ v: v.id, q: q, s: P.slug, n: P.name, o: opt, p: Number(v.price) || 0,
       img: n0 != null ? picSrc(P.keys[n0], P.images[n0], 240) : '' });
     save();
-    openCart('Added to your cart: ' + P.name + (opt ? ' (' + opt + ')' : '') + (q > 1 ? ', ' + q + ' of them' : '') + '.');
+    openCart((q > 1 ? 'Added ' + q + ' to your cart: ' : 'Added to your cart: ') + P.name + (opt ? ' (' + opt + ')' : ''));
     if (qEl) qEl.value = 1;
   });
 

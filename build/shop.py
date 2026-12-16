@@ -359,7 +359,7 @@ def drawer():
         '<p class="ivs-added" id="ivs-added" role="status" aria-live="polite"></p>'
         '<ul class="ivs-lines" id="ivs-lines"></ul>'
         '<div class="ivs-empty" id="ivs-empty"><span class="ivs-empty-icon">' + I_BAG + "</span>"
-        "<p>Your cart is empty.</p>"
+        "<p>Your cart is empty</p>"
         '<a class="ivs-btn ivs-btn-secondary" href="' + esc(url("/shop")) + '">Browse the shop</a></div>'
         '<footer class="ivs-panel-foot" id="ivs-foot">'
         '<div class="ivs-subtotal"><span>Subtotal</span><strong id="ivs-subtotal"></strong></div>'
