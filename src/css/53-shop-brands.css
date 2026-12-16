@@ -4,7 +4,9 @@
 .ivs-tab{position:relative;flex:0 0 auto;height:48px;padding:0;border:0;background:none;color:var(--ink-muted);font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1;letter-spacing:-0.2px;cursor:pointer;transition:color .18s ease;}
 .ivs-tab:hover{color:var(--ink);}
 .ivs-tab.is-on{color:var(--ink);}
-.ivs-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--lapis-lit);transform:scaleX(0);transition:transform .2s ease;}
+.ivs-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--lapis-lit);transform:scaleX(0);}
+/* The underline slides only once the page has set itself up, so a link to ?brand= opens without a jump. */
+.ivs-tabs.is-ready .ivs-tab::after{transition:transform .2s ease;}
 .ivs-tab.is-on::after{transform:scaleX(1);}
 .ivs-tab:focus-visible{outline:2px solid var(--lapis-lit);outline-offset:3px;border-radius:4px;}
 .ivs-pill[hidden]{display:none;}
@@ -13,4 +15,4 @@
   .ivs-tabs::-webkit-scrollbar{display:none;}
   .ivs-tab{height:44px;font-size:17px;}
 }
-@media (prefers-reduced-motion:reduce){.ivs-tab::after{transition:none;}}
+@media (prefers-reduced-motion:reduce){.ivs-tabs.is-ready .ivs-tab::after{transition:none;}}

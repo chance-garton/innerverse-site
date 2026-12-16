@@ -216,6 +216,8 @@
     if (wb && document.querySelector('.ivs-tab[data-brand="' + wb + '"]')) pick.brand = wb;
     if (wt && document.querySelector('.ivs-pill[data-group="' + wt + '"]')) pick.group = wt;
     if (pick.brand !== 'all' || pick.group !== 'all') showGroup();
+    var tabRow = document.querySelector('.ivs-tabs');
+    if (tabRow) requestAnimationFrame(function () { requestAnimationFrame(function () { tabRow.classList.add('is-ready'); }); });
   }
   /* What Fourthwall says now: the lowest price, a product that sold out. A product missing from
      this answer keeps its card: Fourthwall's answers can be minutes out of date (on 2026-12-16 some
