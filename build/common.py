@@ -298,6 +298,7 @@ FOOTER_COLS = [
     ("Connect", [
         ("About InnerVerse", "/about", False),
         ("Sessions with Chance", "/biofield-tuning", False),
+        ("InnerVerse Shop", "/shop", False),  # 2026-12-16: the merch shop on the site
         ("Contact Chance", "/contact", False),
         ("Instagram", "https://www.instagram.com/innerversepodcast/", True),
         ("Telegram", "https://t.me/innerversepodcast", True),
