@@ -331,7 +331,7 @@ def card(p, i=0, heading="h2"):
         '<a class="ivs-card-link" href="' + esc(url("/shop/" + p["slug"])) + '">'
         '<span class="ivs-pic' + (" ivs-pic-has-alt" if alt else "") + '">' + pic + alt + sold + "</span>"
         '<span class="ivs-card-body">'
-        "<" + heading + ' class="ivs-card-name">' + esc(p["name"]) + "</" + heading + ">"
+        "<" + heading + ' class="ivs-card-name">' + esc(_html.unescape(p["name"])) + "</" + heading + ">"
         '<span class="ivs-card-meta"><span class="ivs-card-price" data-price>' + esc(price_label(p)) + "</span>" + dots(p) + "</span>"
         "</span></a></li>"
     )
@@ -496,7 +496,7 @@ def accordions(p):
     for k, x in enumerate(p.get("info") or []):
         items.append(("ivs-acc-" + str(k), x["title"], x["html"]))
     return "".join(
-        '<details class="ivs-acc" id="' + i + '"><summary><span>' + esc(t) + "</span>" + I_CHEV + '</summary><div class="ivs-acc-body">' + b + "</div></details>"
+        '<details class="ivs-acc" id="' + i + '"><summary><span>' + esc(_html.unescape(t)) + "</span>" + I_CHEV + '</summary><div class="ivs-acc-body">' + b + "</div></details>"
         for i, t, b in items)
 
 
@@ -510,7 +510,7 @@ def product_page(p, products):
     buy = (
         '<div class="ivs-buy" id="ivs-buy">'
         '<a class="ivs-back" href="' + esc(url("/shop")) + '">' + I_BACK + "<span>InnerVerse Shop</span></a>"
-        '<h1 class="ivs-title">' + esc(p["name"]) + "</h1>"
+        '<h1 class="ivs-title">' + esc(_html.unescape(p["name"])) + "</h1>"
         '<p class="ivs-price" id="ivs-price">' + esc(price_label(p)) + "</p>"
         + options_html(p) +
         '<div class="ivs-add-row">'
