@@ -167,8 +167,8 @@ VR_LOGO = "https://images.innerversepodcast.com/sq/b8217739-ae93-4527-bd8a-37d69
 # member class (set before first paint) picks which a visitor or a Plus+ member sees, so nothing jumps.
 #   key, label, link, member's label (None = the same), who sees it:
 #   "all", "visitor" (never for a member), "bar-visitor" (off a member's bar, still in the phone menu), "member".
-# A member reads: Plus+ Episodes, Music, Reels, Chat, Biofield Anatomy, App, Shop, Tuning.
-# A visitor: Episodes, Plus+, Music, Reels, Inner Circle, App, About, Shop, Tuning.
+# A member reads: Plus+ Episodes, Music, Chat, Biofield Anatomy, App, Tuning.
+# A visitor: Episodes, Plus+, Music, Inner Circle, App, About, Tuning.
 NAV_LINKS = [
     ("podcast", "Episodes", "/episodes", None, "visitor"),
     ("plus", "Plus+", "/plus", "Plus+ Episodes", "all"),
@@ -178,7 +178,6 @@ NAV_LINKS = [
     ("anatomy", "Biofield Anatomy", "/biofield-anatomy", None, "member"),
     ("app", "App", "https://circle.innerversepodcast.com/app/", None, "all"),
     ("about", "About", "/about", None, "bar-visitor"),
-    ("shop", "Shop", "/shop", None, "all"),  # 2026-12-16 (Chance): the merch shop in the main menu
     ("tuning", "Tuning", "/biofield-tuning", None, "all"),
 ]
 NAV_WHO = {"visitor": " iv-nav-v", "bar-visitor": " iv-nav-bar-v", "member": " iv-nav-m"}
@@ -299,7 +298,6 @@ FOOTER_COLS = [
     ("Connect", [
         ("About InnerVerse", "/about", False),
         ("Sessions with Chance", "/biofield-tuning", False),
-        ("InnerVerse Shop", "/shop", False),  # 2026-12-16: the merch shop on the site
         ("Contact Chance", "/contact", False),
         ("Instagram", "https://www.instagram.com/innerversepodcast/", True),
         ("Telegram", "https://t.me/innerversepodcast", True),

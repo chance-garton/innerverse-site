@@ -28,9 +28,6 @@ jobs:
   # removed 2026-11-10.)
   cloudflare:
     runs-on: ubuntu-24.04
-    env:
-      # Fourthwall Storefront key for the shop pages (public, read-only; a repo variable, not a secret).
-      IV_SHOP_TOKEN: ${{ vars.IV_SHOP_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Get the episode data
@@ -48,10 +45,7 @@ jobs:
           echo "skip=false" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "schedule" ]; then
             LIVE=$(curl -fsS https://www.innerversepodcast.com/build-report.json || true)
-            # The shop's products live in Fourthwall, not in either repo: a change there also needs a build.
-            SHOP=$(python3 build/shop.py --hash || true)
-            if echo "$LIVE" | grep -q "\"siteCommit\": \"$SITE\"" && echo "$LIVE" | grep -q "\"dataCommit\": \"$DATA\"" \
-               && { [ -z "$SHOP" ] || echo "$LIVE" | grep -q "\"shopHash\": \"$SHOP\""; }; then
+            if echo "$LIVE" | grep -q "\"siteCommit\": \"$SITE\"" && echo "$LIVE" | grep -q "\"dataCommit\": \"$DATA\""; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
               echo "Nothing new in either repo since the live build; stopping."
             fi
