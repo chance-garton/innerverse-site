@@ -103,15 +103,28 @@
      kind of thing not in the cart yet (a hoodie in the cart brings up a hat and a mug). */
   var ALSO = [];
   try { ALSO = JSON.parse(($('ivs-also-data') || {}).textContent || '[]'); } catch (e) {}
+  var COMMON = ['innerverse', 'inner', 'whirled', 'women', 'womens', 'black', 'ceramic', 'interior', 'classic', 'relaxed'];
+  function words(n) {
+    return String(n || '').toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length > 4 && COMMON.indexOf(w) < 0; });
+  }
   function alsoHtml() {
     if (!cart.items.length || !ALSO.length) return '';
     var inCart = {}, groups = {}, by = {};
     ALSO.forEach(function (a) { by[a.s] = a; });
     cart.items.forEach(function (i) { inCart[i.s] = 1; if (by[i.s]) groups[by[i.s].g] = 1; });
     var last = by[cart.items[0].s] || {};
-    var picks = ALSO.filter(function (a) { return !inCart[a.s]; }).map(function (a, n) {
-      return { a: a, score: (a.b === last.b ? 4 : 0) + (groups[a.g] ? 0 : 2) - n / 100 };
-    }).sort(function (x, y) { return y.score - x.score; }).slice(0, 3);
+    var lastWords = words(last.n);
+    var left = ALSO.filter(function (a) { return !inCart[a.s]; }).map(function (a, n) {
+      var shared = words(a.n).some(function (w) { return lastWords.indexOf(w) >= 0; });
+      return { a: a, base: (a.b === last.b ? 4 : 0) + (groups[a.g] ? 0 : 2) + (shared ? 1.5 : 0) - n / 100 };
+    });
+    /* one at a time, so two of the same kind (two mugs) only come up when nothing else fits */
+    var picks = [], used = {};
+    while (picks.length < 3 && left.length) {
+      left.sort(function (x, y) { return (y.base - (used[y.a.g] || 0) * 3) - (x.base - (used[x.a.g] || 0) * 3); });
+      var x = left.shift();
+      picks.push(x); used[x.a.g] = (used[x.a.g] || 0) + 1;
+    }
     if (!picks.length) return '';
     return '<li class="ivs-also"><p class="ivs-also-h">You might also like</p><ul class="ivs-also-list">'
       + picks.map(function (x) {
