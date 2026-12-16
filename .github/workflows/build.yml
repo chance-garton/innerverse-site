@@ -1,14 +1,15 @@
 name: Build and publish the site
 
 # The pages are generated from the files chance-garton/innerverse-data builds
-# from Airtable every day at 09:00 UTC (or by hand). This checks every hour, so
-# an Airtable change reaches the site within the hour after that build, and
-# runs on every push here and by hand from the Actions tab. A scheduled run
-# stops early when neither repo has a new commit since the live copy was built
-# (the live build-report.json carries both commit ids).
+# from Airtable every day at 09:00 UTC (or by hand), and the shop from Fourthwall.
+# This checks every 10 minutes (2026-12-16: a product made public in Fourthwall
+# should not wait up to an hour), and runs on every push here and by hand from
+# the Actions tab. A scheduled run stops early when neither repo has a new commit
+# and the shop's products are unchanged since the live copy was built (the live
+# build-report.json carries both commit ids and the shop's fingerprint).
 on:
   schedule:
-    - cron: "20 * * * *"
+    - cron: "*/10 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -16,9 +17,11 @@ on:
 permissions:
   contents: read
 
+# A push or a hand run replaces a build still running; a scheduled check never
+# does (it waits its turn), so checking often cannot cut a real build short.
 concurrency:
   group: site
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   # The site built for the Cloudflare Pages project: no path prefix, so the pages and
