@@ -75,7 +75,7 @@
     paintBag();
     if (!drawer) return;
     drawer.classList.toggle('is-empty', !cart.items.length);
-    if (lines) lines.innerHTML = cart.items.map(lineHtml).join('');
+    if (lines) lines.innerHTML = cart.items.map(lineHtml).join('') + alsoHtml();
     if (sub) sub.textContent = money(total());
   }
   function setQty(k, q) {
@@ -98,6 +98,34 @@
       var li = e.target.closest('.ivs-line'); setQty(+li.getAttribute('data-k'), +e.target.value);
     });
   }
+
+  /* Under the cart's lines: three more things to look at. Same brand as the newest line first, then a
+     kind of thing not in the cart yet (a hoodie in the cart brings up a hat and a mug). */
+  var ALSO = [];
+  try { ALSO = JSON.parse(($('ivs-also-data') || {}).textContent || '[]'); } catch (e) {}
+  function alsoHtml() {
+    if (!cart.items.length || !ALSO.length) return '';
+    var inCart = {}, groups = {}, by = {};
+    ALSO.forEach(function (a) { by[a.s] = a; });
+    cart.items.forEach(function (i) { inCart[i.s] = 1; if (by[i.s]) groups[by[i.s].g] = 1; });
+    var last = by[cart.items[0].s] || {};
+    var picks = ALSO.filter(function (a) { return !inCart[a.s]; }).map(function (a, n) {
+      return { a: a, score: (a.b === last.b ? 4 : 0) + (groups[a.g] ? 0 : 2) - n / 100 };
+    }).sort(function (x, y) { return y.score - x.score; }).slice(0, 3);
+    if (!picks.length) return '';
+    return '<li class="ivs-also"><p class="ivs-also-h">You might also like</p><ul class="ivs-also-list">'
+      + picks.map(function (x) {
+        var a = x.a, href = C.shop + '/' + encodeURIComponent(a.s);
+        return '<li><a class="ivs-also-item" href="' + esc(href) + '"><span class="ivs-also-pic">'
+          + (a.k || a.o ? '<img src="' + esc(picSrc(a.k, a.o, 240)) + '"' + (a.k ? ' srcset="' + esc(picSet(a.k, 480)) + '" sizes="120px"' : '') + ' alt="" loading="lazy">' : '')
+          + '</span><span class="ivs-also-name">' + esc(a.n) + '</span><span class="ivs-also-price">' + esc(a.p) + '</span></a></li>';
+      }).join('') + '</ul></li>';
+  }
+  /* Keep shopping: on the list, just close the cart; elsewhere, go to the list. */
+  if (drawer) drawer.addEventListener('click', function (e) {
+    var k = e.target.closest('[data-keep]');
+    if (k && $('ivs-grid')) { e.preventDefault(); closeCart(); }
+  });
 
   function lockPage(on) {
     /* no jump when the page's scrollbar goes away under the open cart */
@@ -357,6 +385,7 @@
     });
     if (sizeName) sizeName.textContent = sizes.length > 1 ? state.size : '';
     if (priceEl) priceEl.innerHTML = priceText();
+    paintFit();
     var v = (state.size || sizes.length < 2) ? variant(state.color, state.size) : null;
     if (addBtn) {
       var gone = P.state !== 'AVAILABLE' || !V.some(function (x) { return x.stock; });
@@ -439,6 +468,45 @@
     if (state.size && (!v || !v.stock)) state.size = '';
     paintOptions();
   })['catch'](function () {});
+
+  /* --- the size chart: inches or cm, the chosen size's row, and its numbers under the sizes --- */
+  var chartEl = document.querySelector('.ivs-chart'), fitEl = $('ivs-size-fit'), unit = 'in';
+  try { if (localStorage.getItem('ivs-unit') === 'cm') unit = 'cm'; } catch (e) {}
+  var NAMES = { chest: 'chest', length: 'length', sleeve: 'sleeve', waist: 'waist', hips: 'hips' };
+  function paintFit() {
+    if (!chartEl) return;
+    chartEl.setAttribute('data-unit', unit);
+    [].forEach.call(document.querySelectorAll('.ivs-unit'), function (b) {
+      var on = b.getAttribute('data-unit') === unit; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var row = null;
+    [].forEach.call(chartEl.querySelectorAll('tbody tr'), function (tr) {
+      var on = !!state.size && tr.getAttribute('data-size') === state.size; tr.classList.toggle('is-on', on); if (on) row = tr;
+    });
+    if (!fitEl) return;
+    if (!row) { fitEl.hidden = true; fitEl.textContent = ''; return; }
+    var parts = [].map.call(row.querySelectorAll('td'), function (td) {
+      var k = td.getAttribute('data-k'), v = td.querySelector('.ivs-' + unit).textContent + ' ' + unit;
+      return (NAMES[k] || k) + ' ' + v + (k === 'chest' ? ' across' : '');
+    });
+    fitEl.textContent = 'Size ' + state.size + ': ' + parts.join(', ') + '.';
+    fitEl.hidden = false;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.ivs-unit');
+    if (b) {
+      unit = b.getAttribute('data-unit') === 'cm' ? 'cm' : 'in';
+      try { localStorage.setItem('ivs-unit', unit); } catch (e2) {}
+      paintFit();
+      return;
+    }
+    /* a row of the chart picks that size */
+    var tr = chartEl && e.target.closest('.ivs-chart tbody tr');
+    if (tr) {
+      var btn = document.querySelector('.ivs-size[data-size="' + tr.getAttribute('data-size') + '"]');
+      if (btn && btn.getAttribute('aria-disabled') !== 'true') btn.click();
+    }
+  });
 
   if (picsFor(state.color).join() !== shownPics.join()) { shownPics = picsFor(state.color); paintPics(); } else paintAt();
   paintOptions();
