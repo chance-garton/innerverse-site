@@ -28,6 +28,9 @@ jobs:
   # removed 2026-11-10.)
   cloudflare:
     runs-on: ubuntu-24.04
+    env:
+      # Fourthwall Storefront key for the shop pages (public, read-only; a repo variable, not a secret).
+      IV_SHOP_TOKEN: ${{ vars.IV_SHOP_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Get the episode data

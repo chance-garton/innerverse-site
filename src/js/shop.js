@@ -23,20 +23,20 @@
     var u = D.api + path + (path.indexOf('?') < 0 ? '?' : '&') + 'storefront_token=' + encodeURIComponent(D.token) + '&currency=' + CUR;
     return fetch(u, opts).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
   }
+  function kind(v) { return v && typeof v === 'object' ? v.type : v; }
   function slimLive(p) {
-    // The same shape build/shop.py writes, from a live Storefront API product.
-    var seen = {}, imgs = [];
-    (p.images || []).concat.apply(p.images || [], (p.variants || []).map(function (v) { return v.images || []; })).forEach(function (i) {
-      if (i && i.url && !seen[i.url]) { seen[i.url] = 1; imgs.push({ url: i.url, t: i.transformedUrl || i.url }); }
-    });
+    // The same small shape build/shop.py writes (normalize there): pictures once each, variants point at theirs by number.
+    var images = [], at = {};
+    function ix(i) { var u = i && i.url; if (!u) return -1; if (!(u in at)) { at[u] = images.length; images.push(u); } return at[u]; }
+    (p.images || []).forEach(ix);
     return {
-      id: p.id, slug: p.slug, name: clean(p.name), state: p.state || 'AVAILABLE', images: imgs,
+      id: p.id, slug: p.slug, name: clean(p.name), state: kind(p.state) || 'AVAILABLE', images: images,
       variants: (p.variants || []).map(function (v) {
         var a = v.attributes || {}, st = v.stock || {};
         return { id: v.id, price: (v.unitPrice || {}).value, was: (v.compareAtPrice || {}).value,
           color: (a.color || {}).name || '', swatch: (a.color || {}).swatch || '', size: (a.size || {}).name || '',
-          stock: st.type !== 'LIMITED' || (st.inStock || 0) > 0,
-          images: (v.images || []).map(function (i) { return i.url; }) };
+          stock: kind(st) !== 'LIMITED' || (st.inStock || 0) > 0,
+          imgs: (v.images || []).map(ix).filter(function (n) { return n >= 0; }) };
       })
     };
   }
@@ -188,7 +188,7 @@
   var sizeVal = document.getElementById('ivs-size-val');
   var swatches = root.querySelectorAll('.ivs-swatch');
   var sizeBtns = root.querySelectorAll('.ivs-size');
-  var pics = (P.images || []).slice();
+  var pics = (function () { var v = P.variants[0]; var own = ((v && v.imgs) || []).map(function (n) { return P.images[n]; }).filter(Boolean); return own.length ? own : P.images.slice(); })();
 
   function colors() { var s = {}; return P.variants.filter(function (v) { if (s[v.color]) return false; s[v.color] = 1; return true; }).map(function (v) { return v.color; }); }
   function sizes() { var s = {}; return P.variants.filter(function (v) { if (s[v.size]) return false; s[v.size] = 1; return true; }).map(function (v) { return v.size; }); }
@@ -203,21 +203,17 @@
   }
   function showPic(i) {
     if (!mainImg || !pics[i]) return;
-    mainImg.src = pics[i].t || pics[i].url;
+    mainImg.src = pics[i];
     if (thumbs) Array.prototype.forEach.call(thumbs.children, function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
   }
   function picsFor(color) {
-    // The chosen colour's own pictures first, so the main picture shows that shirt.
+    // The chosen colour's own pictures, so the main picture shows that shirt.
     var v = match(color, '')[0];
-    var own = (v && v.images) || [];
+    var own = ((v && v.imgs) || []).map(function (n) { return P.images[n]; }).filter(Boolean);
     if (!own.length) return;
-    var byUrl = {};
-    (P.images || []).forEach(function (x) { byUrl[x.url] = x; });
-    var first = own.map(function (u) { return byUrl[u] || { url: u, t: u }; });
-    var rest = (P.images || []).filter(function (x) { return own.indexOf(x.url) < 0; });
-    pics = first.concat(rest);
-    if (thumbs) thumbs.innerHTML = pics.slice(0, 12).map(function (x, k) {
-      return '<button type="button" class="ivs-thumb" data-i="' + k + '" aria-label="Picture ' + (k + 1) + '"><img src="' + esc(x.t || x.url) + '" alt="" width="120" height="120" loading="lazy" decoding="async"></button>';
+    pics = own;
+    if (thumbs) thumbs.innerHTML = pics.slice(0, 12).map(function (u, k) {
+      return '<button type="button" class="ivs-thumb" data-i="' + k + '" aria-label="Picture ' + (k + 1) + '"' + (k ? '' : ' aria-current="true"') + '><img src="' + esc(u) + '" alt="" width="120" height="160" loading="lazy" decoding="async"></button>';
     }).join('');
     showPic(0);
   }
@@ -259,9 +255,8 @@
     var v = chosen();
     if (!v) { if (msg) msg.textContent = 'Pick a size first.'; var f = root.querySelector('.ivs-size:not(.ivs-off)'); if (f) f.focus(); return; }
     if (!v.stock) return;
-    var picUrl = (v.images && v.images[0]) || (pics[0] && pics[0].url) || '';
-    var pic = (P.images || []).filter(function (x) { return x.url === picUrl; })[0];
-    add({ v: v.id, q: qty, slug: P.slug, name: P.name, color: v.color, size: v.size, price: Number(v.price) || 0, img: pic ? (pic.t || pic.url) : picUrl });
+    var pic = (v.imgs && v.imgs.length ? P.images[v.imgs[0]] : pics[0]) || '';
+    add({ v: v.id, q: qty, slug: P.slug, name: P.name, color: v.color, size: v.size, price: Number(v.price) || 0, img: pic });
     if (msg) msg.textContent = 'Added to your cart.';
     qty = 1; if (qtyEl) qtyEl.textContent = '1';
     open();
