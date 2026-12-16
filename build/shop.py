@@ -340,6 +340,23 @@ def group(p):
     return "more"
 
 
+# The brand tabs above the pills: a product whose name (or address) says "Inner Whirled" is Inner Whirled
+# merch, and everything else is InnerVerse. Fourthwall has no brand field, so the name decides.
+BRANDS = [
+    ("innerverse", "InnerVerse"),
+    ("inner-whirled", "Inner Whirled"),
+]
+
+
+def brand(p):
+    words = (p["name"] + " " + p["slug"]).lower().replace("-", " ")
+    return "inner-whirled" if re.search(r"\binner ?whirled\b", words) else "innerverse"
+
+
+def brand_name(p):
+    return dict(BRANDS)[brand(p)]
+
+
 # ---------- pictures ----------
 
 PICS = {}  # Fourthwall address -> our copy (filled by build())
@@ -381,7 +398,7 @@ def card(p, i=0, heading="h2"):
     alt = (img(p, second, 480, "ivs-pic-alt", "", sz, upto=800) if second is not None else "")
     sold = "" if available(p) else '<span class="ivs-flag">Sold out</span>'
     return (
-        '<li class="ivs-card" data-group="' + group(p) + '" data-slug="' + esc(p["slug"]) + '">'
+        '<li class="ivs-card" data-group="' + group(p) + '" data-brand="' + brand(p) + '" data-slug="' + esc(p["slug"]) + '">'
         '<a class="ivs-card-link" href="' + esc(url("/shop/" + p["slug"])) + '">'
         '<span class="ivs-pic' + (" ivs-pic-has-alt" if alt else "") + '">' + pic + alt + sold + "</span>"
         '<span class="ivs-card-body">'
@@ -469,6 +486,12 @@ def list_page(products):
                  '<button type="button" class="ivs-pill is-on" data-group="all" aria-pressed="true">All</button>'
                  + "".join('<button type="button" class="ivs-pill" data-group="' + k + '" aria-pressed="false">' + label + "</button>"
                            for k, label in groups) + "</div>")
+    brands = [(k, label) for k, label in BRANDS if any(brand(p) == k for p in shown)]
+    if len(brands) > 1:
+        pills = ('<div class="ivs-tabs" role="group" aria-label="Brand">'
+                 '<button type="button" class="ivs-tab is-on" data-brand="all" aria-pressed="true">All merch</button>'
+                 + "".join('<button type="button" class="ivs-tab" data-brand="' + k + '" aria-pressed="false">' + label + "</button>"
+                           for k, label in brands) + "</div>") + pills
     body = (
         '<main class="ivs ivs-list-page" id="main">'
         '<header class="ivs-hero">'
@@ -594,7 +617,7 @@ def product_page(p, products):
     first = nums[0] if nums else None
     desc = text_of(p.get("description")) or (p["name"] + " from the InnerVerse Shop.")
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": desc[:500],
-          "image": [abs_pic(p, n) for n in nums[:4]], "brand": {"@type": "Brand", "name": "InnerVerse"},
+          "image": [abs_pic(p, n) for n in nums[:4]], "brand": {"@type": "Brand", "name": brand_name(p)},
           "url": LIVE_ORIGIN + "/shop/" + p["slug"],
           "offers": {"@type": "AggregateOffer", "priceCurrency": CURRENCY, "lowPrice": "%.2f" % lo, "highPrice": "%.2f" % hi,
                      "offerCount": len(p["variants"]),

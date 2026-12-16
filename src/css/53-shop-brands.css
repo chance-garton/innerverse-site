@@ -1,0 +1,18 @@
+/* Shop list: the brand tabs (All merch, InnerVerse, Inner Whirled) above the type pills.
+   Tabs pick a brand, pills pick a type, and the two work together (src/js/shop.js). */
+.ivs-tabs{display:flex;gap:32px;margin-bottom:24px;border-bottom:1px solid rgba(143,181,240,0.2);}
+.ivs-tab{position:relative;flex:0 0 auto;height:48px;padding:0;border:0;background:none;color:var(--ink-muted);font-family:var(--font-sans);font-weight:600;font-size:19px;line-height:1;cursor:pointer;transition:color .18s ease;}
+.ivs-tab:hover{color:var(--ink);}
+.ivs-tab.is-on{color:var(--ink);}
+.ivs-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--lapis-lit);transform:scaleX(0);}
+/* The underline slides only once the page has set itself up, so a link to ?brand= opens without a jump. */
+.ivs-tabs.is-ready .ivs-tab::after{transition:transform .2s ease;}
+.ivs-tab.is-on::after{transform:scaleX(1);}
+.ivs-tab:focus-visible{outline:2px solid var(--lapis-lit);outline-offset:3px;border-radius:4px;}
+.ivs-pill[hidden]{display:none;}
+@media (max-width:700px){
+  .ivs-tabs{gap:24px;margin:0 -16px 20px;padding:0 16px;overflow-x:auto;scrollbar-width:none;}
+  .ivs-tabs::-webkit-scrollbar{display:none;}
+  .ivs-tab{height:44px;font-size:17px;}
+}
+@media (prefers-reduced-motion:reduce){.ivs-tabs.is-ready .ivs-tab::after{transition:none;}}

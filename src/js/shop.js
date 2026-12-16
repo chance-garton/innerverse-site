@@ -171,25 +171,53 @@
   /* ---------------- the list ---------------- */
   var grid = $('ivs-grid');
   var pills = document.querySelectorAll('.ivs-pill');
-  function showGroup(g) {
+  var tabs = document.querySelectorAll('.ivs-tab');
+  /* Two filters work together: the brand tabs (InnerVerse, Inner Whirled) and the type pills. */
+  var pick = { brand: 'all', group: 'all' };
+  function press(list, attr, v) {
+    [].forEach.call(list, function (b) { var on = b.getAttribute(attr) === v; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function showGroup() {
     if (!grid) return;
+    var cards = [].slice.call(grid.children);
+    function inBrand(li) { return pick.brand === 'all' || li.getAttribute('data-brand') === pick.brand; }
+    /* A type the chosen brand has nothing in steps aside, so no pill leads to an empty page. */
+    [].forEach.call(pills, function (p) {
+      var g = p.getAttribute('data-group');
+      p.hidden = g !== 'all' && !cards.some(function (li) { return inBrand(li) && li.getAttribute('data-group') === g; });
+      if (p.hidden && g === pick.group) pick.group = 'all';
+    });
+    press(tabs, 'data-brand', pick.brand);
+    press(pills, 'data-group', pick.group);
     var shown = 0;
-    [].forEach.call(pills, function (p) { var on = p.getAttribute('data-group') === g; p.classList.toggle('is-on', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    [].forEach.call(grid.children, function (li) {
-      var hide = g !== 'all' && li.getAttribute('data-group') !== g;
+    cards.forEach(function (li) {
+      var hide = !inBrand(li) || (pick.group !== 'all' && li.getAttribute('data-group') !== pick.group);
       li.hidden = hide; if (!hide) shown++;
     });
     var none = $('ivs-none'); if (none) none.hidden = !!shown;
     try {
       var u = new URL(location.href);
-      if (g === 'all') u.searchParams['delete']('type'); else u.searchParams.set('type', g);
+      if (pick.brand === 'all') u.searchParams['delete']('brand'); else u.searchParams.set('brand', pick.brand);
+      if (pick.group === 'all') u.searchParams['delete']('type'); else u.searchParams.set('type', pick.group);
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) {}
   }
-  if (grid && pills.length) {
-    document.addEventListener('click', function (e) { var b = e.target.closest('[data-group]'); if (b && b.tagName === 'BUTTON') showGroup(b.getAttribute('data-group')); });
-    var want = new URLSearchParams(location.search).get('type');
-    if (want && document.querySelector('.ivs-pill[data-group="' + want + '"]')) showGroup(want);
+  if (grid && (pills.length || tabs.length)) {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-group],[data-brand]');
+      if (!b || b.tagName !== 'BUTTON') return;
+      if (b.classList.contains('ivs-link')) { pick.brand = 'all'; pick.group = 'all'; }  /* "Show everything" */
+      else if (b.hasAttribute('data-brand')) pick.brand = b.getAttribute('data-brand');
+      else pick.group = b.getAttribute('data-group');
+      showGroup();
+    });
+    var q = new URLSearchParams(location.search);
+    var wb = q.get('brand'), wt = q.get('type');
+    if (wb && document.querySelector('.ivs-tab[data-brand="' + wb + '"]')) pick.brand = wb;
+    if (wt && document.querySelector('.ivs-pill[data-group="' + wt + '"]')) pick.group = wt;
+    if (pick.brand !== 'all' || pick.group !== 'all') showGroup();
+    var tabRow = document.querySelector('.ivs-tabs');
+    if (tabRow) requestAnimationFrame(function () { requestAnimationFrame(function () { tabRow.classList.add('is-ready'); }); });
   }
   /* What Fourthwall says now: the lowest price, a product that sold out. A product missing from
      this answer keeps its card: Fourthwall's answers can be minutes out of date (on 2026-12-16 some
