@@ -2,26 +2,33 @@ name: Build and publish the site
 
 # The pages are generated from the files chance-garton/innerverse-data builds
 # from Airtable every day at 09:00 UTC (or by hand), and the shop from Fourthwall.
-# This checks every 10 minutes (2026-12-16: a product made public in Fourthwall
-# should not wait up to an hour), and runs on every push here and by hand from
-# the Actions tab. A scheduled run stops early when neither repo has a new commit
-# and the shop's products are unchanged since the live copy was built (the live
-# build-report.json carries both commit ids and the shop's fingerprint).
+# Every 10 minutes the Cloudflare Worker innerverse-build-check (workers/build-check)
+# starts this with check=true; GitHub's own hourly schedule stays as a backup (in
+# December 2026 it ran only about twice a day). It also runs on every push here
+# and by hand from the Actions tab. A check stops early when neither repo has a
+# new commit and the shop's products are unchanged since the live copy was built
+# (the live build-report.json carries both commit ids and the shop's fingerprint).
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "20 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      check:
+        description: "Only build when something changed since the live build (what the 10 minute check sends)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
-# A push or a hand run replaces a build still running; a scheduled check never
-# does (it waits its turn), so checking often cannot cut a real build short.
+# A push or a hand run replaces a build still running; a check (GitHub's schedule, or the
+# innerverse-build-check Worker's run with check=true) never does: it waits its turn, so checking
+# often cannot cut a real build short.
 concurrency:
   group: site
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && !inputs.check }}
 
 jobs:
   # The site built for the Cloudflare Pages project: no path prefix, so the pages and
@@ -49,7 +56,7 @@ jobs:
           echo "site=$SITE" >> "$GITHUB_OUTPUT"
           echo "data=$DATA" >> "$GITHUB_OUTPUT"
           echo "skip=false" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.check }}" = "true" ]; then
             LIVE=$(curl -fsS https://www.innerversepodcast.com/build-report.json || true)
             # The shop's products live in Fourthwall, not in either repo: a change there also needs a build.
             SHOP=$(python3 build/shop.py --hash || true)

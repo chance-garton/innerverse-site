@@ -1,0 +1,12 @@
+name = "innerverse-build-check"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Every 10 minutes, ask GitHub to run the site build in "check" mode: it stops after a few seconds
+# when neither repo nor the shop's products changed since the live build. Cloudflare runs these on
+# time; GitHub's own schedule ran the hourly check only about twice a day (December 2026).
+[triggers]
+crons = ["*/10 * * * *"]
+
+# Secret, set in Cloudflare (not here): GITHUB_TOKEN, a fine-grained token limited to
+# chance-garton/innerverse-site with "Actions: Read and write" and nothing else.
