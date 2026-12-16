@@ -176,7 +176,7 @@
     var shown = 0;
     [].forEach.call(pills, function (p) { var on = p.getAttribute('data-group') === g; p.classList.toggle('is-on', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     [].forEach.call(grid.children, function (li) {
-      var hide = li.getAttribute('data-gone') === '1' || (g !== 'all' && li.getAttribute('data-group') !== g);
+      var hide = g !== 'all' && li.getAttribute('data-group') !== g;
       li.hidden = hide; if (!hide) shown++;
     });
     var none = $('ivs-none'); if (none) none.hidden = !!shown;
@@ -191,13 +191,15 @@
     var want = new URLSearchParams(location.search).get('type');
     if (want && document.querySelector('.ivs-pill[data-group="' + want + '"]')) showGroup(want);
   }
-  /* What Fourthwall says now: the lowest price, a product that sold out or was taken down. */
+  /* What Fourthwall says now: the lowest price, a product that sold out. A product missing from
+     this answer keeps its card: Fourthwall's answers can be minutes out of date (on 2026-12-16 some
+     left out a product just made public), and the next build drops a product that was taken down. */
   function refreshCards(list) {
     var by = {};
     list.forEach(function (p) { by[p.slug] = p; });
     [].forEach.call(document.querySelectorAll('.ivs-card[data-slug]'), function (li) {
       var p = by[li.getAttribute('data-slug')];
-      if (!p) { if (grid && li.parentNode === grid) { li.setAttribute('data-gone', '1'); li.hidden = true; } return; }
+      if (!p) return;
       var vs = (p.variants || []), prices = vs.map(function (v) { return Number((v.unitPrice || {}).value) || 0; }).filter(Boolean);
       if (prices.length) {
         var lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
