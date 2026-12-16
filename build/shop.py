@@ -309,7 +309,7 @@ def shop_page(products):
         '<p class="ivs-foot-note">Made to order and shipped by Fourthwall, our print partner. Questions about an order? '
         '<a href="' + esc(url("/contact")) + '">Contact Chance</a>.</p>'
         "</div></main>" + drawer()
-        + data_tag(dict(config(), view="list", products=[slim(p) for p in products]))
+        + data_tag(dict(config(), view="list"))
     )
     pics = pictures(products[0]) if products else []
     cls = "iv-shop-page"
