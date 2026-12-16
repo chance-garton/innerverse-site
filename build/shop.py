@@ -107,35 +107,57 @@ def _list_once(size):
     return found
 
 
-# Each read asks for a different page size: a cache that ignores the extra parameter above still
-# keeps these apart, so one stale stored answer cannot stand in for all of them.
-READ_SIZES = (50, 49, 48, 47)
+READS = 4
+
+
+def _when(p):
+    return (p or {}).get("updatedAt") or ""
 
 
 def fetch_live():
-    """Every product in Fourthwall's built-in "all" collection, each one read in full. The list is
-    read several times and every product any answer names is kept, so a product made public a few
-    minutes ago is not lost to an out-of-date answer. Order: the fullest answer's, with products it
-    lacks put first (new products lead Fourthwall's order)."""
+    """Every product in Fourthwall's built-in "all" collection, each in its newest copy.
+
+    Fourthwall's API can hand our build an out-of-date answer for half an hour or more, both for the
+    list and for one product (2026-12-16: the Lightning Polo missing from the list; then the Inner
+    Whirled Polo's new photos missing from its own page while browsers saw them). An extra parameter
+    does not help, but a page size it has not been asked for lately does. So the list is read four
+    times with page sizes that change every 10 minutes, every product any answer names is kept, and
+    of all the copies of a product (each list answer and its own page) the one Fourthwall changed
+    last (updatedAt) is used. Order: the fullest answer's, with products it lacks put first."""
     if not TOKEN:
         return None
-    answers = [_list_once(n) for n in READ_SIZES]
-    print("shop: the product list read %d times: %s products" % (len(answers), ", ".join(str(len(a)) for a in answers)))
+    w = int(time.time() // 600)
+    sizes = [40 + (w * 7 + k * 13) % 60 for k in range(READS)]
+    answers = [_list_once(n) for n in sizes]
+    # Notes go to stderr: build.yml reads "shop.py --hash" from stdout and wants the fingerprint alone.
+    print("shop: the product list read %d times (page sizes %s): %s products"
+          % (len(answers), ", ".join(map(str, sizes)), ", ".join(str(len(a)) for a in answers)), file=sys.stderr)
     base = max(answers, key=len)
-    have = {p["slug"] for p in base}
+    order = [p["slug"] for p in base]
     extra = []
+    newest = {}
     for a in answers:
         for p in a:
-            if p["slug"] not in have:
-                have.add(p["slug"])
-                extra.append(p)
-    found = extra + base
+            s = p["slug"]
+            if s not in newest:
+                newest[s] = p
+                if s not in order:
+                    extra.append(s)
+            elif _when(p) > _when(newest[s]):
+                newest[s] = p
     full = []
-    for p in found:
+    for s in extra + order:
+        best = newest[s]
         try:
-            full.append(_get("/products/" + p["slug"]))
-        except Exception:  # noqa: BLE001  (a product that cannot be read in full keeps its list entry)
-            full.append(p)
+            d = _get("/products/" + s)
+            if _when(d) >= _when(best):
+                best = d
+            else:
+                print("shop: %s: its own page was out of date (%s), used the list's newer copy (%s)" % (s, _when(d), _when(best)),
+                      file=sys.stderr)
+        except Exception:  # noqa: BLE001  (a product whose page cannot be read keeps its list copy)
+            pass
+        full.append(best)
     return [normalize(p) for p in full if usable(p)]
 
 
@@ -152,11 +174,11 @@ def load_products():
         if live is not None:
             return live, "api"
     except Exception as e:  # noqa: BLE001
-        print("shop: Storefront API not reachable (%s)" % e)
+        print("shop: Storefront API not reachable (%s)" % e, file=sys.stderr)
     try:
         return fetch_last_live(), "last-build"
     except Exception as e:  # noqa: BLE001
-        print("shop: no product list on the live site either (%s)" % e)
+        print("shop: no product list on the live site either (%s)" % e, file=sys.stderr)
     try:
         with open(SNAPSHOT, encoding="utf-8") as f:
             return json.load(f).get("products") or [], "snapshot"
