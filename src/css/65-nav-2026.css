@@ -151,8 +151,3 @@ html.iv-plus-member #iv-nav a.iv-nav-sp-all:hover,html.iv-plus-member #iv-nav a.
   html.iv-iw #iv-nav.iv-nav-v2 .iv-nav-inner,html.iv-iw #iv-nav.iv-nav-v2.iv-nav-scrolled .iv-nav-inner{padding-left:48px;padding-right:48px;}
   html.iv-iw #iv-nav .iv-nav-sp{padding-left:48px;padding-right:48px;}
 }
-/* Shop joined the bar (2026-12-16), so the narrowest desktops set the links a little closer still. */
-@media (min-width:1101px) and (max-width:1240px){
-  #iv-nav.iv-nav-v2 .iv-nav-center,html.iv-iw #iv-nav.iv-nav-v2 .iv-nav-center{gap:14px;}
-  #iv-nav.iv-nav-v2 .iv-nav-center .iv-nav-link,html.iv-iw #iv-nav.iv-nav-v2 .iv-nav-center .iv-nav-link{letter-spacing:1px;}
-}
