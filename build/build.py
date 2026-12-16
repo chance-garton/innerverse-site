@@ -24,6 +24,7 @@ import os
 import re
 import shutil
 import sys
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -150,6 +151,38 @@ def build_assets():
     img_map = "window.IV_IMG_T=" + json.dumps(common.image_table()) + ";\n"
     write("assets/img-map.js", img_map)
     write(ver + "img-map.js", img_map)
+    carry_previous_assets()
+
+
+def carry_previous_assets():
+    """Keep the live build's asset folder in this build too. For a minute or so while a publish spreads,
+    a visitor can get a page from the old build and its files from the new one; with the old folder still
+    here, that page loads whole instead of without its stylesheet. Real-domain builds only."""
+    if common.NOINDEX:
+        return
+    try:
+        req = urllib.request.Request(common.LIVE_ORIGIN + "/build-report.json", headers={"User-Agent": "innerverse-site-build"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            old = json.load(r).get("assetVersion") or ""
+    except Exception:  # noqa: BLE001  (no live copy to carry, e.g. a local build)
+        return
+    if not re.fullmatch(r"[0-9a-f]{10}", old) or old == common.ASSET_VERSION:
+        return
+    names = ["site.css", "img-map.js"] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "src", "js", "*.js")))
+    kept = 0
+    for name in names:
+        try:
+            req = urllib.request.Request(common.LIVE_ORIGIN + "/assets/v/" + old + "/" + name, headers={"User-Agent": "innerverse-site-build"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                body = r.read()
+        except Exception:  # noqa: BLE001  (a file the old build did not have)
+            continue
+        path = os.path.join(OUT, "assets", "v", old, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as fh:
+            fh.write(body)
+        kept += 1
+    print("assets: kept %d files of the live build %s" % (kept, old))
 
 
 def episode_file(slug):
@@ -334,7 +367,9 @@ def main():
 
     report = {"episodePages": len(pages), "plusPages": plus_pages, "plusPagesNoindex": plus_noindex, "postsWithNoData": [p["slug"] for p, _ in no_data], "plusWithNoData": plus_no_data,
               # The commits this build came from; a scheduled run compares them with the live copy and stops early when both are unchanged.
-              "siteCommit": os.environ.get("IV_SITE_SHA", ""), "dataCommit": os.environ.get("IV_DATA_SHA", "")}
+              "siteCommit": os.environ.get("IV_SITE_SHA", ""), "dataCommit": os.environ.get("IV_DATA_SHA", ""),
+              # The folder the pages load their stylesheet and scripts from; the next build keeps it (carry_previous_assets).
+              "assetVersion": common.ASSET_VERSION}
     report["music"] = music_report
     report["reels"] = reels_report
     report["shop"] = {k: v for k, v in shop_report.items() if k != "shopHash"}
