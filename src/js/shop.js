@@ -66,9 +66,9 @@
       + '<span class="ivs-line-price">' + money(i.p * i.q) + '</span>'
       + (i.o ? '<span class="ivs-line-opt">' + esc(i.o) + '</span>' : '')
       + '<div class="ivs-line-acts"><div class="ivs-qty" role="group" aria-label="Quantity of ' + esc(i.n) + '">'
-      + '<button type="button" class="ivs-qty-btn" data-d="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>'
+      + '<button type="button" class="ivs-qty-btn" data-d="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>'
       + '<input class="ivs-qty-n" type="number" min="1" max="20" inputmode="numeric" value="' + i.q + '" aria-label="Quantity">'
-      + '<button type="button" class="ivs-qty-btn" data-d="1" aria-label="One more"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>'
+      + '<button type="button" class="ivs-qty-btn" data-d="1" aria-label="One more"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>'
       + '</div><button type="button" class="ivs-remove">Remove</button></div></li>';
   }
   function paintCart() {
@@ -107,9 +107,10 @@
     document.body.style.paddingRight = gap ? gap + 'px' : '';
     if (nav) nav.style.paddingRight = gap ? gap + 'px' : '';
   }
-  function openCart(note) {
+  /* note is shown; detail (the product's name) is for screen readers, since the product sits right below */
+  function openCart(note, detail) {
     if (!drawer) return;
-    if (added) added.textContent = note || '';
+    if (added) added.innerHTML = note ? esc(note) + (detail ? '<span class="ivs-sr">: ' + esc(detail) + '</span>' : '') : '';
     if (err) err.textContent = '';
     paintCart();
     lastFocus = document.activeElement;
@@ -338,6 +339,10 @@
       else { addBtn.disabled = false; addBtn.textContent = 'Add to cart'; }
     }
   }
+  function clearHint() {
+    if (hint) hint.textContent = '';
+    if (sizesBox) sizesBox.classList.remove('ivs-nudge');
+  }
   document.addEventListener('click', function (e) {
     var sw = e.target.closest('.ivs-swatch');
     if (sw) {
@@ -346,7 +351,7 @@
       state.color = c;
       var v = variant(c, state.size);
       if (state.size && (!v || !v.stock)) state.size = '';
-      if (hint) hint.textContent = '';
+      clearHint();
       var nextPics = picsFor(c);
       if (nextPics.join() !== shownPics.join()) { shownPics = nextPics; paintPics(); }
       paintOptions();
@@ -356,7 +361,7 @@
     if (sz) {
       if (sz.getAttribute('aria-disabled') === 'true') { if (hint) hint.textContent = sz.title; return; }
       state.size = sz.getAttribute('data-size');
-      if (hint) hint.textContent = '';
+      clearHint();
       paintOptions();
       return;
     }
@@ -375,7 +380,7 @@
     if (sizes.length > 1 && !state.size) {
       if (hint) hint.textContent = 'Pick a size first';
       if (sizesBox) {
-        sizesBox.classList.remove('ivs-nudge'); void sizesBox.offsetWidth; sizesBox.classList.add('ivs-nudge');
+        sizesBox.classList.add('ivs-nudge');
         var firstOk = sizesBox.querySelector('.ivs-size[aria-disabled="false"]'); if (firstOk) firstOk.focus();
       }
       return;
@@ -390,7 +395,7 @@
     else cart.items.unshift({ v: v.id, q: q, s: P.slug, n: P.name, o: opt, p: Number(v.price) || 0,
       img: n0 != null ? picSrc(P.keys[n0], P.images[n0], 240) : '' });
     save();
-    openCart((q > 1 ? 'Added ' + q + ' to your cart: ' : 'Added to your cart: ') + P.name + (opt ? ' (' + opt + ')' : ''));
+    openCart(q > 1 ? 'Added ' + q + ' to your cart' : 'Added to your cart', P.name + (opt ? ' (' + opt + ')' : ''));
     if (qEl) qEl.value = 1;
   });
 

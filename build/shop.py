@@ -58,25 +58,18 @@ GROUPS = [
     ("home", "Home and desk", r"\b(desk mat|mat|canvas|print|poster|sticker|blanket|pillow|journal|notebook)\b"),
 ]
 
-I_BAG = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" '
-         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.3a1.6 1.6 0 0 1-1.6 1.4H8.2a1.6 1.6 0 0 1-1.6-1.4z"></path>'
-         '<path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"></path></svg>')
-I_BACK = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" '
-          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>')
-I_NEXT = I_BACK.replace('d="M15 6l-6 6 6 6"', 'd="M9 6l6 6-6 6"')
-I_CHEV = ('<svg class="ivs-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" '
-          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>')
-I_CLOSE = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" '
-           'stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>')
-I_MINUS = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" '
-           'stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>')
-I_PLUS = I_MINUS.replace('d="M5 12h14"', 'd="M5 12h14M12 5v14"')
-I_PRINT = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
-           'stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg>')
-I_SHIELD = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
-            'stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"></path><path d="m8.8 12 2.2 2.2 4.3-4.4"></path></svg>')
-I_HEART = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
-           'stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"></path></svg>')
+def _icon(d, cls=""):
+    """One icon set for the shop: 18px, 1.5 stroke, in the color of the text beside it."""
+    return ('<svg' + (' class="' + cls + '"' if cls else "") + ' viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+            'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"></path></svg>')
+
+
+I_BACK = _icon("M15 6l-6 6 6 6")
+I_NEXT = _icon("M9 6l6 6-6 6")
+I_CHEV = _icon("m6 9 6 6 6-6", "ivs-chev")
+I_CLOSE = _icon("M6 6l12 12M18 6 6 18")
+I_MINUS = _icon("M5 12h14")
+I_PLUS = _icon("M5 12h14M12 5v14")
 
 
 # ---------- data ----------
@@ -371,13 +364,12 @@ def card(p, i=0, heading="h2"):
 
 def assurance():
     items = [
-        (I_PRINT, "Printed when you order", "Each piece is made for you, so nothing sits in a warehouse."),
-        (I_SHIELD, "Quality guaranteed", "A print error or a flaw is replaced or refunded."),
-        (I_HEART, "Supports the show", "Every order helps keep InnerVerse independent."),
+        ("Printed when you order", "Each piece is made for you, so nothing sits in a warehouse"),
+        ("Misprints covered", "A print error or a visible flaw is replaced or refunded"),
+        ("Supports the show", "Every order helps keep InnerVerse independent"),
     ]
     return ('<ul class="ivs-assure">' + "".join(
-        '<li><span class="ivs-assure-icon">' + ic + '</span><span><strong>' + t + "</strong><span>" + d + "</span></span></li>"
-        for ic, t, d in items) + "</ul>")
+        "<li><strong>" + t + "</strong><span>" + d + "</span></li>" for t, d in items) + "</ul>")
 
 
 def drawer():
@@ -390,12 +382,11 @@ def drawer():
         '<button type="button" class="ivs-icon-btn" data-close aria-label="Close cart">' + I_CLOSE + "</button></header>"
         '<p class="ivs-added" id="ivs-added" role="status" aria-live="polite"></p>'
         '<ul class="ivs-lines" id="ivs-lines"></ul>'
-        '<div class="ivs-empty" id="ivs-empty"><span class="ivs-empty-icon">' + I_BAG + "</span>"
-        "<p>Your cart is empty</p>"
+        '<div class="ivs-empty" id="ivs-empty"><p>Your cart is empty</p>'
         '<a class="ivs-btn ivs-btn-secondary" href="' + esc(url("/shop")) + '">Browse the shop</a></div>'
         '<footer class="ivs-panel-foot" id="ivs-foot">'
         '<div class="ivs-subtotal"><span>Subtotal</span><strong id="ivs-subtotal"></strong></div>'
-        '<p class="ivs-fine">Shipping and any taxes are added at checkout.</p>'
+        '<p class="ivs-fine">Shipping and any taxes are added at checkout</p>'
         '<button type="button" class="ivs-btn ivs-btn-primary ivs-btn-wide" id="ivs-checkout">Check out</button>'
         '<p class="ivs-error" id="ivs-error" role="alert"></p>'
         "</footer></aside></div>"
@@ -450,10 +441,9 @@ def list_page(products):
     body = (
         '<main class="ivs ivs-list-page" id="main">'
         '<header class="ivs-hero">'
-        '<p class="ivs-kicker">' + I_BAG.replace('width="20" height="20"', 'width="14" height="14"') + "<span>Official merch</span></p>"
+        '<p class="ivs-kicker">Official merch</p>'
         "<h1>The InnerVerse Shop</h1>"
-        '<p class="ivs-lede">Shirts, hoodies, mugs and more from the show. Every piece is printed when you order it, '
-        "and every order helps keep InnerVerse independent.</p>"
+        '<p class="ivs-lede">Tees, hoodies, hats and mugs carrying the InnerVerse eye, the Inner Whirled helmet and the Tuning Master</p>'
         "</header>"
         + pills +
         '<ul class="ivs-grid" id="ivs-grid">' + "".join(card(p, i) for i, p in enumerate(shown)) + "</ul>"
@@ -486,8 +476,9 @@ def gallery(p):
         '<ul class="ivs-track" id="ivs-track" tabindex="0" aria-label="Pictures of ' + esc(p["name"]) + '">' + slides + "</ul>"
         + ('<button type="button" class="ivs-arrow ivs-arrow-prev" id="ivs-prev" aria-label="Previous picture">' + I_BACK + "</button>"
            '<button type="button" class="ivs-arrow ivs-arrow-next" id="ivs-next" aria-label="Next picture">' + I_NEXT + "</button>"
-           '<span class="ivs-count" id="ivs-count">1 / ' + str(len(nums)) + "</span>" if many else "")
+           if many else "")
         + "</div>"
+        + ('<span class="ivs-count" id="ivs-count">1 / ' + str(len(nums)) + "</span>" if many else "")
         + ('<ul class="ivs-thumbs" id="ivs-thumbs">' + thumbs + "</ul>" if thumbs else "")
         + "</div>"
     )
@@ -554,7 +545,7 @@ def product_page(p, products):
         + ("Add to cart" if single or len(sizes(p)) < 2 else "Choose a size") + "</button>"
         "</div>"
         '<p class="ivs-hint" id="ivs-hint" role="status" aria-live="polite"></p>'
-        '<p class="ivs-fine">Printed when you order. Shipping and any taxes are added at checkout.</p>'
+        '<p class="ivs-fine">Printed when you order, with shipping and any taxes added at checkout</p>'
         '<div class="ivs-desc">' + (p.get("description") or "") + "</div>"
         '<div class="ivs-accs">' + accordions(p) + "</div>"
         "</div>"
