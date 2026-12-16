@@ -244,6 +244,7 @@ html.ivs-locked{overflow:hidden;}
   /* a tablet keeps the picture and the choices side by side */
   .ivs-product-page{padding-top:32px;}
   .ivs-pdp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;}
+  .ivs-swatches{gap:4px;}
   .ivs-assure{gap:24px 32px;}
 }
 @media (max-width:700px){
@@ -271,7 +272,6 @@ html.ivs-locked{overflow:hidden;}
   .ivs-thumbs,.ivs-arrow{display:none;}
   .ivs-count:not([hidden]){position:absolute;right:16px;top:calc(100% + 20px);display:block;font-size:14px;line-height:20px;color:var(--ink-muted);font-variant-numeric:tabular-nums;}
   .ivs-buy{position:static;gap:20px;}
-  .ivs-swatches{gap:4px;}
   .ivs-more{margin-top:72px;}
   .ivs-more-head{padding-bottom:20px;}
   .ivs-more-head h2{font-size:24px;line-height:28px;}
