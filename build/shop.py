@@ -31,6 +31,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -74,6 +75,9 @@ I_PLUS = _icon("M5 12h14M12 5v14")
 # ---------- data ----------
 
 def _get(path, params=""):
+    # A fresh address each run: Fourthwall's API cache kept answering the build with a product list
+    # from before a product was made public (2026-12-16, the Lightning Polo), while browsers saw it.
+    params += "&_=%d" % int(time.time())
     req = urllib.request.Request(API + path + "?storefront_token=" + TOKEN + "&currency=" + CURRENCY + params,
                                  headers={"Accept": "application/json", "User-Agent": "innerverse-site-build"})
     with urllib.request.urlopen(req, timeout=30) as r:
