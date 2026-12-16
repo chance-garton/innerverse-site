@@ -74,27 +74,55 @@ I_PLUS = _icon("M5 12h14M12 5v14")
 
 # ---------- data ----------
 
+_n = [0]
+
+
 def _get(path, params=""):
-    # A fresh address each run: Fourthwall's API cache kept answering the build with a product list
-    # from before a product was made public (2026-12-16, the Lightning Polo), while browsers saw it.
-    params += "&_=%d" % int(time.time())
+    # A fresh address on every request. Fourthwall's API does not answer alike every time: on
+    # 2026-12-16 some answers left out the Lightning Polo for 15+ minutes after it was made public
+    # (builds got 15 products, browsers 16), so one answer is never trusted alone (see fetch_live).
+    _n[0] += 1
+    params += "&_=%d%03d" % (int(time.time()), _n[0])
     req = urllib.request.Request(API + path + "?storefront_token=" + TOKEN + "&currency=" + CURRENCY + params,
                                  headers={"Accept": "application/json", "User-Agent": "innerverse-site-build"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 
-def fetch_live():
-    """Every product in Fourthwall's built-in "all" collection, each one read in full."""
-    if not TOKEN:
-        return None
+def _list_once(size):
     found, pg = [], 0
     while True:
-        d = _get("/collections/all/products", "&size=50&page=%d" % pg)
+        d = _get("/collections/all/products", "&size=%d&page=%d" % (size, pg))
         found += d.get("results") or []
         if not (d.get("paging") or {}).get("hasNextPage"):
             break
         pg += 1
+    return found
+
+
+# Each read asks for a different page size: a cache that ignores the extra parameter above still
+# keeps these apart, so one stale stored answer cannot stand in for all of them.
+READ_SIZES = (50, 49, 48, 47)
+
+
+def fetch_live():
+    """Every product in Fourthwall's built-in "all" collection, each one read in full. The list is
+    read several times and every product any answer names is kept, so a product made public a few
+    minutes ago is not lost to an out-of-date answer. Order: the fullest answer's, with products it
+    lacks put first (new products lead Fourthwall's order)."""
+    if not TOKEN:
+        return None
+    answers = [_list_once(n) for n in READ_SIZES]
+    print("shop: the product list read %d times: %s products" % (len(answers), ", ".join(str(len(a)) for a in answers)))
+    base = max(answers, key=len)
+    have = {p["slug"] for p in base}
+    extra = []
+    for a in answers:
+        for p in a:
+            if p["slug"] not in have:
+                have.add(p["slug"])
+                extra.append(p)
+    found = extra + base
     full = []
     for p in found:
         try:
