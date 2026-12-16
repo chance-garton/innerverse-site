@@ -1,0 +1,60 @@
+/* Shop: the size guide's measurement table (build/shop.py guide_html) and the cart's
+   "You might also like" and Keep shopping (src/js/shop.js). */
+.ivs-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* the numbers of the chosen size, under the size buttons */
+.ivs-size-fit{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--ink-muted);font-variant-numeric:tabular-nums;}
+
+/* the guide */
+.ivs-guide{display:flex;flex-direction:column;gap:16px;}
+.ivs-guide-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.ivs-guide-fit{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-muted);}
+.ivs-units{display:inline-flex;flex:0 0 auto;padding:3px;border:1px solid var(--line);border-radius:var(--radius-pill);}
+.ivs-unit{min-width:44px;height:32px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-muted);font:600 13.5px/1 var(--font-sans);cursor:pointer;transition:background-color .18s ease,color .18s ease;}
+.ivs-unit:hover{color:var(--ink);}
+.ivs-unit.is-on{background:rgba(59,116,204,0.18);color:var(--ink);}
+.ivs-unit:focus-visible{outline:2px solid var(--lapis-lit);outline-offset:2px;}
+.ivs-chart-wrap{overflow-x:auto;margin:0 -2px;padding:0 2px;}
+.ivs-acc-body .ivs-chart{width:100%;margin:0;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;}
+.ivs-acc-body .ivs-chart th,.ivs-acc-body .ivs-chart td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;color:var(--ink);}
+.ivs-acc-body .ivs-chart th:first-child{text-align:left;}
+.ivs-acc-body .ivs-chart thead th{padding-top:4px;vertical-align:bottom;font-weight:600;font-size:13.5px;color:var(--ink-muted);}
+.ivs-acc-body .ivs-chart tbody th{font-weight:700;}
+.ivs-chart tbody tr{cursor:pointer;transition:background-color .15s ease;}
+.ivs-chart tbody tr:hover{background:rgba(143,181,240,0.06);}
+.ivs-chart tbody tr.is-on{background:rgba(59,116,204,0.16);}
+.ivs-chart tbody tr.is-on th{color:var(--lapis-lit);}
+.ivs-chart-k{display:inline-flex;align-items:center;gap:6px;}
+.ivs-chart-sub{display:block;font-weight:500;font-size:12px;line-height:1.2;color:var(--ink-muted);}
+.ivs-chart-l{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:rgba(143,181,240,0.18);color:var(--lapis-lit);font-weight:700;font-size:11px;line-height:1;}
+.ivs-chart[data-unit="in"] .ivs-cm,.ivs-chart[data-unit="cm"] .ivs-in{display:none;}
+.ivs-guide-how{display:grid;gap:14px;}
+.ivs-guide-how.has-pic{grid-template-columns:128px minmax(0,1fr);align-items:start;}
+.ivs-guide-how .ivs-guide-pic{width:128px;margin:0;}
+.ivs-guide-h{margin:0 0 6px!important;font-weight:600;color:var(--ink);}
+.ivs-acc-body .ivs-guide-how ul{gap:8px;}
+.ivs-acc-body .ivs-guide-how li{padding-left:0;}
+.ivs-acc-body .ivs-guide-how li::before{display:none;}
+.ivs-guide-how li strong{display:inline-flex;align-items:center;gap:6px;margin-right:4px;}
+.ivs-guide-tip{margin:0!important;padding:12px 14px;border-radius:var(--radius-md);background:rgba(143,181,240,0.07);font-size:14px;line-height:1.55;}
+
+/* the cart: more to look at, and Keep shopping */
+.ivs-also{padding:20px 0 8px;border-top:1px solid var(--line);}
+.ivs-line + .ivs-also{margin-top:0;}
+.ivs-also-h{margin:0 0 12px!important;font-weight:600;font-size:15px;color:var(--ink);}
+#ivs-drawer .ivs-also-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.ivs-also-item{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;}
+.ivs-also-pic{display:block;aspect-ratio:3/4;border-radius:var(--radius-md);overflow:hidden;background:var(--tile-flat,#E9EDF3);}
+.ivs-also-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease;}
+.ivs-also-name{font-weight:600;font-size:13px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.ivs-also-price{font-size:12.5px;line-height:1.3;color:var(--ink-muted);}
+.ivs-also-item:hover .ivs-also-name{color:var(--lapis-lit);}
+.ivs-also-item:focus-visible{outline:2px solid var(--lapis-lit);outline-offset:3px;border-radius:var(--radius-md);}
+@media (hover:hover){.ivs-also-item:hover .ivs-also-pic img{transform:scale(1.03);}}
+.ivs-panel-foot .ivs-keep{margin-top:0;}
+@media (max-width:700px){
+  .ivs-guide-how.has-pic{grid-template-columns:96px minmax(0,1fr);}
+  .ivs-guide-how .ivs-guide-pic{width:96px;}
+  .ivs-acc-body .ivs-chart th,.ivs-acc-body .ivs-chart td{padding:9px 6px;}
+}
+@media (prefers-reduced-motion:reduce){.ivs-also-pic img{transition:none;}}

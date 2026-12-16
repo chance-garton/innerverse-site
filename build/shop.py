@@ -32,6 +32,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -155,16 +156,115 @@ def fetch_live():
             else:
                 print("shop: %s: its own page was out of date (%s), used the list's newer copy (%s)" % (s, _when(d), _when(best)),
                       file=sys.stderr)
+            if not best.get("sizeGuide") and d.get("sizeGuide"):
+                best = dict(best, sizeGuide=d["sizeGuide"])  # list copies carry no size guide
         except Exception:  # noqa: BLE001  (a product whose page cannot be read keeps its list copy)
             pass
         full.append(best)
-    return [normalize(p) for p in full if usable(p)]
+    return add_charts([normalize(p) for p in full if usable(p)])
 
 
 def fetch_last_live():
     req = urllib.request.Request(LIVE_ORIGIN + "/shop-data.json", headers={"User-Agent": "innerverse-site-build"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r).get("products") or []
+
+
+# ---------- size charts ----------
+# The Storefront API gives a product's size guide as text and a picture only. The numbers (each
+# size's chest, length and sleeve, in inches and cm) are on the product's page in Fourthwall's own
+# shop, in <script data-size-guide="json">, so the build reads them from there.
+
+def _chart_rows(slug):
+    req = urllib.request.Request("https://" + SHOP_DOMAIN + "/products/" + urllib.parse.quote(slug),
+                                 headers={"Accept": "text/html", "User-Agent": "Mozilla/5.0 (compatible; innerverse-site-build)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        page = r.read().decode("utf-8", "replace")
+    m = re.search(r'<script data-size-guide="json">(.*?)</script>', page, re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def _measure(text):
+    t = re.sub(r"[^a-z]", " ", (text or "").lower())
+    if "sleeve" in t:
+        return "sleeve"
+    if "chest" in t or "width" in t or "bust" in t:
+        return "chest"
+    if "length" in t:
+        return "length"
+    if "waist" in t:
+        return "waist"
+    if "hip" in t:
+        return "hips"
+    return ""
+
+
+def _letters(desc):
+    """{"A": "chest", ...} from the guide's text ("A - 1/2 chest width", "<h6>B Width</h6>")."""
+    out = {}
+    text = re.sub(r"<[^>]+>", "", re.sub(r"</?(p|h\d|li|ul|ol|div)\b[^>]*>|<br\s*/?>", "\n", desc or ""))
+    for line in text.split("\n"):
+        line = _html.unescape(line).replace("\xa0", " ").strip()
+        m = re.match(r"^([A-F])\s*[-:.)]?\s+(.{2,30})$", line)
+        if m and _measure(m.group(2)) and m.group(1) not in out:
+            out[m.group(1)] = _measure(m.group(2))
+    return out
+
+
+ORDER = ["chest", "length", "sleeve", "waist", "hips"]
+
+
+def chart(rows, desc):
+    """Fourthwall's rows ([{"label": "S", "A": {"in": "18.9", "cm": "48.0"}, ...}]) in the site's
+    shape: {"cols": [{"k": "chest", "l": "A"}, ...], "rows": [["S", [in...], [cm...]], ...]}."""
+    if not rows or not isinstance(rows, list):
+        return None
+    keys = [k for k in rows[0] if k != "label"]
+    letters = _letters(desc)
+    cols = []
+    for k in keys:
+        kind = letters.get(k) or _measure(k)
+        if not kind or any(c["k"] == kind for c in cols):
+            return None  # a column we cannot name: show Fourthwall's own guide instead
+        letter = k if len(k) == 1 else next((L for L, v in letters.items() if v == kind), "")
+        cols.append({"k": kind, "l": letter, "src": k})
+    cols.sort(key=lambda c: ORDER.index(c["k"]))
+    out = []
+    for r in rows:
+        try:
+            ins = [round(float(r[c["src"]]["in"]), 2) for c in cols]
+            cms = [round(float(r[c["src"]]["cm"]), 1) for c in cols]
+        except (KeyError, TypeError, ValueError):
+            return None
+        out.append([str(r.get("label") or ""), ins, cms])
+    return {"cols": [{"k": c["k"], "l": c["l"]} for c in cols], "rows": out}
+
+
+def add_charts(products):
+    """Each product with more than one size gets its measurement table. If Fourthwall's page cannot be
+    read, the table from the live site's last build is kept."""
+    last = None
+    for p in products:
+        if len(sizes(p)) < 2:
+            continue
+        found = None
+        try:
+            found = chart(_chart_rows(p["slug"]), (p.get("sizeGuide") or {}).get("html"))
+        except Exception as e:  # noqa: BLE001
+            print("shop: %s: no size chart from Fourthwall's page (%s)" % (p["slug"], e), file=sys.stderr)
+        if found is None:
+            if last is None:
+                try:
+                    last = {q["slug"]: q for q in fetch_last_live()}
+                except Exception:  # noqa: BLE001
+                    last = {}
+            found = ((last.get(p["slug"]) or {}).get("sizeGuide") or {}).get("chart")
+        if found:
+            p["sizeGuide"] = dict(p.get("sizeGuide") or {"picture": "", "html": ""}, chart=found)
+    print("shop: size charts for %d of %d products with sizes" % (
+        sum(1 for p in products if (p.get("sizeGuide") or {}).get("chart")), sum(1 for p in products if len(sizes(p)) > 1)),
+        file=sys.stderr)
+    return products
 
 
 def load_products():
@@ -437,8 +537,23 @@ def drawer():
         '<p class="ivs-fine">Shipping and any taxes are added at checkout.</p>'
         '<button type="button" class="ivs-btn ivs-btn-primary ivs-btn-wide" id="ivs-checkout">Check out</button>'
         '<p class="ivs-error" id="ivs-error" role="alert"></p>'
+        '<a class="ivs-btn ivs-btn-secondary ivs-btn-wide ivs-keep" href="' + esc(url("/shop")) + '" data-keep>Keep shopping</a>'
         "</footer></aside></div>"
     )
+
+
+ALSO = []  # filled by build(): what the cart can suggest next (shop.js picks three)
+
+
+def also_item(p):
+    nums = color_pictures(p)
+    src = p["images"][nums[0]] if nums else ""
+    return {"s": p["slug"], "n": _html.unescape(p["name"]), "b": brand(p), "g": group(p), "p": price_label(p),
+            "k": pic_key(src) if src else "", "o": src}
+
+
+def also_data():
+    return ('<script type="application/json" id="ivs-also-data">' + json_ld(ALSO) + "</script>") if ALSO else ""
 
 
 def config():
@@ -463,7 +578,7 @@ def shell(title, desc, canonical, image, body, ld=None):
                       '<meta name="twitter:image" content="' + esc(image) + '"><meta name="twitter:card"', 1)
     if not PUBLIC:
         h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', h)
-    return page(h, nav("shop", bag=True) + body + drawer() + config() + footer(), cls,
+    return page(h, nav("shop", bag=True) + body + drawer() + also_data() + config() + footer(), cls,
                 scripts=("/assets/site.js", "/assets/shop.js"))
 
 
@@ -556,16 +671,95 @@ def options_html(p):
         out += ('<div class="ivs-opt" id="ivs-sizes"><p class="ivs-opt-label"><span class="ivs-opt-k">Size</span> <span class="ivs-opt-v" id="ivs-size-name"></span>'
                 + guide + '</p><div class="ivs-sizes" role="group" aria-label="Size">'
                 + "".join('<button type="button" class="ivs-size" data-size="' + esc(s) + '" aria-pressed="false">' + esc(s) + "</button>" for s in ss)
-                + "</div></div>")
+                + "</div>" + ('<p class="ivs-size-fit" id="ivs-size-fit" aria-live="polite" hidden></p>'
+                              if (p.get("sizeGuide") or {}).get("chart") else "") + "</div>")
     elif ss:
         out += '<p class="ivs-opt-one"><span class="ivs-opt-k">Size</span> ' + esc(ss[0]) + "</p>"
     return out
 
 
+# ---------- the size guide ----------
+
+LABELS = {"chest": ("Chest", "laid flat"), "length": ("Length", ""), "sleeve": ("Sleeve", ""),
+          "waist": ("Waist", "laid flat"), "hips": ("Hips", "laid flat")}
+HOW = {
+    "chest": "Lay it flat and measure straight across, just below the arms.",
+    "length": "From the top of the shoulder, beside the collar, down to the hem.",
+    "sleeve": "From the shoulder seam down to the end of the sleeve.",
+    "waist": "Lay it flat and measure straight across the waistband.",
+    "hips": "Lay it flat and measure across the widest part.",
+}
+QUARTERS = {0: "", 1: "\u00bc", 2: "\u00bd", 3: "\u00be"}
+
+
+def inches(v):
+    q = int(round(v * 4))
+    return (str(q // 4) if q // 4 or not q % 4 else "") + QUARTERS[q % 4]
+
+
+def fit_note(p):
+    words = re.sub(r"<[^>]+>", " ", " ".join(x["html"] for x in p.get("info") or [])).lower()
+    m = re.search(r"\b(relaxed|slim|regular|classic|oversized|athletic|standard)\s+fit\b", words)
+    bits = []
+    if m:
+        bits.append("<strong>" + m.group(1).capitalize() + " fit</strong>")
+    if re.search(r"\bunisex\b", words):
+        bits.append("unisex sizing" if bits else "<strong>Unisex sizing</strong>")
+    note = ", ".join(bits) + "." if bits else ""
+    if m and m.group(1) == "slim":
+        note += " Between sizes? Take the bigger one."
+    return note
+
+
+def guide_html(p):
+    sg = p["sizeGuide"]
+    ch = sg["chart"]
+    cols = ch["cols"]
+    pic = sg.get("picture")
+    lettered = bool(pic) and all(c["l"] for c in cols)
+
+    def badge(c):
+        return '<span class="ivs-chart-l" aria-hidden="true">' + esc(c["l"]) + "</span>" if lettered else ""
+
+    head = ('<tr><th scope="col">Size</th>' + "".join(
+        '<th scope="col" data-k="' + c["k"] + '"><span class="ivs-chart-k">' + badge(c) + LABELS[c["k"]][0] + "</span>"
+        + ('<span class="ivs-chart-sub">' + LABELS[c["k"]][1] + "</span>" if LABELS[c["k"]][1] else "") + "</th>"
+        for c in cols) + "</tr>")
+    rows = "".join(
+        '<tr data-size="' + esc(size) + '"><th scope="row">' + esc(size) + "</th>" + "".join(
+            '<td data-k="' + c["k"] + '"><span class="ivs-in">' + inches(i) + '</span><span class="ivs-cm">' + str(int(round(m))) + "</span></td>"
+            for c, i, m in zip(cols, ins, cms)) + "</tr>"
+        for size, ins, cms in ch["rows"])
+    vary = re.search(r"up to (\d)\s*(?:\"|\u2033|inch|in\b)", re.sub(r"<[^>]+>", " ", _html.unescape(sg.get("html") or "")))
+    n = int(vary.group(1)) if vary else 2
+    fit = fit_note(p)
+    return (
+        '<div class="ivs-guide">'
+        '<div class="ivs-guide-top">' + ('<p class="ivs-guide-fit">' + fit + "</p>" if fit else "<span></span>")
+        + '<div class="ivs-units" role="group" aria-label="Units">'
+        '<button type="button" class="ivs-unit is-on" data-unit="in" aria-pressed="true">in</button>'
+        '<button type="button" class="ivs-unit" data-unit="cm" aria-pressed="false">cm</button></div></div>'
+        '<div class="ivs-chart-wrap"><table class="ivs-chart" data-unit="in">'
+        '<caption class="ivs-vh">Measurements of the ' + esc(_html.unescape(p["name"])) + " by size</caption>"
+        "<thead>" + head + "</thead><tbody>" + rows + "</tbody></table></div>"
+        '<div class="ivs-guide-how' + (" has-pic" if lettered else "") + '">'
+        + (img(pic, None, 480, "ivs-guide-pic", "Where each measurement is taken", "160px", upto=480) if lettered else "")
+        + '<div><p class="ivs-guide-h">How to measure</p><ul>' + "".join(
+            "<li><strong>" + badge(c) + LABELS[c["k"]][0] + "</strong> " + HOW[c["k"]] + "</li>" for c in cols)
+        + "</ul></div></div>"
+        '<p class="ivs-guide-tip">The easy way to choose: measure a top that fits you well the same way, then pick the size with the '
+        "closest numbers. Each piece can differ by up to " + str(n) + " in (" + str(int(round(n * 2.54))) + " cm), and because it is "
+        "made to order, it can't be returned for a different size.</p>"
+        "</div>"
+    )
+
+
 def accordions(p):
     items = []
     sg = p.get("sizeGuide")
-    if sg:
+    if sg and sg.get("chart"):
+        items.append(("ivs-acc-guide", "Size guide", guide_html(p)))
+    elif sg:
         pic = sg.get("picture")
         body = ((img(pic, None, 800, "ivs-guide-pic", "Size chart for " + p["name"], "(max-width: 700px) 92vw, 520px", upto=1200) if pic else "")
                 + (sg.get("html") or ""))
@@ -637,6 +831,7 @@ def build(out_dir):
     srcs = [s for p in products for s in p["images"]] + [(p.get("sizeGuide") or {}).get("picture") for p in products]
     PICS.clear()
     PICS.update({k: v for k, v in pics.prepare(srcs, out_dir, url).items() if v})
+    ALSO[:] = [also_item(p) for p in products if p["variants"] and available(p)]
     out = {}
     lst = list_page(products)
     out["shop.html"] = lst
