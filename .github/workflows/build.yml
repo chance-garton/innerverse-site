@@ -28,6 +28,9 @@ jobs:
   # removed 2026-11-10.)
   cloudflare:
     runs-on: ubuntu-24.04
+    env:
+      # Fourthwall Storefront key for the shop pages (public, read-only; a repo variable, not a secret).
+      IV_SHOP_TOKEN: ${{ vars.IV_SHOP_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Get the episode data
@@ -45,7 +48,10 @@ jobs:
           echo "skip=false" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "schedule" ]; then
             LIVE=$(curl -fsS https://www.innerversepodcast.com/build-report.json || true)
-            if echo "$LIVE" | grep -q "\"siteCommit\": \"$SITE\"" && echo "$LIVE" | grep -q "\"dataCommit\": \"$DATA\""; then
+            # The shop's products live in Fourthwall, not in either repo: a change there also needs a build.
+            SHOP=$(python3 build/shop.py --hash || true)
+            if echo "$LIVE" | grep -q "\"siteCommit\": \"$SITE\"" && echo "$LIVE" | grep -q "\"dataCommit\": \"$DATA\"" \
+               && { [ -z "$SHOP" ] || echo "$LIVE" | grep -q "\"shopHash\": \"$SHOP\""; }; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
               echo "Nothing new in either repo since the live build; stopping."
             fi
@@ -54,6 +60,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Picture tools for the shop
+        if: steps.chk.outputs.skip != 'true'
+        run: pip install --disable-pip-version-check "pillow==11.*"
+      # The shop's pictures are fetched from Fourthwall once and kept here between builds (build/shop_pictures.py).
+      - name: Keep the shop pictures between builds
+        if: steps.chk.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/shop-pictures
+          key: shop-pictures-${{ github.run_id }}
+          restore-keys: shop-pictures-
       - name: Build
         if: steps.chk.outputs.skip != 'true'
         env:

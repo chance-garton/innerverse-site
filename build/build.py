@@ -106,6 +106,7 @@ import reels  # noqa: E402
 import links  # noqa: E402
 import library  # noqa: E402
 import player  # noqa: E402
+import shop  # noqa: E402
 
 
 def write(rel, text):
@@ -293,6 +294,11 @@ def main():
                    (common.LIVE_ORIGIN + "/music", ""), (common.LIVE_ORIGIN + "/reels", ""), (common.LIVE_ORIGIN + "/links", ""),
                    (common.LIVE_ORIGIN + "/about", ""), (common.LIVE_ORIGIN + "/biofield-tuning", ""),
                    (common.LIVE_ORIGIN + "/contact", ""), (common.LIVE_ORIGIN + "/support", "")]
+    # The shop (build/shop.py, rebuilt 2026-12-16): on the site but unlinked and out of search until Chance's go.
+    shop_files, shop_report = shop.build(OUT)
+    for rel, text in shop_files.items():
+        write(rel, text)
+    sitemap += shop.sitemap_entries()
     write("llms.txt", llms_txt(newest))
 
     write("robots.txt", ("User-agent: *\nDisallow: /\n" if common.NOINDEX else
@@ -314,7 +320,7 @@ def main():
                       "  Content-Security-Policy: frame-ancestors 'self' https://circle.innerversepodcast.com\n"
                       "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n"
                       "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n"
-                      + biofield_anatomy.headers() + library.headers() + player.headers())
+                      + biofield_anatomy.headers() + library.headers() + player.headers() + shop.headers())
     # A real not-found page: Cloudflare Pages serves it with a 404 status for any address
     # that has no page and no redirect.
     write("404.html", hand.not_found())
@@ -331,6 +337,9 @@ def main():
               "siteCommit": os.environ.get("IV_SITE_SHA", ""), "dataCommit": os.environ.get("IV_DATA_SHA", "")}
     report["music"] = music_report
     report["reels"] = reels_report
+    report["shop"] = {k: v for k, v in shop_report.items() if k != "shopHash"}
+    # The hourly build compares this with the Storefront API's answer and runs when the products changed.
+    report["shopHash"] = shop_report.get("shopHash", "")
     write("build-report.json", json.dumps(report, indent=1))
     print(json.dumps(report))
 
