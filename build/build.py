@@ -13,7 +13,7 @@ Environment:
     IV_DATA_DIR       path to a checkout of chance-garton/innerverse-data
     IV_BASE           "" for the real domain, "/innerverse-site" for the test address
     IV_NOINDEX=1      tell search engines to stay away (the test address)
-    IV_ASSET_VERSION  cache-buster for site.css and the scripts
+    IV_ASSET_VERSION  names the folder (/assets/v/<version>/) the pages load site.css and the scripts from
 """
 
 import datetime
@@ -117,9 +117,16 @@ def write(rel, text):
 
 def build_assets():
     css = "".join(open(p, encoding="utf-8").read() + "\n" for p in sorted(glob.glob(os.path.join(ROOT, "src", "css", "*.css"))))
+    # The pages load the stylesheet and scripts from a folder named for this build's version (common.asset);
+    # the copies at the old addresses stay for anything outside these pages that still asks for them.
+    ver = "assets/v/" + common.ASSET_VERSION + "/"
     write("assets/site.css", css)
+    # The font addresses in 00-fonts.css are relative to the stylesheet, so the versioned copy points at /assets/fonts.
+    write(ver + "site.css", css.replace('url("fonts/', 'url("' + common.url("/assets/fonts/")))
     for p in glob.glob(os.path.join(ROOT, "src", "js", "*.js")):
-        write("assets/" + os.path.basename(p), open(p, encoding="utf-8").read())
+        text = open(p, encoding="utf-8").read()
+        write("assets/" + os.path.basename(p), text)
+        write(ver + os.path.basename(p), text)
     # Fonts served from the site (src/fonts, declared in src/css/00-fonts.css).
     for p in glob.glob(os.path.join(ROOT, "src", "fonts", "*.woff2")):
         dest = os.path.join(OUT, "assets", "fonts", os.path.basename(p))
@@ -139,7 +146,9 @@ def build_assets():
         common.EXTRA_PATH = common.url("/assets/" + name)
     # The image lookup window.ivImg reads (image move, stage 3): one small
     # cached file instead of the whole map in every page.
-    write("assets/img-map.js", "window.IV_IMG_T=" + json.dumps(common.image_table()) + ";\n")
+    img_map = "window.IV_IMG_T=" + json.dumps(common.image_table()) + ";\n"
+    write("assets/img-map.js", img_map)
+    write(ver + "img-map.js", img_map)
 
 
 def episode_file(slug):

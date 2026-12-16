@@ -24,6 +24,15 @@ BASE = os.environ.get("IV_BASE", "").rstrip("/")
 NOINDEX = os.environ.get("IV_NOINDEX", "") == "1"
 # Bumped by the build so a changed stylesheet or script is never served stale.
 ASSET_VERSION = os.environ.get("IV_ASSET_VERSION", "dev")
+
+
+def asset(path):
+    """The address of the stylesheet or a script for this build: /assets/v/<version>/<name>.
+    2026-12-16: the version used to ride in a query string (site.css?v=...), which Cloudflare Pages ignores.
+    A request made in the seconds before a publish finished got the OLD file, and Cloudflare kept it under
+    the new address for a year, so visitors saw new pages with the old stylesheet. A new folder per version
+    cannot be served early: until the publish lands it does not exist, and missing files are never cached."""
+    return url("/assets/v/" + ASSET_VERSION + "/" + path.rsplit("/", 1)[-1])
 EXTRA_PATH = ""  # set by build.py to the site's own copy of the search text, empty when there is none
 
 
@@ -419,7 +428,7 @@ def head(title, description, canonical, image="", og_type="website", html_class=
         '<link rel="icon" href="' + esc(iv_img(LOGO_URL, 100)) + '">',
         FONTS,
         FONT_IW if inner_whirled else "",
-        '<link rel="stylesheet" href="' + url("/assets/site.css") + "?v=" + ASSET_VERSION + '">',
+        '<link rel="stylesheet" href="' + asset("/assets/site.css") + '">',
         HEAD_SCRIPT % (json.dumps(IMAGE_BASE), json.dumps(BASE), json.dumps(EXTRA_PATH), json.dumps(pending_premieres())),
         ANALYTICS if not NOINDEX else "",
         extra,
@@ -435,7 +444,7 @@ def page(head_html, body_html, html_class="", scripts=()):
         if "/assets/site.js" in scripts and "/assets/listen.js" not in scripts:
             i = scripts.index("/assets/site.js") + 1
             scripts = scripts[:i] + ("/assets/listen.js",) + scripts[i:]
-    tags = "".join('<script src="' + url(s) + "?v=" + ASSET_VERSION + '" defer></script>' for s in scripts)
+    tags = "".join('<script src="' + asset(s) + '" defer></script>' for s in scripts)
     return (
         "<!doctype html>\n"
         '<html lang="en"' + (' class="' + html_class + '"' if html_class else "") + ">"
