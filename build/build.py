@@ -56,6 +56,7 @@ def llms_txt(newest):
         "- [Episodes](" + o + "/episodes): the full free archive, searchable by topic, show and guest",
         "- [InnerVerse Music](" + o + "/music): original songs made for InnerVerse episodes, free to play",
         "- [Reels](" + o + "/reels): short clips from the show, each linked to its full episode",
+        "- [Shop](" + o + "/shop): official InnerVerse and Inner Whirled merch, printed to order",
         "- [About](" + o + "/about): Chance Garton and the history of the show",
         "- [InnerVerse Plus+](" + o + "/plus): the members' archive with full-length and bonus episodes",
         "- [Biofield Tuning](" + o + "/biofield-tuning): remote sound healing sessions with Chance Garton over Zoom",
@@ -104,6 +105,7 @@ import biofield_anatomy  # noqa: E402
 import music  # noqa: E402
 import reels  # noqa: E402
 import links  # noqa: E402
+import shop  # noqa: E402
 import library  # noqa: E402
 import player  # noqa: E402
 
@@ -263,6 +265,10 @@ def main():
     lk = links.build(list(index.values()), plus_eps)
     write("links.html", lk)
     write("links/index.html", lk)
+    # The shop (build/shop.py, 2026-12-16): the Fourthwall merch on our own pages; checkout stays on Fourthwall.
+    shop_pages, shop_paths, shop_report = shop.build()
+    for rel, h in shop_pages:
+        write(rel, h)
     # My library (build/library.py): a Plus+ member's own page. Never listed and not in the sitemap.
     lb = library.build(list(index.values()))
     write("library.html", lb)
@@ -282,6 +288,7 @@ def main():
     sitemap[:0] = [(common.LIVE_ORIGIN + "/", newest_date), (common.LIVE_ORIGIN + "/episodes", newest_date),
                    (common.LIVE_ORIGIN + "/plus", newest_date),
                    (common.LIVE_ORIGIN + "/music", ""), (common.LIVE_ORIGIN + "/reels", ""), (common.LIVE_ORIGIN + "/links", ""),
+                   ] + [(common.LIVE_ORIGIN + p, "") for p in shop_paths] + [
                    (common.LIVE_ORIGIN + "/about", ""), (common.LIVE_ORIGIN + "/biofield-tuning", ""),
                    (common.LIVE_ORIGIN + "/contact", ""), (common.LIVE_ORIGIN + "/support", "")]
     write("llms.txt", llms_txt(newest))
@@ -322,6 +329,9 @@ def main():
               "siteCommit": os.environ.get("IV_SITE_SHA", ""), "dataCommit": os.environ.get("IV_DATA_SHA", "")}
     report["music"] = music_report
     report["reels"] = reels_report
+    report["shop"] = shop_report
+    # The hourly build also runs when the shop's products change (build.yml compares this with the live API).
+    report["shopHash"] = shop_report["hash"]
     write("build-report.json", json.dumps(report, indent=1))
     print(json.dumps(report))
 
