@@ -1,0 +1,4 @@
+/* Shop: the tile behind product photos. Chance made the first two photos of the clothing cut-outs
+   (2026-12-16), and the other mockups were cut-outs already, so they sit on the site's own navy instead
+   of the light "studio" tile in 52-shop.css, which showed through them as a grey that looked unfinished. */
+.ivs,#ivs-drawer{--tile:radial-gradient(120% 85% at 50% 30%,#2A3A5C 0%,#1A2540 58%,#121B30 100%);--tile-flat:#1C2742;}
