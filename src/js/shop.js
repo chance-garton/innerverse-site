@@ -385,7 +385,7 @@
     var found = null;
     cart.items.forEach(function (i) { if (i.v === v.id) found = i; });
     if (found) found.q = Math.min(20, found.q + q);
-    else cart.items.push({ v: v.id, q: q, s: P.slug, n: P.name, o: opt, p: Number(v.price) || 0,
+    else cart.items.unshift({ v: v.id, q: q, s: P.slug, n: P.name, o: opt, p: Number(v.price) || 0,
       img: n0 != null ? picSrc(P.keys[n0], P.images[n0], 240) : '' });
     save();
     openCart((q > 1 ? 'Added ' + q + ' to your cart: ' : 'Added to your cart: ') + P.name + (opt ? ' (' + opt + ')' : ''));

@@ -205,13 +205,17 @@ html.ivs-locked,html.ivs-locked body{overflow:hidden;}
 #iv-nav .iv-nav-bag-n[hidden]{display:none;}
 @media (max-width:700px){#iv-nav.iv-nav-v2 .iv-nav-bag{width:36px;height:36px;}}
 /* The bag makes the header's right side about 46px wider, and a visitor's bar of eight links had only 22px
-   to spare at 1101px and 30px from 1681px up. With the bag the links sit a little closer at those widths;
-   measured from 1101 to 2560px, visitor and member, nothing comes closer than 16px. */
+   to spare at 1101px and 30px from 1681px up (15px at 1101 in Chrome on Windows). With the bag the links sit
+   a little closer at those widths; measured on a test deployment from 1101 to 2560px, visitor and member, the
+   gaps either side of the links stay at or above the other pages' own narrowest. */
 @media (min-width:1101px) and (max-width:1240px){
   #iv-nav.iv-nav-v2.iv-nav-has-bag .iv-nav-center{gap:14px;}
   #iv-nav.iv-nav-v2.iv-nav-has-bag .iv-nav-center .iv-nav-link{letter-spacing:1px;}
 }
+@media (min-width:1441px) and (max-width:1680px){#iv-nav.iv-nav-v2.iv-nav-has-bag .iv-nav-center{gap:22px;}}
 @media (min-width:1681px){#iv-nav.iv-nav-v2.iv-nav-has-bag .iv-nav-center{gap:24px;}}
+/* the bag sits a little closer to search: both are 38px circles round a 20px icon */
+@media (min-width:1101px){#iv-nav.iv-nav-v2 .iv-nav-actions .iv-nav-bag{margin-left:-8px;}}
 
 /* ---- narrower screens ---- */
 @media (max-width:1200px){
