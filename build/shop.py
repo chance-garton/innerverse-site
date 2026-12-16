@@ -58,13 +58,6 @@ GROUPS = [
     ("home", "Home and desk", r"\b(desk mat|mat|canvas|print|poster|sticker|blanket|pillow|journal|notebook)\b"),
 ]
 
-# The brand tabs above the pills: a product whose name (or address) says "Inner Whirled" is Inner Whirled
-# merch, and everything else is InnerVerse. Fourthwall has no brand field, so the name decides.
-BRANDS = [
-    ("innerverse", "InnerVerse"),
-    ("inner-whirled", "Inner Whirled"),
-]
-
 I_BAG = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.3a1.6 1.6 0 0 1-1.6 1.4H8.2a1.6 1.6 0 0 1-1.6-1.4z"></path>'
          '<path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"></path></svg>')
@@ -345,6 +338,14 @@ def group(p):
         if re.search(rx, n):
             return key
     return "more"
+
+
+# The brand tabs above the pills: a product whose name (or address) says "Inner Whirled" is Inner Whirled
+# merch, and everything else is InnerVerse. Fourthwall has no brand field, so the name decides.
+BRANDS = [
+    ("innerverse", "InnerVerse"),
+    ("inner-whirled", "Inner Whirled"),
+]
 
 
 def brand(p):
