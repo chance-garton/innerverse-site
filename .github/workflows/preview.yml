@@ -1,0 +1,79 @@
+name: Preview a branch on its test address
+
+# Added 2026-12-16 so a change can be checked on a real Cloudflare deployment before it goes live.
+# A push to any branch other than main whose newest commit message contains [preview] builds the site
+# the way build.yml does and publishes it to that branch's own test address,
+# https://<branch>.innerverse-site.pages.dev (for example claude-shop-redo.innerverse-site.pages.dev).
+# Test addresses are kept out of search (IV_NOINDEX and the pages.dev rule in _headers), and nothing on
+# www.innerversepodcast.com changes. The shop's data and pictures are kept for a day as a run artifact
+# ("shop-check") so a session can look at exactly what was built.
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: contains(github.event.head_commit.message, '[preview]')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the episode data
+        uses: actions/checkout@v4
+        with:
+          repository: chance-garton/innerverse-data
+          path: innerverse-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Picture tools for the shop
+        run: pip install --disable-pip-version-check "pillow==11.*"
+      - name: Keep the shop pictures between builds
+        uses: actions/cache@v4
+        with:
+          path: .cache/shop-pictures
+          key: shop-pictures-${{ github.run_id }}
+          restore-keys: shop-pictures-
+      - name: Build
+        env:
+          IV_SITE_SHA: ${{ github.sha }}
+          IV_DATA_DIR: innerverse-data
+          IV_BASE: ""
+          IV_NOINDEX: "1"
+          IV_SHOP_TOKEN: ${{ vars.IV_SHOP_TOKEN }}
+        run: python build/build.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Draw the homepage and the archive
+        env:
+          IV_DATA_DIR: innerverse-data
+          IV_BASE: ""
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node tools/prerender.js
+      - name: Keep the shop data and pictures for a day
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-check
+          path: |
+            dist/shop-data.json
+            .cache/shop-pictures/
+          retention-days: 1
+          if-no-files-found: ignore
+          include-hidden-files: true
+      - name: Publish to the branch's test address
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          B=$(printf '%s' "$GITHUB_REF_NAME" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]/-/g' | cut -c1-28 | sed 's/-*$//')
+          echo "Test address: https://$B.innerverse-site.pages.dev"
+          npx --yes wrangler@3 pages deploy dist --project-name innerverse-site --branch "$B" --commit-dirty=true

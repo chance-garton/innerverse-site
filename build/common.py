@@ -24,6 +24,15 @@ BASE = os.environ.get("IV_BASE", "").rstrip("/")
 NOINDEX = os.environ.get("IV_NOINDEX", "") == "1"
 # Bumped by the build so a changed stylesheet or script is never served stale.
 ASSET_VERSION = os.environ.get("IV_ASSET_VERSION", "dev")
+
+
+def asset(path):
+    """The address of the stylesheet or a script for this build: /assets/v/<version>/<name>.
+    2026-12-16: the version used to ride in a query string (site.css?v=...), which Cloudflare Pages ignores.
+    A request made in the seconds before a publish finished got the OLD file, and Cloudflare kept it under
+    the new address for a year, so visitors saw new pages with the old stylesheet. A new folder per version
+    cannot be served early: until the publish lands it does not exist, and missing files are never cached."""
+    return url("/assets/v/" + ASSET_VERSION + "/" + path.rsplit("/", 1)[-1])
 EXTRA_PATH = ""  # set by build.py to the site's own copy of the search text, empty when there is none
 
 
@@ -222,6 +231,16 @@ def _search():
     return '<a href="' + esc(url("/episodes")) + '" class="iv-nav-search" role="button" aria-label="Search episodes" aria-expanded="false" aria-controls="iv-nav-sp">' + ICON_SEARCH + "</a>"
 
 
+# The shop's bag (2026-12-16): opens the cart. Shown on the shop's own pages until Chance's go (build/shop.py PUBLIC).
+ICON_BAG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.3a1.6 1.6 0 0 1-1.6 1.4H8.2a1.6 1.6 0 0 1-1.6-1.4z"></path><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"></path></svg>'
+
+
+def _bag():
+    # A plain link to the shop until shop.js turns it into the cart button.
+    return ('<a href="' + esc(url("/shop")) + '" class="iv-nav-bag" id="iv-nav-bag" role="button" aria-label="Cart" aria-controls="ivs-drawer">'
+            + ICON_BAG + '<span class="iv-nav-bag-n" id="iv-nav-bag-n" hidden></span></a>')
+
+
 def _search_panel():
     return (
         '<div class="iv-nav-sp" id="iv-nav-sp" hidden><div class="iv-nav-sp-box" role="search">'
@@ -238,7 +257,7 @@ def _search_panel():
 NAV_LOGO = url("/assets/logo-nav-128.webp")
 
 
-def nav(active="", inner_whirled=False, vibe_rant=False):
+def nav(active="", inner_whirled=False, vibe_rant=False, bag=False):
     if vibe_rant:
         # 2026-11-05 (Chance): Vibe Rant pages keep the InnerVerse colours and
         # mark, with the Vibe Rant wordmark in place of the word INNERVERSE.
@@ -259,11 +278,11 @@ def nav(active="", inner_whirled=False, vibe_rant=False):
     links = "".join(_link(k, l, h, m, w, active) for k, l, h, m, w in NAV_LINKS)
     join = '<a href="' + esc(url("/plus")) + '" class="iv-nav-join">Join Plus+</a>'
     return (
-        '<div id="iv-nav" class="iv-nav-v2"><div class="iv-nav-inner">'
+        '<div id="iv-nav" class="iv-nav-v2' + (" iv-nav-has-bag" if bag else "") + '"><div class="iv-nav-inner">'
         '<a href="' + esc(url("/")) + '" class="iv-nav-brand" aria-label="InnerVerse Podcast home">' + brand + "</a>"
         '<nav class="iv-nav-side iv-nav-center" aria-label="Main">' + links + "</nav>"
         '<div class="iv-nav-actions">'
-        + _search() + _login() + join +
+        + _search() + (_bag() if bag else "") + _login() + join +
         '<button class="iv-nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>'
         "</div></div>"
         + _search_panel() +
@@ -419,7 +438,7 @@ def head(title, description, canonical, image="", og_type="website", html_class=
         '<link rel="icon" href="' + esc(iv_img(LOGO_URL, 100)) + '">',
         FONTS,
         FONT_IW if inner_whirled else "",
-        '<link rel="stylesheet" href="' + url("/assets/site.css") + "?v=" + ASSET_VERSION + '">',
+        '<link rel="stylesheet" href="' + asset("/assets/site.css") + '">',
         HEAD_SCRIPT % (json.dumps(IMAGE_BASE), json.dumps(BASE), json.dumps(EXTRA_PATH), json.dumps(pending_premieres())),
         ANALYTICS if not NOINDEX else "",
         extra,
@@ -435,7 +454,7 @@ def page(head_html, body_html, html_class="", scripts=()):
         if "/assets/site.js" in scripts and "/assets/listen.js" not in scripts:
             i = scripts.index("/assets/site.js") + 1
             scripts = scripts[:i] + ("/assets/listen.js",) + scripts[i:]
-    tags = "".join('<script src="' + url(s) + "?v=" + ASSET_VERSION + '" defer></script>' for s in scripts)
+    tags = "".join('<script src="' + asset(s) + '" defer></script>' for s in scripts)
     return (
         "<!doctype html>\n"
         '<html lang="en"' + (' class="' + html_class + '"' if html_class else "") + ">"

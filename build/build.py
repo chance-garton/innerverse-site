@@ -13,7 +13,7 @@ Environment:
     IV_DATA_DIR       path to a checkout of chance-garton/innerverse-data
     IV_BASE           "" for the real domain, "/innerverse-site" for the test address
     IV_NOINDEX=1      tell search engines to stay away (the test address)
-    IV_ASSET_VERSION  cache-buster for site.css and the scripts
+    IV_ASSET_VERSION  names the folder (/assets/v/<version>/) the pages load site.css and the scripts from
 """
 
 import datetime
@@ -24,6 +24,7 @@ import os
 import re
 import shutil
 import sys
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -106,6 +107,7 @@ import reels  # noqa: E402
 import links  # noqa: E402
 import library  # noqa: E402
 import player  # noqa: E402
+import shop  # noqa: E402
 
 
 def write(rel, text):
@@ -117,9 +119,16 @@ def write(rel, text):
 
 def build_assets():
     css = "".join(open(p, encoding="utf-8").read() + "\n" for p in sorted(glob.glob(os.path.join(ROOT, "src", "css", "*.css"))))
+    # The pages load the stylesheet and scripts from a folder named for this build's version (common.asset);
+    # the copies at the old addresses stay for anything outside these pages that still asks for them.
+    ver = "assets/v/" + common.ASSET_VERSION + "/"
     write("assets/site.css", css)
+    # The font addresses in 00-fonts.css are relative to the stylesheet, so the versioned copy points at /assets/fonts.
+    write(ver + "site.css", css.replace('url("fonts/', 'url("' + common.url("/assets/fonts/")))
     for p in glob.glob(os.path.join(ROOT, "src", "js", "*.js")):
-        write("assets/" + os.path.basename(p), open(p, encoding="utf-8").read())
+        text = open(p, encoding="utf-8").read()
+        write("assets/" + os.path.basename(p), text)
+        write(ver + os.path.basename(p), text)
     # Fonts served from the site (src/fonts, declared in src/css/00-fonts.css).
     for p in glob.glob(os.path.join(ROOT, "src", "fonts", "*.woff2")):
         dest = os.path.join(OUT, "assets", "fonts", os.path.basename(p))
@@ -139,7 +148,41 @@ def build_assets():
         common.EXTRA_PATH = common.url("/assets/" + name)
     # The image lookup window.ivImg reads (image move, stage 3): one small
     # cached file instead of the whole map in every page.
-    write("assets/img-map.js", "window.IV_IMG_T=" + json.dumps(common.image_table()) + ";\n")
+    img_map = "window.IV_IMG_T=" + json.dumps(common.image_table()) + ";\n"
+    write("assets/img-map.js", img_map)
+    write(ver + "img-map.js", img_map)
+    carry_previous_assets()
+
+
+def carry_previous_assets():
+    """Keep the live build's asset folder in this build too. For a minute or so while a publish spreads,
+    a visitor can get a page from the old build and its files from the new one; with the old folder still
+    here, that page loads whole instead of without its stylesheet. Real-domain builds only."""
+    if common.NOINDEX:
+        return
+    try:
+        req = urllib.request.Request(common.LIVE_ORIGIN + "/build-report.json", headers={"User-Agent": "innerverse-site-build"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            old = json.load(r).get("assetVersion") or ""
+    except Exception:  # noqa: BLE001  (no live copy to carry, e.g. a local build)
+        return
+    if not re.fullmatch(r"[0-9a-f]{10}", old) or old == common.ASSET_VERSION:
+        return
+    names = ["site.css", "img-map.js"] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "src", "js", "*.js")))
+    kept = 0
+    for name in names:
+        try:
+            req = urllib.request.Request(common.LIVE_ORIGIN + "/assets/v/" + old + "/" + name, headers={"User-Agent": "innerverse-site-build"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                body = r.read()
+        except Exception:  # noqa: BLE001  (a file the old build did not have)
+            continue
+        path = os.path.join(OUT, "assets", "v", old, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as fh:
+            fh.write(body)
+        kept += 1
+    print("assets: kept %d files of the live build %s" % (kept, old))
 
 
 def episode_file(slug):
@@ -284,6 +327,11 @@ def main():
                    (common.LIVE_ORIGIN + "/music", ""), (common.LIVE_ORIGIN + "/reels", ""), (common.LIVE_ORIGIN + "/links", ""),
                    (common.LIVE_ORIGIN + "/about", ""), (common.LIVE_ORIGIN + "/biofield-tuning", ""),
                    (common.LIVE_ORIGIN + "/contact", ""), (common.LIVE_ORIGIN + "/support", "")]
+    # The shop (build/shop.py, rebuilt 2026-12-16): on the site but unlinked and out of search until Chance's go.
+    shop_files, shop_report = shop.build(OUT)
+    for rel, text in shop_files.items():
+        write(rel, text)
+    sitemap += shop.sitemap_entries()
     write("llms.txt", llms_txt(newest))
 
     write("robots.txt", ("User-agent: *\nDisallow: /\n" if common.NOINDEX else
@@ -305,7 +353,7 @@ def main():
                       "  Content-Security-Policy: frame-ancestors 'self' https://circle.innerversepodcast.com\n"
                       "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n"
                       "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n"
-                      + biofield_anatomy.headers() + library.headers() + player.headers())
+                      + biofield_anatomy.headers() + library.headers() + player.headers() + shop.headers())
     # A real not-found page: Cloudflare Pages serves it with a 404 status for any address
     # that has no page and no redirect.
     write("404.html", hand.not_found())
@@ -319,9 +367,14 @@ def main():
 
     report = {"episodePages": len(pages), "plusPages": plus_pages, "plusPagesNoindex": plus_noindex, "postsWithNoData": [p["slug"] for p, _ in no_data], "plusWithNoData": plus_no_data,
               # The commits this build came from; a scheduled run compares them with the live copy and stops early when both are unchanged.
-              "siteCommit": os.environ.get("IV_SITE_SHA", ""), "dataCommit": os.environ.get("IV_DATA_SHA", "")}
+              "siteCommit": os.environ.get("IV_SITE_SHA", ""), "dataCommit": os.environ.get("IV_DATA_SHA", ""),
+              # The folder the pages load their stylesheet and scripts from; the next build keeps it (carry_previous_assets).
+              "assetVersion": common.ASSET_VERSION}
     report["music"] = music_report
     report["reels"] = reels_report
+    report["shop"] = {k: v for k, v in shop_report.items() if k != "shopHash"}
+    # The hourly build compares this with the Storefront API's answer and runs when the products changed.
+    report["shopHash"] = shop_report.get("shopHash", "")
     write("build-report.json", json.dumps(report, indent=1))
     print(json.dumps(report))
 

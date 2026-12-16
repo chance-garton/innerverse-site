@@ -349,6 +349,8 @@
       var sc = document.createElement('script');
       sc.src = src; sc.async = true;
       sc.onload = function () { if (isOpen) render(); };
+      /* A page left open across a publish asks for a version folder that is gone: use the plain copy. */
+      sc.onerror = function () { if (SELF_SRC) { scorerAsked = false; SELF_SRC = ''; loadScorer(); } };
       document.head.appendChild(sc);
     }
     /* The free index carries no topic lines (the members' one does), and the archive page ranks on them,
