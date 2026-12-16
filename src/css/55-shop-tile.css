@@ -1,6 +1,6 @@
-/* Shop: the tile behind product photos. Chance made the first two photos of the clothing cut-outs
-   (2026-12-16), and the other mockups were cut-outs already, so they sit straight on the page's own
-   background (--ground; the cart's panel is --surface) instead of the light "studio" tile in
-   52-shop.css, which showed through them as a grey that looked unfinished. */
-.ivs{--tile:var(--ground);--tile-flat:var(--ground);}
-#ivs-drawer{--tile:var(--surface);--tile-flat:var(--surface);}
+/* Shop: the tile behind product photos. Most first and second photos are cut-outs now (Chance made
+   them, 2026-12-16), and the other mockups were cut-outs already, so the tile is see-through: each
+   photo sits straight on whatever is behind it (the page on /shop and product pages, the cart's own
+   panel in the cart). This replaces the light "studio" tile in 52-shop.css, which showed through
+   the cut-outs as a grey that looked unfinished. */
+.ivs,#ivs-drawer{--tile:transparent;--tile-flat:transparent;}
