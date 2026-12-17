@@ -1,0 +1,60 @@
+/* Shop on white (Chance, 2026-12-16): the cut-out photos look best on a plain white page, and dark
+   clothes stay easy to see, which they weren't on navy. The shop's own parts (.ivs and the cart,
+   #ivs-drawer) take the design system's Day colours (the html[data-theme="light"] set in
+   30-home-tokens-nav.css, on pure white); the header and footer stay as they are on every other page.
+   The light tile in 52-shop.css stays switched off (55-shop-tile.css): photos sit straight on white. */
+
+/* the page: white, with the site's navy kept behind the fixed header so the bar looks the same as on
+   every other page (it is 92% opaque); the band is the header's height, as the padding above */
+html.ivs-page body{background:linear-gradient(#0A0F1C,#0A0F1C) 0 0/100% 85px no-repeat,#FFFFFF;}
+html.iv-plus-member.ivs-page body{background-size:100% 88px,auto;}
+@media (max-width:700px){
+  html.ivs-page body{background-size:100% 65px,auto;}
+  html.iv-plus-member.ivs-page body{background-size:100% 68px,auto;}
+}
+
+.ivs,#ivs-drawer{
+  --ground:#FFFFFF;--surface:#FFFFFF;--card:#F1F4F8;--line:rgba(10,15,28,0.12);
+  --ink:#0F172A;--ink-muted:#4B5568;--lapis:#2457B0;--lapis-lit:#2457B0;
+  --lapis-glow:rgba(36,87,176,0.35);--gold-text:#8A6912;
+  --ivs-edge:rgba(10,15,28,0.18);--ivs-tint:rgba(36,87,176,0.09);
+}
+
+/* buttons, pills, tabs */
+.ivs-btn-primary:hover{background:#1C4790;}
+.ivs-btn-primary[disabled]{background:#E4E8EF;color:#6B7588;}
+.ivs-btn-secondary{border-color:rgba(36,87,176,0.5);}
+.ivs-btn-secondary:hover{background:rgba(36,87,176,0.06);}
+.ivs-icon-btn:hover{background:rgba(10,15,28,0.06);}
+.ivs-pill{border-color:var(--ivs-edge);}
+.ivs-pill.is-on{background:var(--ivs-tint);}
+.ivs-tabs{border-bottom-color:var(--line);}
+
+/* chips that sit on a photo stay dark, with white text */
+.ivs-flag,.ivs-count,.ivs-arrow{color:#FFFFFF;}
+
+/* colour dots and swatches: a thin dark ring, so white and pale colours show */
+.ivs-dot,.ivs-swatch span{box-shadow:inset 0 0 0 1px rgba(10,15,28,0.22);}
+.ivs-swatch:hover{border-color:rgba(36,87,176,0.45);}
+
+/* sizes and quantity */
+.ivs-size{border-color:var(--ivs-edge);}
+.ivs-size:hover{border-color:rgba(36,87,176,0.6);}
+.ivs-size.is-on{background:var(--ivs-tint);}
+.ivs-size.is-out{color:rgba(75,85,104,0.6);}
+.ivs-size.is-out:hover{border-color:var(--ivs-edge);}
+.ivs-qty{border-color:var(--ivs-edge);}
+.ivs-thumbs{scrollbar-color:rgba(10,15,28,0.2) transparent;}
+
+/* words */
+.ivs-desc{color:#334155;}
+.ivs-error{color:#B42318;}
+.ivs-added{background:rgba(36,87,176,0.08);}
+
+/* the size guide */
+.ivs-unit.is-on{background:var(--ivs-tint);}
+.ivs-chart tbody tr:hover{background:rgba(36,87,176,0.05);}
+.ivs-chart tbody tr.is-on{background:var(--ivs-tint);}
+.ivs-chart-l{background:rgba(36,87,176,0.12);}
+.ivs-guide-tip{background:#F3F6FA;}
+.ivs-guide-pic{outline:1px solid var(--line);outline-offset:-1px;}
