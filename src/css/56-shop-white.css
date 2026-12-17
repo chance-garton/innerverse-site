@@ -1,17 +1,14 @@
 /* Shop on white (Chance, 2026-12-16): the cut-out photos look best on a plain white page, and dark
    clothes stay easy to see, which they weren't on navy. The shop's own parts (.ivs and the cart,
    #ivs-drawer) take the design system's Day colours (the html[data-theme="light"] set in
-   30-home-tokens-nav.css, on pure white); the header and footer stay as they are on every other page.
+   30-home-tokens-nav.css, on pure white); the header and footer look as they do on every other page.
    The light tile in 52-shop.css stays switched off (55-shop-tile.css): photos sit straight on white. */
 
-/* the page: white, with the site's navy kept behind the fixed header so the bar looks the same as on
-   every other page (it is 92% opaque); the band is the header's height, as the padding above */
-html.ivs-page body{background:linear-gradient(#0A0F1C,#0A0F1C) 0 0/100% 85px no-repeat,#FFFFFF;}
-html.iv-plus-member.ivs-page body{background-size:100% 88px,auto;}
-@media (max-width:700px){
-  html.ivs-page body{background-size:100% 65px,auto;}
-  html.iv-plus-member.ivs-page body{background-size:100% 68px,auto;}
-}
+/* the page: white. The header bar is 92% opaque, which on navy pages looks solid but on white let the
+   page show through it as a lighter bar with words ghosting behind; on shop pages it is solid navy, so
+   it looks the same as on every other page. Its code and every other page are untouched. */
+html.ivs-page body{background:#FFFFFF;}
+html.ivs-page #iv-nav.iv-nav-v2{background:#0A0F1C;}
 
 .ivs,#ivs-drawer{
   --ground:#FFFFFF;--surface:#FFFFFF;--card:#F1F4F8;--line:rgba(10,15,28,0.12);
