@@ -136,6 +136,11 @@ def build_assets():
         shutil.copyfile(p, dest)
     for p in glob.glob(os.path.join(ROOT, "src", "img", "*.webp")):
         shutil.copyfile(p, os.path.join(OUT, "assets", os.path.basename(p)))
+    # The link pictures (common.share_image), each under a name carrying a hash of its bytes.
+    for p in glob.glob(os.path.join(common.SHARE_DIR, "*.jpg")):
+        dest = os.path.join(OUT, "assets", "share", common.share_file(os.path.basename(p)[:-4]))
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copyfile(p, dest)
     # The search text (episodes-extra.json) is served from the site: a hashed file name so a browser keeps it
     # until the text really changes, and Cloudflare compresses it (about a quarter smaller than the GitHub copy).
     src = os.path.join(DATA, "episodes-extra.json")

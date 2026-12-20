@@ -7,6 +7,7 @@ crawler sees every link without running anything. assets/site.js wires the
 burger, the scroll shrink and the member state on top of it.
 """
 
+import hashlib
 import html
 import json
 import os
@@ -169,6 +170,30 @@ def plain(s, limit=None):
 
 
 LOGO_URL = "https://images.innerversepodcast.com/sq/9a710a85-f780-4b67-a4c7-2b45690b6006/2025-electric-logo-2026/w300.webp"
+# The site's own link picture (2026-12-20, replacing the 2021 blue banner): what Facebook, X, Messenger
+# and text apps show when a page with no picture of its own is shared (home, /episodes, /links, /library,
+# /player). The files live in src/img/share/<name>.jpg at 1200 by 630. The build serves each one under a
+# name that carries a hash of its bytes (/assets/share/<name>.<hash>.jpg), so a new picture gets a new
+# address and no cache, Facebook's included, keeps showing the old one. Facebook trims link pictures in
+# comments and Messenger to a small centre square, so the eye and the name sit in the middle.
+SHARE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "img", "share")
+SHARE_PICTURES = {
+    "innerverse": (1200, 630, "The InnerVerse eye logo above the words InnerVerse with Chance Garton, and the "
+                              "subjects astrology, mythology, lost history, natural health and symbolism."),
+}
+
+
+def share_file(name):
+    """The served file name of a share picture: <name>.<first 10 of its sha1>.jpg."""
+    raw = open(os.path.join(SHARE_DIR, name + ".jpg"), "rb").read()
+    return name + "." + hashlib.sha1(raw).hexdigest()[:10] + ".jpg"
+
+
+def share_image(name="innerverse"):
+    """Absolute address of a share picture, for head()'s image."""
+    return LIVE_ORIGIN + "/assets/share/" + share_file(name)
+
+
 IW_MARK = "https://images.innerversepodcast.com/sq/a39095cd-b9d2-444d-b4e2-14a2484d766d/inner-whirled-logo/w300.webp"
 VR_LOGO = "https://images.innerversepodcast.com/sq/b8217739-ae93-4527-bd8a-37d690f4296b/vibrant-logo/orig.png"
 
@@ -430,6 +455,17 @@ def head(title, description, canonical, image="", og_type="website", html_class=
             '<meta property="og:image" content="' + esc(img) + '">',
             '<meta name="twitter:image" content="' + esc(img) + '">',
         ]
+        # Size and words for the site's own link picture, so Facebook draws it the first time a link is shared.
+        share = img.startswith(LIVE_ORIGIN + "/assets/share/") and SHARE_PICTURES.get(img.rsplit("/", 1)[-1].split(".")[0])
+        if share:
+            w, h, alt = share
+            parts += [
+                '<meta property="og:image:type" content="image/jpeg">',
+                '<meta property="og:image:width" content="' + str(w) + '">',
+                '<meta property="og:image:height" content="' + str(h) + '">',
+                '<meta property="og:image:alt" content="' + esc(alt) + '">',
+                '<meta name="twitter:image:alt" content="' + esc(alt) + '">',
+            ]
     parts += [
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="twitter:title" content="' + esc(title) + '">',
