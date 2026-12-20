@@ -12,12 +12,12 @@ work exactly as on the old site.
 import os
 import re
 
-from common import IMAGE_BASE, LIVE_ORIGIN, esc, footer, head, iv_img, json_ld, nav, page, url
+from common import IMAGE_BASE, LIVE_ORIGIN, esc, footer, head, iv_img, json_ld, nav, page, share_image, url
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-DEFAULT_IMAGE = "https://images.innerversepodcast.com/sq/t-6070e0ff1834a220b71fa697-1618010367716/rokfin-cover-art/orig.jpg"
+# The site's own link picture (common.share_image) replaced the 2021 blue banner here on 2026-12-20.
 
 
 def mount(shell):
@@ -30,7 +30,7 @@ def home():
     shell = open(os.path.join(ROOT, "src", "templates", "home-root.html"), encoding="utf-8").read()
     title = "InnerVerse Podcast with Chance Garton | Official Site"
     desc = "InnerVerse is an independent podcast hosted by Chance Garton since 2015, exploring astrology, mythology, lost history, natural health, and symbolism."
-    h = head(title, desc, LIVE_ORIGIN + "/", DEFAULT_IMAGE, "website", "iv-home-page")
+    h = head(title, desc, LIVE_ORIGIN + "/", share_image(), "website", "iv-home-page")
     body = nav("home") + '<main id="iv-main">' + mount(shell) + "</main>" + footer()
     return page(h, body, "iv-home-page", scripts=("/assets/site.js", "/assets/archive.js", "/assets/home.js", "/assets/promo.js"))  # 2026-11-22 (Chance): no Super Chat on the home page
 
@@ -51,7 +51,7 @@ def episodes(pages):
              '<details class="iv-every-box"><summary>Browse every episode by title</summary>'
              '<ol class="iv-every-list">' + items + "</ol></details></div>")
     cls = "iv-search-page iv-archive-2026"
-    h = head(title, desc, LIVE_ORIGIN + "/episodes", DEFAULT_IMAGE, "website", cls)
+    h = head(title, desc, LIVE_ORIGIN + "/episodes", share_image(), "website", cls)
     body = nav("podcast") + '<main id="iv-main">' + mount(every) + "</main>" + footer()
     return page(h, body, cls, scripts=("/assets/site.js", "/assets/archive.js"))
 

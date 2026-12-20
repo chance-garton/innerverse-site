@@ -13,7 +13,7 @@ member sees the library, anyone else the pitch, so nothing flashes.
 The saved songs play in place with the Music page's own script
 (src/js/music.js, mode "library"), so the page carries the same song list.
 """
-from common import LIVE_ORIGIN, esc, footer, head, json_ld, nav, page, url
+from common import LIVE_ORIGIN, esc, footer, head, json_ld, nav, page, share_image, url
 from music import AUDIO_BASE, I_HEART, I_PLAY, SONGS_URL, load_songs
 
 TRIAL = "https://innerverseplus.memberful.com/checkout?plan=149343"
@@ -44,7 +44,7 @@ def build(episodes):
     title = "My library | InnerVerse Plus+"
     desc = "A Plus+ member's own library on InnerVerse: saved episodes and songs, private notes, and what they have watched."
     cls = "iv-library-page"
-    h = head(title, desc, LIVE_ORIGIN + "/library", "", "website", cls)
+    h = head(title, desc, LIVE_ORIGIN + "/library", share_image(), "website", cls)
     # A member's own page: never listed, on every build.
     h = h.replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"')
     data = {"songs": songs, "dates": {s["episode"]: dates.get(s["episode"], "") for s in songs if s.get("episode")},

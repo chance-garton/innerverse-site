@@ -10,7 +10,7 @@ Nothing about an episode or a member is in the served page.
 No header or footer: it is a window, not a page of the site. Always noindex
 and never in the sitemap.
 """
-from common import LIVE_ORIGIN, NAV_LOGO, esc, head, page, url
+from common import LIVE_ORIGIN, NAV_LOGO, esc, head, page, share_image, url
 
 I_PLAY = '<svg class="ivp-i-play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg>'
 I_PAUSE = '<svg class="ivp-i-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"></rect><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"></rect></svg>'
@@ -33,7 +33,7 @@ def build():
     title = "InnerVerse player"
     desc = "The InnerVerse pop-out player: an episode or a song keeps playing in a small window while you browse."
     cls = "iv-player-page"
-    h = head(title, desc, LIVE_ORIGIN + "/player", "", "website", cls)
+    h = head(title, desc, LIVE_ORIGIN + "/player", share_image(), "website", cls)
     # A window, not a page of the site: never listed, on every build.
     h = h.replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"')
     body_html = (
