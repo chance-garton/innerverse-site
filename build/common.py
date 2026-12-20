@@ -175,11 +175,11 @@ LOGO_URL = "https://images.innerversepodcast.com/sq/9a710a85-f780-4b67-a4c7-2b45
 # /player). The files live in src/img/share/<name>.jpg at 1200 by 630. The build serves each one under a
 # name that carries a hash of its bytes (/assets/share/<name>.<hash>.jpg), so a new picture gets a new
 # address and no cache, Facebook's included, keeps showing the old one. Facebook trims link pictures in
-# comments and Messenger to a small centre square, so the eye and the name sit in the middle.
+# comments and Messenger to a small centre square, so the eye and the name sit in the middle (Chance
+# chose this centred card on 2026-12-20; the logo is his own file, 2025-Electric-Logo-2.png).
 SHARE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "img", "share")
 SHARE_PICTURES = {
-    "innerverse": (1200, 630, "The InnerVerse eye logo above the words InnerVerse with Chance Garton, and the "
-                              "subjects astrology, mythology, lost history, natural health and symbolism."),
+    "innerverse": (1200, 630, "The InnerVerse eye logo above the words InnerVerse with Chance Garton."),
 }
 
 
