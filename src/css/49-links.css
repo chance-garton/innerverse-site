@@ -141,12 +141,13 @@ html.iv-plus-member .ivlk-ep-meta{color:var(--gold-text);}
 .ivlk-prem:hover{border-color:var(--lapis-lit);transform:translateY(-2px);}
 .ivlk-prem-pic{position:relative;display:block;aspect-ratio:16/9;background:var(--surface);}
 .ivlk-prem-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-.ivlk-prem-badge,.ivlk-prem-left{position:absolute;left:12px;display:flex;align-items:center;border-radius:var(--radius-pill);
+.ivlk-prem-badge,.ivlk-prem-left{position:absolute;display:flex;align-items:center;border-radius:var(--radius-pill);
   background:rgba(10,15,28,0.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;line-height:1;}
-.ivlk-prem-badge{top:12px;gap:8px;padding:7px 12px 7px 10px;border:1px solid rgba(255,255,255,0.24);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;}
+.ivlk-prem-badge{left:12px;top:12px;gap:8px;padding:7px 12px 7px 10px;border:1px solid rgba(255,255,255,0.24);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;}
 .ivlk-prem-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#FF4E45;animation:ivlk-ping 1.8s ease-out infinite;}
 @keyframes ivlk-ping{0%{box-shadow:0 0 0 0 rgba(255,78,69,0.65);}70%{box-shadow:0 0 0 8px rgba(255,78,69,0);}100%{box-shadow:0 0 0 0 rgba(255,78,69,0);}}
-.ivlk-prem-left{bottom:12px;padding:7px 12px;font-size:13px;font-weight:700;}
+/* the time left sits where YouTube puts a video's length */
+.ivlk-prem-left{right:12px;bottom:12px;padding:7px 12px;font-size:13px;font-weight:700;}
 .ivlk-prem-left[hidden]{display:none;}
 .ivlk-prem-text{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;}
 .ivlk-prem-when{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--lapis-lit);}
