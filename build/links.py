@@ -12,6 +12,16 @@ in the background, a gentle pulsing glow, made in code): src/js/links.js draws o
 behind the still logo and CSS breathes the glow. A visitor who asks for reduced motion gets the
 still logo alone.
 
+An upcoming YouTube premiere (Chance, 2026-12-21: promo clips say "link in bio", so the bio link
+has to show the next premiere) gets its own card right under the socials, above the newest
+episodes. The data is innerverse-data youtube-premieres.json, which a job there refreshes every
+15 minutes from the channel's feed, and a commit there rebuilds the site, so a premiere appears
+here soon after it is scheduled in YouTube Studio with no step by hand. The card opens the video
+on YouTube, where a visitor can tap "Notify me". src/js/links.js shows the time in the visitor's
+own time zone, counts down, turns the card to "Live now" at the start, and takes it away four
+hours after. An episode page that is up before its premiere (data/premieres.json) stays out of
+the newest-episodes row until the premiere.
+
 The newest episodes come from episodes-index.json at build time (the hourly build keeps it
 current). For a signed-in Plus+ member (site.js marks html.iv-plus-member) each episode card
 opens its /plus page when there is one and the Plus+ button reads "Your Plus+ episodes";
@@ -20,8 +30,9 @@ both versions are in the HTML and CSS shows the right one.
 Brand icons: Simple Icons (CC0), simple-icons.org.
 """
 import datetime
+from zoneinfo import ZoneInfo
 
-from common import LIVE_ORIGIN, LOGO_URL, esc, head, iv_img, json_ld, page, plain, share_image, url
+from common import LIVE_ORIGIN, LOGO_URL, esc, head, iv_img, json_ld, page, pending_premieres, plain, share_image, url
 
 ICON = {
 'applepodcasts' : 'M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z',
@@ -90,7 +101,9 @@ def latest(index, plus_eps, n=SLIDES):
     """The newest free episodes that are already out, newest first (a page that goes up before its
     premiere waits). Each comes with its /plus page's slug when it has one."""
     today = datetime.date.today().isoformat()
-    free = [e for e in index if "/episodes/" in (e.get("url") or "") and (e.get("date") or "") <= today]
+    held = pending_premieres()           # a page up before its premiere waits for it (the premiere card covers it)
+    free = [e for e in index if "/episodes/" in (e.get("url") or "") and (e.get("date") or "") <= today
+            and (e.get("url") or "").rstrip("/").rsplit("/", 1)[-1] not in held and e.get("slug") not in held]
     out = []
     for e in sorted(free, key=lambda x: x.get("date") or "", reverse=True)[:n]:
         slug = (e.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
@@ -151,6 +164,68 @@ def ep_slider(eps):
             "</div></div>")
 
 
+PREMIERE_HOURS = 4   # a premiere's card stays this long after its start, in case the data job has not yet seen it end
+CENTRAL = ZoneInfo("America/Chicago")
+
+
+def premieres_ahead(premieres):
+    """The premieres to show: still to come, or started under PREMIERE_HOURS ago. Soonest first, two at most."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    out = []
+    for p in premieres or []:
+        try:
+            at = datetime.datetime.fromisoformat((p.get("at") or "").replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if p.get("id") and p.get("url") and now < at + datetime.timedelta(hours=PREMIERE_HOURS):
+            out.append(dict(p, when=at))
+    return sorted(out, key=lambda p: p["when"])[:2]
+
+
+def _prem_title(t, shows):
+    """YouTube titles end with the guest or the show ("... | Charlie Robinson of Macroaggressions",
+    "... | Astro-Herbalism"): the card shows the tail on its own line, "with" the guest."""
+    t = plain(t or "").strip()
+    if " | " not in t:
+        return t, ""
+    body, tail = (x.strip() for x in t.rsplit(" | ", 1))
+    if not body:
+        return t, ""
+    show = any(s and (s.lower() in tail.lower() or tail.lower() in s.lower()) for s in shows)
+    return body, (tail if show else "with " + tail)
+
+
+def central_when(at):
+    """The start in Central time, as the page shows it before links.js puts it in the visitor's own zone."""
+    c = at.astimezone(CENTRAL)
+    return c.strftime("%a, %b ") + str(c.day) + " · " + c.strftime("%I:%M %p").lstrip("0") + " " + (c.tzname() or "CT")
+
+
+I_YT = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="' + ICON["youtube"] + '"></path></svg>')
+I_BELL = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+          'stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>')
+
+
+def premiere_card(p, shows=()):
+    """One upcoming premiere: its thumbnail with a Premiere badge and the time left, the start time,
+    the title and guest, and the way to get YouTube's reminder. The whole card opens the video."""
+    title, sub = _prem_title(p.get("title"), shows)
+    live = datetime.datetime.now(datetime.timezone.utc) >= p["when"]
+    return ('<a class="ivlk-prem' + (" is-live" if live else "") + '" href="' + esc(p["url"]) + '" target="_blank" rel="noopener" '
+            'data-at="' + esc(p["when"].strftime("%Y-%m-%dT%H:%M:%SZ")) + '">'
+            '<span class="ivlk-prem-pic"><img src="' + esc(p.get("thumb") or "") + '" alt="" width="1280" height="720">'
+            '<span class="ivlk-prem-badge"><span class="ivlk-prem-dot"></span>'
+            '<span class="ivlk-prem-badge-t">' + ("Live now" if live else "Premiere") + "</span></span>"
+            '<span class="ivlk-prem-left" hidden></span></span>'
+            '<span class="ivlk-prem-text">'
+            '<span class="ivlk-prem-when">' + ("Premiering now on YouTube" if live else esc(central_when(p["when"]))) + "</span>"
+            '<span class="ivlk-prem-title">' + esc(title) + "</span>"
+            + ('<span class="ivlk-prem-guest">' + esc(sub) + "</span>" if sub else "")
+            + '<span class="ivlk-prem-cta">' + (I_YT if live else I_BELL)
+            + '<span class="ivlk-prem-cta-t">' + ("Watch the premiere now" if live else "Get a reminder on YouTube") + "</span></span>"
+            "</span></a>")
+
+
 def row(href, icon, label, sub, cls="", who=""):
     return ('<a class="ivlk-btn' + (" " + cls if cls else "") + (" " + who if who else "") + '" href="' + esc(href) + '">'
             '<span class="ivlk-btn-i">' + icon + "</span>"
@@ -186,12 +261,14 @@ def host_card():
             '<span class="ivlk-cta">See sessions and times' + I_ARROW + "</span></span></a>")
 
 
-def build(index, plus_eps):
+def build(index, plus_eps, premieres=()):
     title = "InnerVerse Links | Episodes, Sessions and Socials"
     desc = ("Every InnerVerse link in one place: the newest episode, Biofield Tuning sessions with Chance Garton, "
             "InnerVerse Plus+, the app, and where to watch, listen and follow.")
     canonical = LIVE_ORIGIN + "/links"
     eps = latest(index, plus_eps)
+    shows = sorted({s for e in index for s in (e.get("shows") or [])})
+    prems = premieres_ahead(premieres)
 
     head_html = (
         '<header class="ivlk-head">'
@@ -216,6 +293,9 @@ def build(index, plus_eps):
     )
     body = (
         '<main class="ivlk">' + head_html
+        # The next premiere leads (Chance, 2026-12-21): the promos for it say "link in bio".
+        + ('<section class="ivlk-prems" aria-label="Coming up on YouTube">' + "".join(premiere_card(p, shows) for p in prems)
+           + "</section>" if prems else "")
         + '<div class="ivlk-top">'
         + ('<section class="ivlk-top-ep" aria-label="Newest episodes">' + ep_slider(eps) + "</section>" if eps else "")
         + '<section class="ivlk-top-host" aria-label="Book a session">' + host_card() + "</section>"

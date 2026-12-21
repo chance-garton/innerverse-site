@@ -208,3 +208,58 @@
   window.addEventListener('resize', function () { go(current(), true); });
   mark();
 })();
+
+/* The premiere card (2026-12-21, Chance: promo clips say "link in bio", so the bio link shows the next
+   premiere). The page is built with the start in Central time; this puts it in the visitor's own time zone,
+   counts down on the picture ("Starts in 2 days, 3 hours"), turns the card to Live now at the start, and
+   takes it away PREMIERE_HOURS after (by then the next build has usually dropped it already). */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ivlk-prem[data-at]'));
+  if (!cards.length) return;
+  var HOURS = 4;
+  var BELL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>';
+  var YT = document.querySelector('.ivlk-chip svg');   // the YouTube mark already on the page
+  function n(x, one) { return x + ' ' + one + (x === 1 ? '' : 's'); }
+  function left(ms) {
+    var m = Math.max(1, Math.ceil(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+    if (d) return 'Starts in ' + n(d, 'day') + (h && d < 7 ? ', ' + n(h, 'hour') : '');
+    if (h) return 'Starts in ' + n(h, 'hour') + (mi ? ', ' + mi + ' min' : '');
+    return 'Starts in ' + n(mi, 'minute');
+  }
+  function when(t) {
+    try {
+      var d = new Date(t);
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' \u00b7 '
+        + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    } catch (e) { return ''; }
+  }
+  function set(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  function draw() {
+    var now = Date.now();
+    cards.forEach(function (c) {
+      var at = Date.parse(c.getAttribute('data-at'));
+      if (isNaN(at)) return;
+      var box = c.parentNode;
+      if (now >= at + HOURS * 3600000) {
+        c.remove();
+        if (box && !box.querySelector('.ivlk-prem')) box.remove();
+        return;
+      }
+      var live = now >= at, chip = c.querySelector('.ivlk-prem-left'), cta = c.querySelector('.ivlk-prem-cta');
+      c.classList.toggle('is-live', live);
+      set(c.querySelector('.ivlk-prem-badge-t'), live ? 'Live now' : 'Premiere');
+      set(c.querySelector('.ivlk-prem-when'), live ? 'Premiering now on YouTube' : (when(at) || c.querySelector('.ivlk-prem-when').textContent));
+      if (chip) { chip.hidden = live; if (!live) set(chip, left(at - now)); }
+      var label = live ? 'Watch the premiere now' : 'Get a reminder on YouTube';
+      if (cta && cta.getAttribute('data-label') !== label) {
+        cta.setAttribute('data-label', label);
+        cta.innerHTML = (live && YT ? YT.outerHTML : BELL) + '<span class="ivlk-prem-cta-t"></span>';
+        cta.lastChild.textContent = label;
+      }
+    });
+    cards = cards.filter(function (c) { return c.isConnected; });
+  }
+  draw();
+  var t = setInterval(function () { if (!document.hidden) draw(); if (!cards.length) clearInterval(t); }, 20000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) draw(); });
+})();

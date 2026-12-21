@@ -130,6 +130,38 @@ html.iv-plus-member .ivlk-ep-meta{color:var(--gold-text);}
 .ivlk-foot{display:flex;justify-content:center;gap:10px;margin-top:34px;font-size:14px;color:var(--ink-muted);}
 .ivlk-foot a{color:var(--lapis-lit);font-weight:700;}
 
+/* the next YouTube premiere (2026-12-21): right under the socials and above the newest episodes, since the promo
+   clips for it say "link in bio". It is the one card with a lit edge; a red dot marks it as an event, the button is
+   lapis like the page's other main actions. links.js fills in the time left and the visitor's own time, and at the
+   start turns it to Live now (red badge and button). */
+.ivlk-prems{display:flex;flex-direction:column;gap:14px;margin-top:20px;}
+.ivlk-prems+.ivlk-top{margin-top:14px;}
+.ivlk-prem{position:relative;display:flex;flex-direction:column;border-radius:var(--radius-xl);overflow:hidden;background:var(--card);
+  border:1.5px solid rgba(143,181,240,0.55);box-shadow:0 0 30px rgba(59,116,204,0.24),var(--shadow-card);transition:border-color .2s ease,transform .15s ease;}
+.ivlk-prem:hover{border-color:var(--lapis-lit);transform:translateY(-2px);}
+.ivlk-prem-pic{position:relative;display:block;aspect-ratio:16/9;background:var(--surface);}
+.ivlk-prem-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ivlk-prem-badge,.ivlk-prem-left{position:absolute;left:12px;display:flex;align-items:center;border-radius:var(--radius-pill);
+  background:rgba(10,15,28,0.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;line-height:1;}
+.ivlk-prem-badge{top:12px;gap:8px;padding:7px 12px 7px 10px;border:1px solid rgba(255,255,255,0.24);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;}
+.ivlk-prem-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#FF4E45;animation:ivlk-ping 1.8s ease-out infinite;}
+@keyframes ivlk-ping{0%{box-shadow:0 0 0 0 rgba(255,78,69,0.65);}70%{box-shadow:0 0 0 8px rgba(255,78,69,0);}100%{box-shadow:0 0 0 0 rgba(255,78,69,0);}}
+.ivlk-prem-left{bottom:12px;padding:7px 12px;font-size:13px;font-weight:700;}
+.ivlk-prem-left[hidden]{display:none;}
+.ivlk-prem-text{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;}
+.ivlk-prem-when{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--lapis-lit);}
+.ivlk-prem-title{font-size:19px;font-weight:800;line-height:1.28;color:var(--ink);text-wrap:balance;}
+.ivlk-prem-guest{font-family:var(--font-display);font-style:italic;font-size:16px;color:var(--ink-muted);}
+.ivlk-prem-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin-top:10px;padding:12px 18px;border-radius:var(--radius-pill);
+  background:var(--lapis);color:var(--on-lapis);font-size:16px;font-weight:800;transition:background-color .2s ease;}
+.ivlk-prem-cta svg{flex:none;}
+.ivlk-prem:hover .ivlk-prem-cta{background:#4580D6;}
+.ivlk-prem.is-live{border-color:rgba(255,78,69,0.75);box-shadow:0 0 30px rgba(224,47,37,0.22),var(--shadow-card);}
+.ivlk-prem.is-live .ivlk-prem-badge{background:#E02F25;border-color:#E02F25;}
+.ivlk-prem.is-live .ivlk-prem-dot{background:#fff;animation:none;}
+.ivlk-prem.is-live .ivlk-prem-when{color:#FF8A80;}
+.ivlk-prem.is-live .ivlk-prem-cta,.ivlk-prem.is-live:hover .ivlk-prem-cta{background:#E02F25;}
+
 /* member swap: both versions are in the page, CSS shows one */
 .ivlk .ivlk-m{display:none;}
 html.iv-plus-member .ivlk .ivlk-v{display:none;}
@@ -168,10 +200,18 @@ html.iv-plus-member .ivlk .ivlk-m{display:flex;}
   .ivlk-chips{grid-template-columns:repeat(4,minmax(0,1fr));}
   .ivlk-fols{justify-content:center;gap:34px;}
   .ivlk-fol{flex:none;}
+  /* the premiere: one wide card across the top, its picture on the left */
+  .ivlk-prems{margin-top:28px;gap:20px;}
+  .ivlk-prems+.ivlk-top{margin-top:20px;}
+  .ivlk-prem{flex-direction:row;}
+  .ivlk-prem-pic{flex:0 0 52%;}
+  .ivlk-prem-text{flex:1;min-width:0;justify-content:center;gap:8px;padding:24px 28px;}
+  .ivlk-prem-title{font-size:24px;}
+  .ivlk-prem-cta{align-self:flex-start;min-width:290px;margin-top:12px;}
 }
 @media (prefers-reduced-motion:reduce){
-  .ivlk-rings{animation:none;}
+  .ivlk-rings,.ivlk-prem-dot{animation:none;}
   .ivlk-logo-disc::before{animation:none;opacity:.8;}
-  .ivlk-btn,.ivlk-tile,.ivlk-ep,.ivlk-host,.ivlk-fol-i,.ivlk-play,.ivlk-spot,.ivlk-dot span,.ivlk-sl-btn{transition:none;}
-  .ivlk-btn:hover,.ivlk-tile:hover,.ivlk-ep:hover,.ivlk-host:hover,.ivlk-fol:hover .ivlk-fol-i,.ivlk-ep:hover .ivlk-play{transform:none;}
+  .ivlk-btn,.ivlk-tile,.ivlk-ep,.ivlk-host,.ivlk-fol-i,.ivlk-play,.ivlk-spot,.ivlk-dot span,.ivlk-sl-btn,.ivlk-prem,.ivlk-prem-cta{transition:none;}
+  .ivlk-btn:hover,.ivlk-tile:hover,.ivlk-ep:hover,.ivlk-host:hover,.ivlk-fol:hover .ivlk-fol-i,.ivlk-ep:hover .ivlk-play,.ivlk-prem:hover{transform:none;}
 }

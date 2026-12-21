@@ -308,7 +308,11 @@ def main():
     write("reels.html", rl)
     write("reels/index.html", rl)
     # Links (build/links.py, 2026-12-09): the link-in-bio page for every social profile.
-    lk = links.build(list(index.values()), plus_eps)
+    # Upcoming YouTube premieres (2026-12-21) come from innerverse-data youtube-premieres.json,
+    # which a job there refreshes every 15 minutes; a new commit there rebuilds the site.
+    prem_path = os.path.join(DATA, "youtube-premieres.json")
+    premieres = load(prem_path).get("premieres", []) if os.path.exists(prem_path) else []
+    lk = links.build(list(index.values()), plus_eps, premieres)
     write("links.html", lk)
     write("links/index.html", lk)
     # My library (build/library.py): a Plus+ member's own page. Never listed and not in the sitemap.
