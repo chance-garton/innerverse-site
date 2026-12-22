@@ -18,8 +18,10 @@ episodes. The data is innerverse-data youtube-premieres.json, which a job there 
 15 minutes from the channel's feed, and a commit there rebuilds the site, so a premiere appears
 here soon after it is scheduled in YouTube Studio with no step by hand. The card opens the video
 on YouTube, where a visitor can tap "Notify me". src/js/links.js shows the time in the visitor's
-own time zone, counts down, turns the card to "Live now" at the start, and takes it away four
-hours after. An episode page that is up before its premiere (data/premieres.json) stays out of
+own time zone, counts down, turns the card to "Live now" at the start, and takes it away 20
+minutes after the premiere ends (the data carries its length when known: Chance, 2026-12-22, "brings
+down the premiere card a little while after it airs"), or three hours after the start when the length
+is not known. Two premieres on one day each get a card and each goes on its own timing. An episode page that is up before its premiere (data/premieres.json) stays out of
 the newest-episodes row until the premiere.
 
 The newest episodes come from episodes-index.json at build time (the hourly build keeps it
@@ -164,35 +166,42 @@ def ep_slider(eps):
             "</div></div>")
 
 
-PREMIERE_HOURS = 4   # a premiere's card stays this long after its start, in case the data job has not yet seen it end
+AFTER_MIN = 20       # a premiere's card stays this long after the premiere ends
+UNKNOWN_HOURS = 3    # ... or this long after its start when its length is not known
 CENTRAL = ZoneInfo("America/Chicago")
 
 
 def premieres_ahead(premieres):
-    """The premieres to show: still to come, or started under PREMIERE_HOURS ago. Soonest first, two at most."""
+    """The premieres to show: still to come, playing, or ended under AFTER_MIN ago (when the length is
+    known; otherwise started under UNKNOWN_HOURS ago). Soonest first, two at most. Each comes with
+    when (start), end (or None) and gone (when its card comes down)."""
     now = datetime.datetime.now(datetime.timezone.utc)
     out = []
     for p in premieres or []:
         try:
             at = datetime.datetime.fromisoformat((p.get("at") or "").replace("Z", "+00:00"))
-        except ValueError:
+            mins = int(p.get("minutes") or 0)
+        except (TypeError, ValueError):
             continue
-        if p.get("id") and p.get("url") and now < at + datetime.timedelta(hours=PREMIERE_HOURS):
-            out.append(dict(p, when=at))
+        end = at + datetime.timedelta(minutes=mins) if mins > 0 else None
+        gone = end + datetime.timedelta(minutes=AFTER_MIN) if end else at + datetime.timedelta(hours=UNKNOWN_HOURS)
+        if p.get("id") and p.get("url") and now < gone:
+            out.append(dict(p, when=at, end=end, gone=gone))
     return sorted(out, key=lambda p: p["when"])[:2]
 
 
-def _prem_title(t, shows):
-    """YouTube titles end with the guest or the show ("... | Charlie Robinson of Macroaggressions",
-    "... | Astro-Herbalism"): the card shows the tail on its own line, "with" the guest."""
+def _prem_title(t, guests):
+    """YouTube titles end with the guest, the show or a subtitle ("... | Charlie Robinson of Macroaggressions",
+    "... | Astro-Herbalism", "... | Origin of Santa Claus"): the card shows the tail on its own line,
+    with "with" in front only when it starts with a guest's name."""
     t = plain(t or "").strip()
     if " | " not in t:
         return t, ""
     body, tail = (x.strip() for x in t.rsplit(" | ", 1))
     if not body:
         return t, ""
-    show = any(s and (s.lower() in tail.lower() or tail.lower() in s.lower()) for s in shows)
-    return body, (tail if show else "with " + tail)
+    guest = any(g and tail.lower().startswith(g.lower()) for g in guests)
+    return body, ("with " + tail if guest else tail)
 
 
 def central_when(at):
@@ -206,13 +215,15 @@ I_BELL = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
           'stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>')
 
 
-def premiere_card(p, shows=()):
+def premiere_card(p, guests=()):
     """One upcoming premiere: its thumbnail with a Premiere badge and the time left, the start time,
     the title and guest, and the way to get YouTube's reminder. The whole card opens the video."""
-    title, sub = _prem_title(p.get("title"), shows)
+    title, sub = _prem_title(p.get("title"), guests)
     live = datetime.datetime.now(datetime.timezone.utc) >= p["when"]
     return ('<a class="ivlk-prem' + (" is-live" if live else "") + '" href="' + esc(p["url"]) + '" target="_blank" rel="noopener" '
-            'data-at="' + esc(p["when"].strftime("%Y-%m-%dT%H:%M:%SZ")) + '">'
+            'data-at="' + esc(p["when"].strftime("%Y-%m-%dT%H:%M:%SZ")) + '"'
+            + (' data-end="' + esc(p["end"].strftime("%Y-%m-%dT%H:%M:%SZ")) + '"' if p.get("end") else "")
+            + ' data-gone="' + esc(p["gone"].strftime("%Y-%m-%dT%H:%M:%SZ")) + '">'
             '<span class="ivlk-prem-pic"><img src="' + esc(p.get("thumb") or "") + '" alt="" width="1280" height="720">'
             '<span class="ivlk-prem-badge"><span class="ivlk-prem-dot"></span>'
             '<span class="ivlk-prem-badge-t">' + ("Live now" if live else "Premiere") + "</span></span>"
@@ -267,7 +278,7 @@ def build(index, plus_eps, premieres=()):
             "InnerVerse Plus+, the app, and where to watch, listen and follow.")
     canonical = LIVE_ORIGIN + "/links"
     eps = latest(index, plus_eps)
-    shows = sorted({s for e in index for s in (e.get("shows") or [])})
+    guests = sorted({g for e in index for g in (e.get("guests") or []) if len(g) > 3}, key=len, reverse=True)
     prems = premieres_ahead(premieres)
 
     head_html = (
@@ -294,7 +305,7 @@ def build(index, plus_eps, premieres=()):
     body = (
         '<main class="ivlk">' + head_html
         # The next premiere leads (Chance, 2026-12-21): the promos for it say "link in bio".
-        + ('<section class="ivlk-prems" aria-label="Coming up on YouTube">' + "".join(premiere_card(p, shows) for p in prems)
+        + ('<section class="ivlk-prems" aria-label="Coming up on YouTube">' + "".join(premiere_card(p, guests) for p in prems)
            + "</section>" if prems else "")
         + '<div class="ivlk-top">'
         + ('<section class="ivlk-top-ep" aria-label="Newest episodes">' + ep_slider(eps) + "</section>" if eps else "")

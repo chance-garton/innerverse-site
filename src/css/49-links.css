@@ -162,6 +162,8 @@ html.iv-plus-member .ivlk-ep-meta{color:var(--gold-text);}
 .ivlk-prem.is-live .ivlk-prem-dot{background:#fff;animation:none;}
 .ivlk-prem.is-live .ivlk-prem-when{color:#FF8A80;}
 .ivlk-prem.is-live .ivlk-prem-cta,.ivlk-prem.is-live:hover .ivlk-prem-cta{background:#E02F25;}
+/* just aired: the premiere is over, the card stays a little while as a plain link to watch it */
+.ivlk-prem.is-aired .ivlk-prem-dot{background:var(--lapis-lit);animation:none;}
 
 /* member swap: both versions are in the page, CSS shows one */
 .ivlk .ivlk-m{display:none;}
