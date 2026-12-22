@@ -1,6 +1,6 @@
 {
- "bytes": 43757031413,
- "count": 608,
+ "bytes": 43811950765,
+ "count": 609,
  "episodes": {
   "5a7e6d958b69319e0ee89e55": {
    "bytes": 68652587,
@@ -5566,6 +5566,17 @@
     "https://raw.githubusercontent.com/chance-garton/innerverse-site/audio-import-2026-12-02/matt-landman-satan-sun-dimming.part1"
    ],
    "url": "https://audio.innerversepodcast.com/episodes/matt-landman-satan-sun-dimming.mp3"
+  },
+  "src:santa-claus-origin": {
+   "bytes": 54919352,
+   "slug": "santa-claus-origin",
+   "slugs": [
+    "santa-claus-origin"
+   ],
+   "source": [
+    "https://raw.githubusercontent.com/chance-garton/innerverse-site/audio-import-2026-12-23/santa-claus-origin.part0"
+   ],
+   "url": "https://audio.innerversepodcast.com/episodes/santa-claus-origin.mp3"
   },
   "src:simulation-freezone-freeman-fly": {
    "bytes": 92412974,
