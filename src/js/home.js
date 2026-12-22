@@ -532,6 +532,8 @@
     fillPhoneLatest(top);
     document.getElementById('ivh-grid').innerHTML = episodes.slice(1, 7).map(cardHtml).join('');
     paintedAs = 'visitor';
+    heroSlug = top.slug; heroFree = true; heroPrem = !!prem; heroSig = '';
+    drawPrems();
   }
   function paintMember() {
     var list = memberList();
@@ -551,6 +553,8 @@
     fillPhoneLatest(top, true);
     document.getElementById('ivh-grid').innerHTML = list.filter(function (e) { return e !== top; }).slice(0, 6).map(memberCardHtml).join('');
     paintedAs = 'member';
+    heroSlug = top.freeSlug || top.slug; heroFree = !top.__full; heroPrem = !!prem; heroSig = '';
+    drawPrems();
   }
   /* Draws whichever page the person should see, once what it needs is in. A member's page waits for the
      members' list (and the free list, or its failure) so no free link is ever shown to a member first. */
@@ -574,6 +578,137 @@
       paint();
     })['catch'](function () { plusState = 3; paint(); });
   }
+
+  /* ---------------- YouTube premieres in the hero ----------------
+     2026-12-22 (Chance, double feature day): "so both premieres are there for a visitor". The big card keeps
+     showing the newest episode, a held premiere page included. A premiere it does not already show gets a
+     smaller card at the lower right of the photo (under the big card on a tablet, under the newest episode on
+     a phone). The list is innerverse-data's youtube-premieres.json (scripts/build_premieres.py, the same list
+     as the /links premiere cards), read live, so nothing waits for a site build. Timing as on /links: Live now
+     from the start, Just aired from its end (start plus "minutes"), gone 20 minutes after the end, or 3 hours
+     after the start when the length is unknown. While the big card's own premiere plays it says Live now too.
+     A card goes to the episode's page on this site ("slug", or a title match), or to YouTube without one. */
+  var PREM_AFTER = 20 * 60000, PREM_UNKNOWN = 3 * 3600000, CENTRAL = 'America/Chicago';
+  var prems = [], heroSlug = '', heroFree = false, heroPrem = false, nextSig = '', heroSig = '';
+  var DOT = '<span class="ivh-live-dot" aria-hidden="true"></span>';
+  var next = document.createElement('div');
+  next.className = 'ivh-next-wrap';
+  next.hidden = true;
+  art.appendChild(next);
+
+  function premTimes(p) {
+    var at = Date.parse(p.at), end = p.minutes ? at + p.minutes * 60000 : 0;
+    return { at: at, end: end, gone: end ? end + PREM_AFTER : at + PREM_UNKNOWN };
+  }
+  function premState(p, now) {
+    var t = premTimes(p);
+    if (isNaN(t.at) || now >= t.gone) return 'gone';
+    return now < t.at ? 'soon' : (t.end && now >= t.end) ? 'aired' : 'live';
+  }
+  function freeEp(slug) {
+    for (var i = 0; i < episodes.length; i++) if (episodes[i].slug === slug) return episodes[i];
+    return null;
+  }
+  /* The episode's page: the slug the data gives, else a free episode with the same title (YouTube titles
+     often add " | <subtitle>"), else a held premiere page set to start at the same minute. */
+  function premSlug(p) {
+    if (p.slug) return p.slug;
+    var full = norm(p.title), head = norm(String(p.title || '').split(' | ')[0]), i, k;
+    for (i = 0; i < episodes.length; i++) {
+      var t = norm(episodes[i].title);
+      if (t && (t === full || t === head)) return episodes[i].slug;
+    }
+    var ip = window.IV_PREMIERES || {}, at = Date.parse(p.at);
+    for (k in ip) if (Date.parse(ip[k].at) === at) return k;
+    return '';
+  }
+  /* "Premieres Wed, Dec 23 at 7:00 PM Central" (the site gives premiere times in Central). */
+  function premLine(p) {
+    var d = new Date(Date.parse(p.at));
+    try {
+      return 'Premieres ' + d.toLocaleDateString('en-US', { timeZone: CENTRAL, weekday: 'short', month: 'short', day: 'numeric' }) +
+        ' at ' + d.toLocaleTimeString('en-US', { timeZone: CENTRAL, hour: 'numeric', minute: '2-digit' }) + ' Central';
+    } catch (e) { return 'Premiere coming up'; }
+  }
+  /* A held page stops being "coming" at its start (window.ivPremiere); the lists were made before, so redraw. */
+  function dropStartedHolds() {
+    var changed = false;
+    episodes.forEach(function (e) {
+      if (e.__premiere && !(window.ivPremiere && window.ivPremiere(e.slug))) { delete e.__premiere; changed = true; }
+    });
+    if (changed) mList = null;
+    return changed;
+  }
+  function drawPrems() {
+    if (!paintedAs) return;
+    var now = Date.now(), mine = null, other = null;
+    prems.forEach(function (p) {
+      var s = premState(p, now);
+      if (s === 'gone') return;
+      var x = { p: p, s: s, slug: premSlug(p) };
+      if (heroSlug && x.slug === heroSlug) { if (!mine) mine = x; }
+      else if (!other) other = x;
+    });
+
+    /* The big card, while its own premiere plays or has just ended. */
+    var eyebrow = document.querySelector('.ivh-latest-eyebrow'), wrap = document.querySelector('.ivh-latest-wrap');
+    var label = document.querySelector('#ivh-latest .ivh-label-sm'), mmeta = $('.ivh-mlatest-meta', mlatest);
+    var hs = heroFree && mine && mine.s !== 'soon' ? mine.s : '';
+    if (hs + '|' + heroSlug !== heroSig) {
+      /* Painted over before: draw the plain card again first (paint() comes back here with heroSig empty). */
+      if (heroSig && heroSig.charAt(0) !== '|') { heroSig = ''; paint(); return; }
+      heroSig = hs + '|' + heroSlug;
+      if (wrap) { wrap.classList.toggle('is-live', hs === 'live'); wrap.classList.toggle('is-aired', hs === 'aired'); }
+      if (hs === 'live') {
+        if (eyebrow) eyebrow.innerHTML = DOT + 'Live now';
+        if (label) { label.className = 'ivh-label-sm ivh-live-txt'; label.textContent = 'Premiering now on YouTube'; }
+        if (mmeta) mmeta.innerHTML = '<span class="ivh-live-txt">' + DOT + 'Live now &middot; Premiering on YouTube</span>';
+      } else if (hs === 'aired' && eyebrow) {
+        eyebrow.textContent = 'Just aired';
+      }
+    }
+
+    /* The other premiere's card. */
+    if (!other) {
+      if (!next.hidden) { next.hidden = true; next.innerHTML = ''; nextSig = ''; scheduleFit(); }
+      return;
+    }
+    var e = freeEp(other.slug), p = other.p, s = other.s;
+    var href = e ? epHref(e) : p.url;
+    var title = e ? trimTitle(e.title, e) : clean(String(p.title || '').split(' | ')[0]);
+    var guest = e ? guestLine(e) : '';
+    var leftComing = heroFree && (heroPrem || (mine && mine.s === 'soon'));
+    var top = s === 'live' ? DOT + 'Live now' : s === 'aired' ? 'Just aired' : (leftComing ? 'Also coming up' : 'Coming up');
+    var line = s === 'live' ? 'Premiering now on YouTube' : s === 'aired' ? 'Watch it now' : premLine(p);
+    var sig = [href, s, top, line, title].join('|');
+    if (sig === nextSig) return;
+    nextSig = sig;
+    var thumb = e && e.thumb ? sized(e.thumb, 500) : (p.thumb || '');
+    next.className = 'ivh-next-wrap' + (s === 'live' ? ' is-live' : s === 'aired' ? ' is-aired' : '');
+    next.innerHTML =
+      '<div class="ivh-label ivh-next-eyebrow">' + top + '</div>' +
+      '<a class="ivh-next" href="' + esc(href) + '"' + (e ? '' : ' target="_blank" rel="noopener"') +
+        ' aria-label="' + esc((s === 'live' ? 'Premiering now: ' : s === 'aired' ? 'Just aired: ' : line + ': ') + title + (guest ? ' with ' + guest : '')) + '">' +
+        thumbHtml(thumb, 'ivh-next-thumb', 'none') +
+        '<div class="ivh-next-body"><div class="ivh-label-sm ivh-next-kicker">' + top + '</div>' +
+        '<div class="ivh-label-sm ' + (s === 'live' ? 'ivh-live-txt' : 'ivh-prem') + '">' + esc(line) + '</div>' +
+        '<div class="ivh-next-title">' + esc(title) + '</div>' +
+        (guest ? '<div class="ivh-next-guest">' + esc(guest) + '</div>' : '') + '</div>' +
+      '</a>';
+    next.hidden = false;
+    scheduleFit();
+  }
+  function premTick() {
+    if (document.hidden) return;
+    if (dropStartedHolds()) paint(); else drawPrems();
+  }
+  getJSON('youtube-premieres.json').then(function (d) {
+    prems = ((d && d.premieres) || []).slice().sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); });
+    if (!prems.length) return;
+    drawPrems();
+    setInterval(premTick, 20000);
+    document.addEventListener('visibilitychange', premTick);
+  })['catch'](function () {});
 
   freeState = 1;
   getJSON('episodes-index.json').then(function (d) {
