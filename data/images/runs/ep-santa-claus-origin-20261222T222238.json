@@ -1,0 +1,25 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-santa-claus-origin",
+ "bytes_added": 864249,
+ "copied": [
+  {
+   "bytes_added": 864249,
+   "h": 720,
+   "key": "sq/vi-fg-ifoz3a-q/maxresdefault",
+   "url": "https://i.ytimg.com/vi/fG-ifOz3a_Q/maxresdefault.jpg",
+   "w": 1280,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-12-22T22:22:43+00:00",
+ "skipped": [],
+ "started": "2026-12-22T22:22:38+00:00"
+}
