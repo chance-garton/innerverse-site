@@ -1,0 +1,50 @@
+/* ---- Home hero: a second premiere card (src/js/home.js "YouTube premieres in the hero") ----
+   2026-12-22, Chance (double feature day): "so both premieres are there for a visitor". The big card at the
+   lower left of the photo keeps showing the newest episode; another premiere gets this smaller card at the
+   lower right, over the shoulder and clear of the face (the spot Chance circled). Under the big card on a
+   tablet; under the newest episode on a phone. */
+.ivh-next-wrap{position:absolute;right:-72px;bottom:0;width:224px;display:flex;flex-direction:column;gap:10px;z-index:2;}
+.ivh-next-wrap[hidden]{display:none!important;}
+.ivh-next-eyebrow{padding-left:2px;}
+#iv-home-root .ivh-next{display:flex;flex-direction:column;gap:9px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--ink);box-shadow:var(--shadow-card);transition:border-color .2s ease;}
+#iv-home-root .ivh-next:hover{border-color:var(--lapis);}
+.ivh-next .ivh-thumb{border-radius:8px;border:0;}
+.ivh-next-body{display:flex;flex-direction:column;gap:5px;padding:2px 4px 4px;min-width:0;}
+.ivh-next-title{font-family:var(--font-sans);font-weight:600;font-size:14px;line-height:1.38;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.ivh-next-guest{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:16px;line-height:1.2;color:var(--lapis-lit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* Live now (both cards): a red dot that pulses, red words, a red edge. */
+.ivh-live-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ff3b30;vertical-align:1px;animation:ivhLiveDot 1.6s ease-out infinite;}
+@keyframes ivhLiveDot{0%{box-shadow:0 0 0 0 rgba(255,59,48,0.55);}100%{box-shadow:0 0 0 8px rgba(255,59,48,0);}}
+.ivh-live-txt,.ivh-label-sm.ivh-live-txt,.ivh-next-wrap.is-live .ivh-next-eyebrow,.ivh-latest-wrap.is-live .ivh-latest-eyebrow{color:#ff6b5f;}
+#iv-home-root .ivh-next-wrap.is-live .ivh-next,#iv-home-root .ivh-latest-wrap.is-live .ivh-latest{border-color:rgba(255,59,48,0.6);}
+@media (prefers-reduced-motion:reduce){.ivh-live-dot{animation:none;}}
+
+/* Laptop widths: the photo is smaller and the hero's side margin narrower, so both cards slim down and this
+   one lies flat (picture beside the words), low enough to stay off the face. */
+@media (min-width:1025px) and (max-width:1280px){
+  .ivh-art:has(.ivh-next-wrap:not([hidden])) .ivh-latest-wrap #ivh-latest{width:262px;}
+  .ivh-next-wrap{right:-36px;width:258px;}
+  #iv-home-root .ivh-next{flex-direction:row;align-items:center;gap:10px;padding:8px;}
+  .ivh-next .ivh-thumb{flex:0 0 88px;border-radius:6px;}
+  .ivh-next-body{padding:0;gap:4px;}
+  .ivh-next-body .ivh-label-sm{font-size:10px;letter-spacing:1.2px;line-height:1.3;}
+  .ivh-next-title{font-size:13px;line-height:1.32;}
+  .ivh-next-guest{font-size:14px;}
+}
+/* Tablet: under the big card, the same width, lying flat. */
+@media (max-width:1024px){
+  .ivh-next-wrap{position:relative;right:auto;bottom:auto;width:auto;max-width:520px;margin:16px auto 0;padding:0 4px;box-sizing:content-box;}
+  #iv-home-root .ivh-next{flex-direction:row;align-items:center;gap:14px;padding:10px;}
+  .ivh-next .ivh-thumb{flex:0 0 150px;}
+  .ivh-next-body{padding:0;}
+}
+/* Phone: right under the newest episode, before the search. */
+@media (max-width:700px){
+  .ivh-next-wrap{order:1;max-width:none;margin:18px 20px 0;padding:0;}
+  #iv-home-root .ivh-next{gap:12px;padding:8px;}
+  .ivh-next .ivh-thumb{flex:0 0 112px;}
+  .ivh-next-body .ivh-label-sm{font-size:10px;letter-spacing:1.4px;line-height:1.3;}
+  .ivh-next-title{font-size:14px;line-height:1.32;}
+  .ivh-next-guest{font-size:15px;}
+}
