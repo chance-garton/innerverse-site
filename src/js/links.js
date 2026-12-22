@@ -254,6 +254,7 @@
       var started = now >= at, live = started && !aired;
       var chip = c.querySelector('.ivlk-prem-left'), cta = c.querySelector('.ivlk-prem-cta');
       c.classList.toggle('is-live', live);
+      c.classList.toggle('is-aired', aired);
       set(c.querySelector('.ivlk-prem-badge-t'), aired ? 'Just aired' : live ? 'Live now' : 'Premiere');
       set(c.querySelector('.ivlk-prem-when'), aired ? 'Watch it now on YouTube' : live ? 'Premiering now on YouTube'
         : (when(at) || c.querySelector('.ivlk-prem-when').textContent));
