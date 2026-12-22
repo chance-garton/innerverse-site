@@ -1,0 +1,50 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-charlie-robinson-octopus-population-control",
+ "bytes_added": 1213574,
+ "copied": [
+  {
+   "bytes_added": 592575,
+   "h": 941,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-charlie-robinson-octopus-population-control/eugenics-never-ended-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/charlie-robinson-octopus-population-control/eugenics-never-ended-thumbnail.jpg",
+   "w": 1672,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 489820,
+   "h": 1254,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-charlie-robinson-octopus-population-control/eugenics-never-ended-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/charlie-robinson-octopus-population-control/eugenics-never-ended-square.jpg",
+   "w": 1254,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  },
+  {
+   "bytes_added": 131179,
+   "h": 536,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-charlie-robinson-octopus-population-control/charlie-robinson",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/charlie-robinson-octopus-population-control/charlie-robinson.jpg",
+   "w": 536,
+   "widths": [
+    300,
+    500
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-12-22T15:13:43+00:00",
+ "skipped": [],
+ "started": "2026-12-22T15:13:33+00:00"
+}

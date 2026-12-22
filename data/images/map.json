@@ -27055,6 +27055,81 @@
    1500
   ]
  },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/charlie-robinson-octopus-population-control/charlie-robinson.jpg": {
+  "bytes": {
+   "orig.jpg": 86809,
+   "w300.webp": 13552,
+   "w500.webp": 30818
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp"
+  ],
+  "h": 536,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-charlie-robinson-octopus-population-control/charlie-robinson",
+  "w": 536,
+  "widths": [
+   300,
+   500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/charlie-robinson-octopus-population-control/eugenics-never-ended-square.jpg": {
+  "bytes": {
+   "orig.jpg": 325864,
+   "w1000.webp": 76602,
+   "w300.webp": 12802,
+   "w500.webp": 26130,
+   "w750.webp": 48422
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 1254,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-charlie-robinson-octopus-population-control/eugenics-never-ended-square",
+  "w": 1254,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/charlie-robinson-octopus-population-control/eugenics-never-ended-thumbnail.jpg": {
+  "bytes": {
+   "orig.jpg": 364237,
+   "w1000.webp": 55860,
+   "w1500.webp": 107608,
+   "w300.webp": 10118,
+   "w500.webp": 19830,
+   "w750.webp": 34922
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp",
+   "w1500.webp"
+  ],
+  "h": 941,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-charlie-robinson-octopus-population-control/eugenics-never-ended-thumbnail",
+  "w": 1672,
+  "widths": [
+   300,
+   500,
+   750,
+   1000,
+   1500
+  ]
+ },
  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/doctor-craig-koniver/electric-oceans-song-cover.jpg": {
   "bytes": {
    "orig.jpg": 1204240,
