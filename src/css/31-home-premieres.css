@@ -6,6 +6,7 @@
 .ivh-next-wrap{position:absolute;right:-92px;bottom:0;width:224px;display:flex;flex-direction:column;gap:10px;z-index:2;}
 .ivh-next-wrap[hidden]{display:none!important;}
 .ivh-next-eyebrow{padding-left:2px;}
+.ivh-next-kicker{display:none;}
 #iv-home-root .ivh-next{display:flex;flex-direction:column;gap:9px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--ink);box-shadow:var(--shadow-card);transition:border-color .2s ease;}
 #iv-home-root .ivh-next:hover{border-color:var(--lapis);}
 .ivh-next .ivh-thumb{border-radius:8px;border:0;}
@@ -20,13 +21,16 @@
 #iv-home-root .ivh-next-wrap.is-live .ivh-next,#iv-home-root .ivh-latest-wrap.is-live .ivh-latest{border-color:rgba(255,59,48,0.6);}
 @media (prefers-reduced-motion:reduce){.ivh-live-dot{animation:none;}}
 
-/* Laptop widths: the photo is smaller and the hero's side margin narrower, so both cards slim down and this
-   one lies flat (picture beside the words), low enough to stay off the face. */
+/* Laptop widths: the photo is smaller and the side margin narrower, so both cards slim down and this one lies
+   flat (picture beside the words), low enough to stay off the face. Its label moves inside the card, since
+   above it would sit on the shirt. */
 @media (min-width:1025px) and (max-width:1280px){
-  .ivh-art:has(.ivh-next-wrap:not([hidden])) .ivh-latest-wrap #ivh-latest{width:262px;}
-  .ivh-next-wrap{right:-36px;width:258px;}
-  #iv-home-root .ivh-next{flex-direction:row;align-items:center;gap:10px;padding:8px;}
-  .ivh-next .ivh-thumb{flex:0 0 88px;border-radius:6px;}
+  .ivh-art:has(.ivh-next-wrap:not([hidden])) .ivh-latest-wrap #ivh-latest{width:248px;}
+  .ivh-next-wrap{right:-36px;width:284px;}
+  .ivh-next-wrap .ivh-next-eyebrow{display:none;}
+  .ivh-next-kicker{display:block;}
+  #iv-home-root .ivh-next{flex-direction:row;align-items:center;gap:12px;padding:8px;}
+  .ivh-next .ivh-thumb{flex:0 0 100px;border-radius:6px;}
   .ivh-next-body{padding:0;gap:4px;}
   .ivh-next-body .ivh-label-sm{font-size:10px;letter-spacing:1.2px;line-height:1.3;}
   .ivh-next-title{font-size:13px;line-height:1.32;}

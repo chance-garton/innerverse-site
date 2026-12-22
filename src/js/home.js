@@ -622,13 +622,11 @@
     for (k in ip) if (Date.parse(ip[k].at) === at) return k;
     return '';
   }
-  /* "Premieres Wednesday, December 23 at 7:00 PM Central", worded as a held page's own premiere line. */
-  function premLine(p, slug) {
-    var hold = (window.IV_PREMIERES || {})[slug];
-    if (hold && hold.text) return hold.text;
+  /* "Premieres Wed, Dec 23 at 7:00 PM Central" (the site gives premiere times in Central). */
+  function premLine(p) {
     var d = new Date(Date.parse(p.at));
     try {
-      return 'Premieres ' + d.toLocaleDateString('en-US', { timeZone: CENTRAL, weekday: 'long', month: 'long', day: 'numeric' }) +
+      return 'Premieres ' + d.toLocaleDateString('en-US', { timeZone: CENTRAL, weekday: 'short', month: 'short', day: 'numeric' }) +
         ' at ' + d.toLocaleTimeString('en-US', { timeZone: CENTRAL, hour: 'numeric', minute: '2-digit' }) + ' Central';
     } catch (e) { return 'Premiere coming up'; }
   }
@@ -681,7 +679,7 @@
     var guest = e ? guestLine(e) : '';
     var leftComing = heroFree && (heroPrem || (mine && mine.s === 'soon'));
     var top = s === 'live' ? DOT + 'Live now' : s === 'aired' ? 'Just aired' : (leftComing ? 'Also coming up' : 'Coming up');
-    var line = s === 'live' ? 'Premiering now on YouTube' : s === 'aired' ? 'Watch it now' : premLine(p, other.slug);
+    var line = s === 'live' ? 'Premiering now on YouTube' : s === 'aired' ? 'Watch it now' : premLine(p);
     var sig = [href, s, top, line, title].join('|');
     if (sig === nextSig) return;
     nextSig = sig;
@@ -692,7 +690,8 @@
       '<a class="ivh-next" href="' + esc(href) + '"' + (e ? '' : ' target="_blank" rel="noopener"') +
         ' aria-label="' + esc((s === 'live' ? 'Premiering now: ' : s === 'aired' ? 'Just aired: ' : line + ': ') + title + (guest ? ' with ' + guest : '')) + '">' +
         thumbHtml(thumb, 'ivh-next-thumb', 'none') +
-        '<div class="ivh-next-body"><div class="ivh-label-sm ' + (s === 'live' ? 'ivh-live-txt' : 'ivh-prem') + '">' + esc(line) + '</div>' +
+        '<div class="ivh-next-body"><div class="ivh-label-sm ivh-next-kicker">' + top + '</div>' +
+        '<div class="ivh-label-sm ' + (s === 'live' ? 'ivh-live-txt' : 'ivh-prem') + '">' + esc(line) + '</div>' +
         '<div class="ivh-next-title">' + esc(title) + '</div>' +
         (guest ? '<div class="ivh-next-guest">' + esc(guest) + '</div>' : '') + '</div>' +
       '</a>';
