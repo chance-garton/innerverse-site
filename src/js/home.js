@@ -622,18 +622,15 @@
     for (k in ip) if (Date.parse(ip[k].at) === at) return k;
     return '';
   }
-  function centralDay(ms) {
-    try { return new Date(ms).toLocaleDateString('en-CA', { timeZone: CENTRAL }); } catch (e) { return ''; }
-  }
-  /* "Today · 7:00 PM Central", "Tomorrow · ...", else "Sat, Dec 27 · ..." (the site gives premiere times in Central). */
-  function premWhen(ms) {
-    var d = new Date(ms), day = centralDay(ms), now = Date.now(), w, t;
+  /* "Premieres Wednesday, December 23 at 7:00 PM Central", worded as a held page's own premiere line. */
+  function premLine(p, slug) {
+    var hold = (window.IV_PREMIERES || {})[slug];
+    if (hold && hold.text) return hold.text;
+    var d = new Date(Date.parse(p.at));
     try {
-      t = d.toLocaleTimeString('en-US', { timeZone: CENTRAL, hour: 'numeric', minute: '2-digit' });
-      w = day === centralDay(now) ? 'Today' : day === centralDay(now + 864e5) ? 'Tomorrow'
-        : d.toLocaleDateString('en-US', { timeZone: CENTRAL, weekday: 'short', month: 'short', day: 'numeric' });
-    } catch (e) { return ''; }
-    return w + ' \u00b7 ' + t + ' Central';
+      return 'Premieres ' + d.toLocaleDateString('en-US', { timeZone: CENTRAL, weekday: 'long', month: 'long', day: 'numeric' }) +
+        ' at ' + d.toLocaleTimeString('en-US', { timeZone: CENTRAL, hour: 'numeric', minute: '2-digit' }) + ' Central';
+    } catch (e) { return 'Premiere coming up'; }
   }
   /* A held page stops being "coming" at its start (window.ivPremiere); the lists were made before, so redraw. */
   function dropStartedHolds() {
@@ -684,7 +681,7 @@
     var guest = e ? guestLine(e) : '';
     var leftComing = heroFree && (heroPrem || (mine && mine.s === 'soon'));
     var top = s === 'live' ? DOT + 'Live now' : s === 'aired' ? 'Just aired' : (leftComing ? 'Also coming up' : 'Coming up');
-    var line = s === 'live' ? 'Premiering now on YouTube' : s === 'aired' ? 'Watch it now' : 'Premieres ' + premWhen(Date.parse(p.at));
+    var line = s === 'live' ? 'Premiering now on YouTube' : s === 'aired' ? 'Watch it now' : premLine(p, other.slug);
     var sig = [href, s, top, line, title].join('|');
     if (sig === nextSig) return;
     nextSig = sig;
@@ -693,7 +690,7 @@
     next.innerHTML =
       '<div class="ivh-label ivh-next-eyebrow">' + top + '</div>' +
       '<a class="ivh-next" href="' + esc(href) + '"' + (e ? '' : ' target="_blank" rel="noopener"') +
-        ' aria-label="' + esc((s === 'live' ? 'Premiering now: ' : s === 'aired' ? 'Just aired: ' : 'Premieres ' + premWhen(Date.parse(p.at)) + ': ') + title + (guest ? ' with ' + guest : '')) + '">' +
+        ' aria-label="' + esc((s === 'live' ? 'Premiering now: ' : s === 'aired' ? 'Just aired: ' : line + ': ') + title + (guest ? ' with ' + guest : '')) + '">' +
         thumbHtml(thumb, 'ivh-next-thumb', 'none') +
         '<div class="ivh-next-body"><div class="ivh-label-sm ' + (s === 'live' ? 'ivh-live-txt' : 'ivh-prem') + '">' + esc(line) + '</div>' +
         '<div class="ivh-next-title">' + esc(title) + '</div>' +

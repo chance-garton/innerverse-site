@@ -3,7 +3,7 @@
    lower left of the photo keeps showing the newest episode; another premiere gets this smaller card at the
    lower right, over the shoulder and clear of the face (the spot Chance circled). Under the big card on a
    tablet; under the newest episode on a phone. */
-.ivh-next-wrap{position:absolute;right:-72px;bottom:0;width:224px;display:flex;flex-direction:column;gap:10px;z-index:2;}
+.ivh-next-wrap{position:absolute;right:-92px;bottom:0;width:224px;display:flex;flex-direction:column;gap:10px;z-index:2;}
 .ivh-next-wrap[hidden]{display:none!important;}
 .ivh-next-eyebrow{padding-left:2px;}
 #iv-home-root .ivh-next{display:flex;flex-direction:column;gap:9px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--ink);box-shadow:var(--shadow-card);transition:border-color .2s ease;}
