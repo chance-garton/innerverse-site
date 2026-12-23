@@ -945,11 +945,14 @@
     if (g.substack) links.push(['Substack', g.substack]);
     if (g.books) links.push(['Books', g.books]);
     if (g.socials) links.push(['Socials', g.socials]);
-    /* The guest's own shop, by name, with an optional line under it (a coupon code for listeners). */
-    var shopRow = g.shop
-      ? '<div><span class="iv-guest-link-label">Shop</span> <a href="' + esc(g.shop) + '" target="_blank" rel="noopener">' + esc(g.shopName || linkText(g.shop)) + '</a>' +
-        (g.shopNote ? '<span class="iv-guest-link-note">' + esc(g.shopNote) + '</span>' : '') + '</div>'
-      : '';
+    /* The guest's own shop and research pages, by name, each with an optional line under it
+       (a coupon code for listeners, say). */
+    var namedRows = [['Shop', 'shop'], ['Research', 'research']].map(function (l) {
+      var u = g[l[1]], note = g[l[1] + 'Note'];
+      if (!u) return '';
+      return '<div><span class="iv-guest-link-label">' + l[0] + '</span> <a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(g[l[1] + 'Name'] || linkText(u)) + '</a>' +
+        (note ? '<span class="iv-guest-link-note">' + esc(note) + '</span>' : '') + '</div>';
+    }).join('');
     var first = (g.name || '').split(' ')[0];
     return '' +
       (g.role ? '<div class="iv-guest-subtitle">' + esc(g.role) + '</div>' : '') +
@@ -958,7 +961,7 @@
       '<a class="iv-guest-allbtn iv-guest-alllink" data-guest-id="' + esc(g.id) + '" data-guest-first="' + esc(first) + '" data-guest-name="' + esc(g.name) + '" style="display:none"></a>' +
       '<div class="iv-guest-links">' + links.map(function (l) {
         return '<div><span class="iv-guest-link-label">' + esc(l[0]) + '</span> <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(linkText(l[1])) + '</a></div>';
-      }).join('') + shopRow + '</div>';
+      }).join('') + namedRows + '</div>';
   }
 
   /* The photo + name rows are rendered for a single guest too, otherwise
@@ -3065,7 +3068,8 @@
                     bio: gf['Bio'] || '', slug: gf['Guest Page Slug'] || '', website: gf['Website URL'] || '',
                     youtube: gf['YouTube URL'] || '', substack: gf['Substack URL'] || '',
                     books: gf['Books URL'] || '', socials: gf['Socials URL'] || '',
-                    shop: gf['Shop URL'] || '', shopName: gf['Shop Name'] || '', shopNote: gf['Shop Note'] || ''
+                    shop: gf['Shop URL'] || '', shopName: gf['Shop Name'] || '', shopNote: gf['Shop Note'] || '',
+                    research: gf['Research URL'] || '', researchName: gf['Research Name'] || '', researchNote: gf['Research Note'] || ''
                   };
                 }).filter(function (g) { return g.name; });
                 document.getElementById('iv-guest-slot').outerHTML = buildGuestCard(guests);
