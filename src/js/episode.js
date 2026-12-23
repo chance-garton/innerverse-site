@@ -945,6 +945,11 @@
     if (g.substack) links.push(['Substack', g.substack]);
     if (g.books) links.push(['Books', g.books]);
     if (g.socials) links.push(['Socials', g.socials]);
+    /* The guest's own shop, by name, with an optional line under it (a coupon code for listeners). */
+    var shopRow = g.shop
+      ? '<div><span class="iv-guest-link-label">Shop</span> <a href="' + esc(g.shop) + '" target="_blank" rel="noopener">' + esc(g.shopName || linkText(g.shop)) + '</a>' +
+        (g.shopNote ? '<span class="iv-guest-link-note">' + esc(g.shopNote) + '</span>' : '') + '</div>'
+      : '';
     var first = (g.name || '').split(' ')[0];
     return '' +
       (g.role ? '<div class="iv-guest-subtitle">' + esc(g.role) + '</div>' : '') +
@@ -953,7 +958,7 @@
       '<a class="iv-guest-allbtn iv-guest-alllink" data-guest-id="' + esc(g.id) + '" data-guest-first="' + esc(first) + '" data-guest-name="' + esc(g.name) + '" style="display:none"></a>' +
       '<div class="iv-guest-links">' + links.map(function (l) {
         return '<div><span class="iv-guest-link-label">' + esc(l[0]) + '</span> <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(linkText(l[1])) + '</a></div>';
-      }).join('') + '</div>';
+      }).join('') + shopRow + '</div>';
   }
 
   /* The photo + name rows are rendered for a single guest too, otherwise
@@ -3059,7 +3064,8 @@
                     name: gf['Name'] || '', portrait: gf['Portrait URL'] || '', role: gf['Role'] || '',
                     bio: gf['Bio'] || '', slug: gf['Guest Page Slug'] || '', website: gf['Website URL'] || '',
                     youtube: gf['YouTube URL'] || '', substack: gf['Substack URL'] || '',
-                    books: gf['Books URL'] || '', socials: gf['Socials URL'] || ''
+                    books: gf['Books URL'] || '', socials: gf['Socials URL'] || '',
+                    shop: gf['Shop URL'] || '', shopName: gf['Shop Name'] || '', shopNote: gf['Shop Note'] || ''
                   };
                 }).filter(function (g) { return g.name; });
                 document.getElementById('iv-guest-slot').outerHTML = buildGuestCard(guests);

@@ -554,6 +554,12 @@ def guest_panel_inner(g):
     for label, key in (("Website", "website"), ("YouTube", "youtube"), ("Substack", "substack"), ("Books", "books"), ("Socials", "socials")):
         if g.get(key):
             links.append((label, g[key]))
+    # The guest's own shop, by name, with an optional line under it (a coupon code for listeners).
+    shop_row = ""
+    if g.get("shop"):
+        shop_row = ('<div><span class="iv-guest-link-label">Shop</span> <a href="' + esc(g["shop"]) + '" target="_blank" rel="noopener">'
+                    + esc(g.get("shopName") or link_text(g["shop"])) + "</a>"
+                    + ('<span class="iv-guest-link-note">' + esc(g["shopNote"]) + "</span>" if g.get("shopNote") else "") + "</div>")
     first = (g["name"] or "").split(" ")[0]
     allbtn = ""
     if g["id"] != HOST_GUEST_ID and norm_name(g["name"]) != "chance garton":
@@ -568,7 +574,7 @@ def guest_panel_inner(g):
         '<div class="iv-guest-divider"></div>' + allbtn +
         '<div class="iv-guest-links">' + "".join(
             '<div><span class="iv-guest-link-label">' + esc(l) + '</span> <a href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(link_text(h)) + "</a></div>"
-            for l, h in links) + "</div>"
+            for l, h in links) + shop_row + "</div>"
     )
 
 
@@ -888,7 +894,8 @@ def guests_for(r, file):
             continue
         out.append({"id": gid, "name": g.get("Name") or "", "portrait": g.get("Portrait URL") or "", "role": g.get("Role") or "",
                     "bio": g.get("Bio") or "", "website": g.get("Website URL") or "", "youtube": g.get("YouTube URL") or "",
-                    "substack": g.get("Substack URL") or "", "books": g.get("Books URL") or "", "socials": g.get("Socials URL") or ""})
+                    "substack": g.get("Substack URL") or "", "books": g.get("Books URL") or "", "socials": g.get("Socials URL") or "",
+                    "shop": g.get("Shop URL") or "", "shopName": g.get("Shop Name") or "", "shopNote": g.get("Shop Note") or ""})
     return out
 
 
