@@ -554,6 +554,14 @@ def guest_panel_inner(g):
     for label, key in (("Website", "website"), ("YouTube", "youtube"), ("Substack", "substack"), ("Books", "books"), ("Socials", "socials")):
         if g.get(key):
             links.append((label, g[key]))
+    # The guest's own shop and research pages, by name, each with an optional line under it
+    # (a coupon code for listeners, say).
+    named_rows = ""
+    for label, key in (("Shop", "shop"), ("Research", "research")):
+        if g.get(key):
+            named_rows += ('<div><span class="iv-guest-link-label">' + label + '</span> <a href="' + esc(g[key]) + '" target="_blank" rel="noopener">'
+                           + esc(g.get(key + "Name") or link_text(g[key])) + "</a>"
+                           + ('<span class="iv-guest-link-note">' + esc(g[key + "Note"]) + "</span>" if g.get(key + "Note") else "") + "</div>")
     first = (g["name"] or "").split(" ")[0]
     allbtn = ""
     if g["id"] != HOST_GUEST_ID and norm_name(g["name"]) != "chance garton":
@@ -568,7 +576,7 @@ def guest_panel_inner(g):
         '<div class="iv-guest-divider"></div>' + allbtn +
         '<div class="iv-guest-links">' + "".join(
             '<div><span class="iv-guest-link-label">' + esc(l) + '</span> <a href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(link_text(h)) + "</a></div>"
-            for l, h in links) + "</div>"
+            for l, h in links) + named_rows + "</div>"
     )
 
 
@@ -888,7 +896,9 @@ def guests_for(r, file):
             continue
         out.append({"id": gid, "name": g.get("Name") or "", "portrait": g.get("Portrait URL") or "", "role": g.get("Role") or "",
                     "bio": g.get("Bio") or "", "website": g.get("Website URL") or "", "youtube": g.get("YouTube URL") or "",
-                    "substack": g.get("Substack URL") or "", "books": g.get("Books URL") or "", "socials": g.get("Socials URL") or ""})
+                    "substack": g.get("Substack URL") or "", "books": g.get("Books URL") or "", "socials": g.get("Socials URL") or "",
+                    "shop": g.get("Shop URL") or "", "shopName": g.get("Shop Name") or "", "shopNote": g.get("Shop Note") or "",
+                    "research": g.get("Research URL") or "", "researchName": g.get("Research Name") or "", "researchNote": g.get("Research Note") or ""})
     return out
 
 
