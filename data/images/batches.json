@@ -792,8 +792,9 @@
   ]
  },
  "ep-astroherbalism-capricorn": {
-  "what": "Square song cover for the Capricorn Astro-Herbalism episode",
+  "what": "Thumbnail and square song cover for the Capricorn Astro-Herbalism episode",
   "images": [
+   "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-capricorn/capricorn-herbs-thumbnail.jpg",
    "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-capricorn/down-to-go-up-cover.jpg"
   ]
  }
