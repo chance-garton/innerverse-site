@@ -107,7 +107,7 @@ def row(s, n, dates):
         + cover +
         '<div class="ivm-main"><span class="ivm-title">' + esc(title) + "</span>"
         '<a class="ivm-ep" href="' + esc(url(s.get("href") or "/episodes/" + ep)) + '">' + esc(ep_title) + "</a></div>"
-        '<span class="ivm-date">' + esc(month_year(dates.get(ep))) + "</span>"
+        '<span class="ivm-date">' + esc(month_year(s.get("date") or dates.get(ep))) + "</span>"
         '<span class="ivm-acts"><button type="button" class="ivm-act ivm-share" aria-label="Copy a link to ' + esc(title) + '">' + I_LINK + "</button>"
         # The heart is in every row from the start: it saves for a Plus+ member and opens the Plus+ pitch for anyone else.
         '<button type="button" class="ivm-act ivm-heart" aria-pressed="false" aria-label="Save ' + esc(title) + ' to My library">' + I_HEART + "</button></span>"
@@ -134,7 +134,7 @@ def featured_html(s, dates):
     art = iv_img(s.get("art") or "", 750)
     has_ly = bool(s.get("lyrics"))
     kick = "Featured song" + ('<span class="ivm-feat-wl"> &middot; with lyrics</span>' if has_ly else "")
-    meta = clock(s.get("seconds")) + ((" &middot; " + esc(month_year(dates.get(ep)))) if dates.get(ep) else "")
+    meta = clock(s.get("seconds")) + ((" &middot; " + esc(month_year(s.get("date") or dates.get(ep)))) if s.get("date") or dates.get(ep) else "")
     return (
         '<section class="ivm-feat' + (" ivm-feat-ly" if has_ly else "") + '" id="ivm-feat" data-id="' + esc(sid) + '" aria-labelledby="ivm-feat-h">'
         '<div class="ivm-feat-side">'
@@ -182,6 +182,7 @@ def build(episodes):
     """episodes: the free index's list (slug, date, thumb), for each song's air date."""
     songs, source = load_songs()
     dates = {e["slug"]: e.get("date") or "" for e in episodes}
+    # a song's own "date" wins over its episode's air date (2026-12-30, Saturnalia Caroling: the Santa documentary's date)
     # members-only episodes (Inner Circle, 2026-12-07) are not in the free index: use the song's own air date
     for x in songs:
         if x.get("episode") and not dates.get(x["episode"]) and x.get("added"):

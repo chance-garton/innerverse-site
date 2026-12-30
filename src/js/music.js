@@ -554,7 +554,7 @@
       '<button type="button" class="ivm-play" aria-label="Play ' + esc(s.title) + '"><span class="ivm-num">' + n + '</span><span class="ivm-ico">' + I_PLAY + '</span><span class="ivm-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
       (art ? '<img class="ivm-cover" src="' + esc(art) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' : '<span class="ivm-cover ivm-cover-none"></span>') +
       '<div class="ivm-main"><span class="ivm-title">' + esc(s.title) + '</span><a class="ivm-ep" href="' + esc(s.href || '/episodes/' + encodeURIComponent(s.episode || '')) + '">' + esc(s.episodeTitle) + '</a></div>' +
-      '<span class="ivm-date">' + esc(monthYear(dates[s.episode] || s.added)) + '</span>' +
+      '<span class="ivm-date">' + esc(monthYear(s.date || dates[s.episode] || s.added)) + '</span>' +
       '<span class="ivm-acts"><button type="button" class="ivm-act ivm-share" aria-label="Copy a link to ' + esc(s.title) + '">' + I_LINK + '</button>' +
         '<button type="button" class="ivm-act ivm-heart" aria-pressed="false" aria-label="Save ' + esc(s.title) + ' to My library">' + I_HEART + '</button></span>' +
       '<span class="ivm-len">' + clock(s.seconds) + '</span></li>';
