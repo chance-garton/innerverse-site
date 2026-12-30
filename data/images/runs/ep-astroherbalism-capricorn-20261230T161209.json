@@ -1,0 +1,27 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-astroherbalism-capricorn",
+ "bytes_added": 776340,
+ "copied": [
+  {
+   "bytes_added": 776340,
+   "h": 720,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-astroherbalism-capricorn/capricorn-herbs-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-capricorn/capricorn-herbs-thumbnail.jpg",
+   "w": 1280,
+   "widths": [
+    300,
+    500,
+    750,
+    1000
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-12-30T16:12:15+00:00",
+ "skipped": [
+  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-capricorn/down-to-go-up-cover.jpg"
+ ],
+ "started": "2026-12-30T16:12:09+00:00"
+}

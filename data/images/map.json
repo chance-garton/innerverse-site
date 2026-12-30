@@ -26971,6 +26971,32 @@
    300
   ]
  },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-capricorn/capricorn-herbs-thumbnail.jpg": {
+  "bytes": {
+   "orig.jpg": 469934,
+   "w1000.webp": 144506,
+   "w300.webp": 20056,
+   "w500.webp": 48552,
+   "w750.webp": 93292
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp"
+  ],
+  "h": 720,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-astroherbalism-capricorn/capricorn-herbs-thumbnail",
+  "w": 1280,
+  "widths": [
+   300,
+   500,
+   750,
+   1000
+  ]
+ },
  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/astroherbalism-capricorn/down-to-go-up-cover.jpg": {
   "bytes": {
    "orig.jpg": 864047,
