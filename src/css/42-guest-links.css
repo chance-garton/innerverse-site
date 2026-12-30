@@ -1,0 +1,11 @@
+/* The guests of a many-guest video, each linked to their full episode (build_guest_links in build/episode.py) */
+html.iv-2026 .iv-gl{margin:36px 0 44px;}
+html.iv-2026 .iv-gl-list{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+html.iv-2026 .iv-gl-list li{margin:0;padding:0;}
+html.iv-2026 .iv-gl-row{box-sizing:border-box;display:flex;align-items:center;gap:14px;height:100%;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:border-color .2s ease;}
+html.iv-2026 .iv-gl-row:hover,html.iv-2026 .iv-gl-row:focus-visible{border-color:var(--lapis-lit);}
+html.iv-2026 .iv-gl-row img{flex:none;width:112px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;margin:0;}
+html.iv-2026 .iv-gl-text{min-width:0;display:flex;flex-direction:column;gap:3px;font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;}
+html.iv-2026 .iv-gl-name{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink);}
+html.iv-2026 .iv-gl-title{font-size:13px;line-height:1.4;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+@media (max-width:760px){html.iv-2026 .iv-gl-list{grid-template-columns:minmax(0,1fr);}}

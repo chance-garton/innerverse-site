@@ -966,6 +966,24 @@ def build_notes(slug):
     )
 
 
+def build_guest_links(slug):
+    """Who appears in a many-guest video, in order of appearance, each linked to
+    their full episode (2026-12-30, the 2026 season review). Data, a list of
+    {name, slug, title, thumb}: data/guest-links/<slug>.json. Pages without
+    that file are unchanged."""
+    path = os.path.join(_SITE_DATA, "guest-links", slug + ".json")
+    if not os.path.exists(path):
+        return ""
+    rows = "".join(
+        '<li><a class="iv-gl-row" href="' + esc(url("/episodes/" + g["slug"])) + '">'
+        '<img src="' + esc(iv_img(g["thumb"], 300)) + '" alt="" width="128" height="72" loading="lazy" decoding="async">'
+        '<span class="iv-gl-text"><span class="iv-gl-name">' + esc(g["name"]) + "</span>"
+        '<span class="iv-gl-title">' + esc(g["title"]) + "</span></span></a></li>"
+        for g in json.load(open(path, encoding="utf-8")))
+    return ('<section class="iv-gl"><div class="iv-section-label">In order of appearance</div>'
+            '<h2 class="iv-section-title">Hear their full episodes</h2><ol class="iv-gl-list">' + rows + "</ol></section>")
+
+
 def build_transcript(slug, page_url):
     """The transcript of the free cut (2026-11-22, Chance), closed until
     opened: every paragraph starts with its moment in the episode (a real ?t=
@@ -1079,6 +1097,7 @@ def render(slug, file, post, related, tags):
         + build_share_modal(f)
         + '<div class="iv-sticky-layout"><div class="iv-sticky-main">'
         + build_intro(f)
+        + ("" if upcoming else build_guest_links(slug))
         + build_plus_book_row(f)
         + (build_premiere_early(f) if upcoming else "")
         + build_chapters(chapters, build_locked_chapters(f), page_url)
