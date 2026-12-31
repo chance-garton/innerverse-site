@@ -48,7 +48,7 @@
   var EXTRA_FALLBACK = DATA + 'episodes-extra.json';   // the site's own copy (window.IV_EXTRA) comes first
   var EXTRA_URL = window.IV_EXTRA || EXTRA_FALLBACK;
   var IV_PLUS_ARCHIVE_BUILD = '2026-09-25b-plusgate';
-  var CHECKOUT_TRIAL = 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1';
+  var CHECKOUT_TRIAL = 'https://members.innerversepodcast.com/join?plan=monthly&trial=1';
 
   var PAGE = 24;
 
@@ -1040,9 +1040,9 @@
 
   var IV_WORKER_ORIGIN = 'https://innerverse-plus.chance-5da.workers.dev';
   var IV_SESSION_KEY = 'iv_session_token';
-  var CHECKOUT_TRIAL = 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1';
-  var CHECKOUT_MONTHLY = 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=0';
-  var CHECKOUT_YEARLY = 'https://innerverse-members.chance-5da.workers.dev/join?plan=yearly&trial=0';
+  var CHECKOUT_TRIAL = 'https://members.innerversepodcast.com/join?plan=monthly&trial=1';
+  var CHECKOUT_MONTHLY = 'https://members.innerversepodcast.com/join?plan=monthly&trial=0';
+  var CHECKOUT_YEARLY = 'https://members.innerversepodcast.com/join?plan=yearly&trial=0';
   /* Copied images load from R2 (image move, stage 3); anything else as before. */
   var ivR2 = function (u) { return (window.ivImgR2 && window.ivImgR2(u)) || u; }
   var PLUS_LOGO_URL = ivR2('https://images.innerversepodcast.com/sq/c3607ade-e087-4b27-af0f-e0913f4dc3d0/plus-asset/w300.webp');

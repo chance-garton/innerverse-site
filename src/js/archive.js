@@ -42,7 +42,7 @@
   var IV_ARCHIVE_BUILD = '2026-09-24f-archive';
 
   var PAGE = 24;
-  var CHECKOUT_TRIAL = 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1';
+  var CHECKOUT_TRIAL = 'https://members.innerversepodcast.com/join?plan=monthly&trial=1';
   /* Copied images load from R2 (image move, stage 3); anything else as before. */
   var ivR2 = function (u) { return (window.ivImgR2 && window.ivImgR2(u)) || u; }
   var PLUS_LOGO = ivR2('https://images.innerversepodcast.com/sq/c3607ade-e087-4b27-af0f-e0913f4dc3d0/plus-asset/w300.webp');

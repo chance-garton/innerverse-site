@@ -26,7 +26,7 @@
   var PORTRAIT_PHONE = ivR2('https://images.innerversepodcast.com/sq/0d1c6b4a-baa8-46a6-8e7a-7b5ad8f90fd5/chance-garton-hero-portrait/w500.webp');
   var HOST_IMG = (window.ivImg ? window.ivImg('https://images.innerversepodcast.com/sq/chance-garton-innerverse-site-main-data-images-incoming-site-photos-2026-11-22/chance-garton-tuning-fork/orig.jpg', 750) : '') || 'https://images.innerversepodcast.com/sq/chance-garton-innerverse-site-main-data-images-incoming-site-photos-2026-11-22/chance-garton-tuning-fork/orig.jpg';
   var PLUS_LOGO = ivR2('https://images.innerversepodcast.com/sq/c3607ade-e087-4b27-af0f-e0913f4dc3d0/plus-asset/w300.webp');
-  var CHECKOUT_TRIAL = 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1';
+  var CHECKOUT_TRIAL = 'https://members.innerversepodcast.com/join?plan=monthly&trial=1';
   var ABOUT_URL = '/about';
   var GUEST_SHOW = 'Chance Guest Spots';
   var SHOW_LABEL = { 'Chance Guest Spots': 'Chance on Other Podcasts' };
