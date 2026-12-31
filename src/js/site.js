@@ -52,18 +52,41 @@
       })
       .catch(function () { cb({ signedIn: false, entitled: false }); });
   }
+  /* The members' account page is on its own address and keeps its own sign-in. Opening it from here carries this
+     sign-in along after the # (never sent to a server; the page takes it out of the address at once), so a member
+     who is logged in here is not asked again. Logging out here signs that page out too, and the other way round. */
+  var IV_ACCOUNT = 'https://members.innerversepodcast.com';
+  function withSignIn(url) {
+    var t = getToken();
+    return t && /^[\w.=-]+$/.test(t) && url.indexOf(IV_ACCOUNT + '/account') === 0 ? url.split('#')[0] + '#iv_session=' + t : url;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="' + IV_ACCOUNT + '/account"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || !getToken()) return;
+    e.preventDefault(); window.location.href = withSignIn(a.href);
+  });
+  function signOutAccount(then) {
+    var f = document.createElement('iframe'), done = false;
+    function end() { if (done) return; done = true; if (then) then(); }
+    f.hidden = true; f.title = 'Signing out'; f.onload = end; f.onerror = end; f.src = IV_ACCOUNT + '/signout';
+    document.body.appendChild(f); setTimeout(end, 1500);
+  }
   function logout() {
     ['iv_session_token', 'iv_plus_entitled', 'iv_plus_email', 'iv_plus_name', 'iv_plus_source', 'iv_circle_face', 'iv_circle_face_key', 'iv_circle_face_at'].forEach(function (k) {
       try { window.localStorage.removeItem(k); } catch (e) {}
     });
   }
   captureSessionFragment();
+  if (window.location.hash === '#iv_signout') {   /* signed out on the account page */
+    logout();
+    if (window.history && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   window.ivMembership = {
     getToken: getToken, loginUrl: loginUrl, checkStatus: checkStatus, logout: logout,
     get accountUrl() {
       var src = null;
       try { src = window.localStorage.getItem('iv_plus_source'); } catch (e) {}
-      return src === 'patreon' ? 'https://www.patreon.com/settings/memberships' : 'https://members.innerversepodcast.com/account';
+      return src === 'patreon' ? 'https://www.patreon.com/settings/memberships' : IV_ACCOUNT + '/account';
     }
   };
 
@@ -210,8 +233,8 @@
     });
   }
 
-  function ivOpenAccount() { window.location.href = window.ivMembership.accountUrl; }
-  function ivDoLogout() { logout(); window.location.reload(); }
+  function ivOpenAccount() { window.location.href = withSignIn(window.ivMembership.accountUrl); }
+  function ivDoLogout() { logout(); signOutAccount(function () { window.location.reload(); }); }
 
   function wireLogin(nav) {
     function setOpen(wrap, on) {
