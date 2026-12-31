@@ -380,7 +380,7 @@ def not_found():
 # redraws it for signed-in and lapsed members, as on the old site.
 SUPPORT_OG = "https://images.innerversepodcast.com/sq/t-69fba4fde74674760d4a6655-1778099453966/chatgpt-image-may-6-2026-03-30-14-pm/orig.png"
 SUP_PLUS_ICON = "https://images.innerversepodcast.com/sq/0ea36d78-0ea0-4069-84c3-357546676fd8/plus-icon/orig.png"
-SUP_CHECKOUT = "https://innerverse-members.chance-5da.workers.dev/join?plan="
+SUP_CHECKOUT = "https://members.innerversepodcast.com/join?plan="
 SUP_PLATFORMS = [
     ("Patreon", "$9", "https://www.patreon.com/cw/innerverse", "Become a patron",
      "https://images.innerversepodcast.com/sq/4886f9a3-5af4-419b-ab75-ff31986fe08a/patreon/orig.png",
