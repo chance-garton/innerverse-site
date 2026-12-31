@@ -63,7 +63,7 @@
     get accountUrl() {
       var src = null;
       try { src = window.localStorage.getItem('iv_plus_source'); } catch (e) {}
-      return src === 'patreon' ? 'https://www.patreon.com/settings/memberships' : 'https://innerverseplus.memberful.com/account';
+      return src === 'patreon' ? 'https://www.patreon.com/settings/memberships' : 'https://innerverse-members.chance-5da.workers.dev/account';
     }
   };
 

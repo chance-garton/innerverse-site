@@ -416,7 +416,7 @@
   /* ---------------- not a member: what the heart is for, and the way in ---------------- */
   /* Opens over the page, so a song that is playing keeps playing. Someone signed in whose plan has
      lapsed is sent to /library, which carries the reactivate buttons. */
-  var TRIAL = 'https://innerverseplus.memberful.com/checkout?plan=149343';
+  var TRIAL = 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1';
   var pitchEl = null, pitchBack = null;
   function closePitch() {
     if (!pitchEl || pitchEl.hidden) return;

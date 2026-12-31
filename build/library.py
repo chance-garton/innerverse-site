@@ -16,9 +16,9 @@ The saved songs play in place with the Music page's own script
 from common import LIVE_ORIGIN, esc, footer, head, json_ld, nav, page, share_image, url
 from music import AUDIO_BASE, I_HEART, I_PLAY, SONGS_URL, load_songs
 
-TRIAL = "https://innerverseplus.memberful.com/checkout?plan=149343"
-MONTHLY = "https://innerverseplus.memberful.com/checkout?plan=149341"
-YEARLY = "https://innerverseplus.memberful.com/checkout?plan=149342"
+TRIAL = "https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1"
+MONTHLY = "https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=0"
+YEARLY = "https://innerverse-members.chance-5da.workers.dev/join?plan=yearly&trial=0"
 CHAT_SAVED = "https://circle.innerversepodcast.com/#room=saved"
 
 I_SEARCH = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>'

@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var API = 'https://innerverse-circle.chance-5da.workers.dev';
-  var PLUS = { trial: 'https://innerverseplus.memberful.com/checkout?plan=149343', month: 'https://innerverseplus.memberful.com/checkout?plan=149341', year: 'https://innerverseplus.memberful.com/checkout?plan=149342' };
+  var PLUS = { trial: 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1', month: 'https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=0', year: 'https://innerverse-members.chance-5da.workers.dev/join?plan=yearly&trial=0' };
   var TIERS = [[10000, '#E2557A'], [5000, '#EE8A3C'], [2500, '#D8AA3C'], [1000, '#4FBF8A'], [500, '#3FB6C9'], [0, '#5B8FE0']];
   var PRESETS = [500, 1000, 2500, 5000, 10000];
 
