@@ -1,0 +1,40 @@
+{
+ "base": "https://images.innerversepodcast.com",
+ "batch": "ep-innerverse-2026-in-review",
+ "bytes_added": 4073579,
+ "copied": [
+  {
+   "bytes_added": 1278403,
+   "h": 1440,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-innerverse-2026-in-review/best-year-yet-thumbnail",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/innerverse-2026-in-review/best-year-yet-thumbnail.jpg",
+   "w": 2560,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  },
+  {
+   "bytes_added": 2795176,
+   "h": 2160,
+   "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-innerverse-2026-in-review/2026-square",
+   "url": "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/innerverse-2026-in-review/2026-square.jpg",
+   "w": 2160,
+   "widths": [
+    300,
+    500,
+    750,
+    1000,
+    1500
+   ]
+  }
+ ],
+ "dry_run": false,
+ "failed": [],
+ "finished": "2026-12-31T17:03:07+00:00",
+ "skipped": [],
+ "started": "2026-12-31T17:02:55+00:00"
+}

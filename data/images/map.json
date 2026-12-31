@@ -36188,6 +36188,64 @@
    750
   ]
  },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/innerverse-2026-in-review/2026-square.jpg": {
+  "bytes": {
+   "orig.jpg": 1893716,
+   "w1000.webp": 226314,
+   "w1500.webp": 416502,
+   "w300.webp": 34120,
+   "w500.webp": 78688,
+   "w750.webp": 145836
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp",
+   "w1500.webp"
+  ],
+  "h": 2160,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-innerverse-2026-in-review/2026-square",
+  "w": 2160,
+  "widths": [
+   300,
+   500,
+   750,
+   1000,
+   1500
+  ]
+ },
+ "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/innerverse-2026-in-review/best-year-yet-thumbnail.jpg": {
+  "bytes": {
+   "orig.jpg": 779069,
+   "w1000.webp": 128664,
+   "w1500.webp": 216080,
+   "w300.webp": 21726,
+   "w500.webp": 47346,
+   "w750.webp": 85518
+  },
+  "ext": "jpg",
+  "files": [
+   "orig.jpg",
+   "w300.webp",
+   "w500.webp",
+   "w750.webp",
+   "w1000.webp",
+   "w1500.webp"
+  ],
+  "h": 1440,
+  "key": "sq/chance-garton-innerverse-site-main-data-images-incoming-innerverse-2026-in-review/best-year-yet-thumbnail",
+  "w": 2560,
+  "widths": [
+   300,
+   500,
+   750,
+   1000,
+   1500
+  ]
+ },
  "https://raw.githubusercontent.com/chance-garton/innerverse-site/main/data/images/incoming/king-heros-journey-devil-in-the-data/devil-in-the-data-thumbnail.jpg": {
   "bytes": {
    "orig.jpg": 178612,
