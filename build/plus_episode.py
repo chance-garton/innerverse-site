@@ -21,9 +21,9 @@ from urllib.parse import quote
 from common import LIVE_ORIGIN, esc, iv_img, json_ld, plain, url, head, nav, footer, page
 import episode as ep
 
-PLUS_TRIAL = "https://innerverseplus.memberful.com/checkout?plan=149343"
-PLUS_MONTHLY = "https://innerverseplus.memberful.com/checkout?plan=149341"
-PLUS_YEARLY = "https://innerverseplus.memberful.com/checkout?plan=149342"
+PLUS_TRIAL = "https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=1"
+PLUS_MONTHLY = "https://innerverse-members.chance-5da.workers.dev/join?plan=monthly&trial=0"
+PLUS_YEARLY = "https://innerverse-members.chance-5da.workers.dev/join?plan=yearly&trial=0"
 PLUS_LOGO_URL = "https://images.innerversepodcast.com/sq/c3607ade-e087-4b27-af0f-e0913f4dc3d0/plus-asset/w300.webp"
 WORKER = "https://innerverse-plus.chance-5da.workers.dev"
 LOCK_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
